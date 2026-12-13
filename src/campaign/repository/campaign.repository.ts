@@ -28,9 +28,10 @@ export class CampaignRepository implements ICampaignRepository {
   }
 
   async findCampaignById(id: string): Promise<DomainCampaign | null> {
-    const campaign = await this.prisma.campaign.findUnique({
+    const campaign = await this.prisma.campaign.findFirst({
       where: {
         id,
+        deletedAt: null,
       },
     });
 
@@ -41,6 +42,7 @@ export class CampaignRepository implements ICampaignRepository {
     const campaign = await this.prisma.campaign.findFirst({
       where: {
         title,
+        deletedAt: null,
       },
     });
 
@@ -51,6 +53,7 @@ export class CampaignRepository implements ICampaignRepository {
     const campaign = await this.prisma.campaign.findMany({
       where: {
         managerId,
+        deletedAt: null,
       },
     });
 
@@ -60,6 +63,7 @@ export class CampaignRepository implements ICampaignRepository {
   async findScheduledCampaignsReadyToActivate(now: Date): Promise<DomainCampaign[]> {
     const campaigns = await this.prisma.campaign.findMany({
       where: {
+        deletedAt: null,
         status: 'SCHEDULED',
         startDate: {
           lte: now,
@@ -76,6 +80,7 @@ export class CampaignRepository implements ICampaignRepository {
   async findExpiredActiveCampaigns(now: Date): Promise<DomainCampaign[]> {
     const campaigns = await this.prisma.campaign.findMany({
       where: {
+        deletedAt: null,
         status: 'ACTIVE',
         endDate: {
           lte: now,
@@ -89,6 +94,7 @@ export class CampaignRepository implements ICampaignRepository {
   async activateCampaignIfReady(id: string, now: Date) {
     const campaign = await this.prisma.campaign.updateMany({
       where: {
+        deletedAt: null,
         id,
         status: 'SCHEDULED',
         startDate: { lte: now },
@@ -106,6 +112,7 @@ export class CampaignRepository implements ICampaignRepository {
     const campaign = await this.prisma.campaign.findUnique({
       where: {
         id,
+        deletedAt: null,
       },
     });
 
@@ -162,6 +169,17 @@ export class CampaignRepository implements ICampaignRepository {
     await this.prisma.campaign.delete({
       where: {
         id,
+      },
+    });
+  }
+
+  async softDeleteCampaign(id: string): Promise<void> {
+    await this.prisma.campaign.update({
+      where: {
+        id,
+      },
+      data: {
+        deletedAt: new Date(),
       },
     });
   }

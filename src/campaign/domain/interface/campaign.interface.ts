@@ -22,6 +22,7 @@ export interface ICampaignRepository {
   updateCampaign(campaign: Campaign): Promise<Campaign>;
   updateCampaignStatus(campaignId: string, status: Status): Promise<Campaign>;
   deleteCampaign(id: string): Promise<void>;
+  softDeleteCampaign(id: string): Promise<void>;
 }
 
 // injection token

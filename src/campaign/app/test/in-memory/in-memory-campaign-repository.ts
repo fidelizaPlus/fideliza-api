@@ -32,24 +32,24 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
   }
 
   async findCampaignById(id: string) {
-    const campaign = this.items.find((item) => item.id === id);
+    const campaign = this.items.find((item) => item.id === id && !item.deletedAt);
 
     return campaign ?? null;
   }
 
   async findCampaignByTitle(title: string) {
-    const campaign = this.items.find((item) => item.title === title);
+    const campaign = this.items.find((item) => item.title === title && !item.deletedAt);
 
     return campaign ?? null;
   }
 
   async findCampaignByManager(managerId: string) {
-    return this.items.filter((item) => item.managerId === managerId);
+    return this.items.filter((item) => item.managerId === managerId && !item.deletedAt);
   }
 
   async findExpiredActiveCampaigns(now: Date) {
     const campaigns = this.items.filter(
-      (item) => item.status === Status.ACTIVE && item.endDate <= now,
+      (item) => item.status === Status.ACTIVE && item.endDate <= now && !item.deletedAt,
     );
 
     return campaigns;
@@ -64,7 +64,7 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
   }
 
   async activateCampaignIfReady(id: string, now: Date): Promise<boolean> {
-    const campaign = this.items.find((item) => item.id === id);
+    const campaign = this.items.find((item) => item.id === id && !item.deletedAt);
 
     if (
       !campaign ||
@@ -86,7 +86,7 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
   }
 
   async finishCampaignIfExpired(id: string, now: Date) {
-    const index = this.items.findIndex((item) => item.id === id);
+    const index = this.items.findIndex((item) => item.id === id && !item.deletedAt);
 
     if (index === -1) return false;
 
@@ -112,7 +112,7 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
   }
 
   async updateCampaign(campaign: Campaign) {
-    const index = this.items.findIndex((item) => item.id === campaign.id);
+    const index = this.items.findIndex((item) => item.id === campaign.id && !item.deletedAt);
 
     if (index === -1) throw new CampaignNotFound();
 
@@ -122,7 +122,7 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
   }
 
   async updateCampaignStatus(campaignId: string, status: Status) {
-    const index = this.items.findIndex((item) => item.id === campaignId);
+    const index = this.items.findIndex((item) => item.id === campaignId && !item.deletedAt);
 
     if (index === -1) throw new CampaignNotFound();
 
@@ -140,5 +140,19 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
     if (index === -1) throw new CampaignNotFound();
 
     this.items.splice(index, 1);
+  }
+
+  async softDeleteCampaign(id: string): Promise<void> {
+    const index = this.items.findIndex((item) => item.id === id);
+
+    if (index === -1) throw new CampaignNotFound();
+
+    const now = new Date();
+
+    this.items[index] = {
+      ...this.items[index],
+      updatedAt: now,
+      deletedAt: now,
+    };
   }
 }
