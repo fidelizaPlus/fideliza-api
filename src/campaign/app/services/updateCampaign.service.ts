@@ -3,7 +3,7 @@ import {
   type ICampaignRepository,
 } from '@/campaign/domain/interface/campaign.interface';
 import { type IUserRepository, USER_REPOSITORY } from '@/users/domain/interface/user.interface';
-import { Inject, Injectable } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
 import { NotManager } from '../Error/not-manager';
 import { Role } from '@/users/domain/enum/user.enum';
 import { ManagerNotFound } from '../Error/manager-not-found';
@@ -12,6 +12,9 @@ import { NotCampaignOwner } from '../Error/not-campaign-owner';
 import type { IUpdateCampaignData } from '@/campaign/domain/interface/updateCampaignData.interface';
 import { InvalidCampaignDate } from '../Error/invalid-campaign-date';
 import { InvalidDate } from '../Error/invalid-date';
+import { CampaignStartDateInPast } from '../Error/startDate-past';
+import { Campaign } from '@/campaign/domain/entity/campaign.entity';
+import { Status } from '@/campaign/domain/enum/status.enum';
 
 @Injectable()
 export class UpdateCampaignService {
@@ -33,6 +36,7 @@ export class UpdateCampaignService {
 
     if (!campaign) throw new CampaignNotFound();
     if (campaign.managerId !== manager.id) throw new NotCampaignOwner();
+    if (campaign.status !== Status.DRAFT) throw new BadRequestException();
 
     const startDate = data.startDate ?? campaign.startDate;
     const endDate = data.endDate ?? campaign.endDate;
@@ -46,15 +50,27 @@ export class UpdateCampaignService {
       throw new InvalidDate();
     }
 
+    const now = new Date();
+    if (data.startDate && data.startDate < now) {
+      throw new CampaignStartDateInPast();
+    }
+
     if (endDate <= startDate) throw new InvalidCampaignDate();
 
-    Object.assign(campaign, {
-      title: data.title ?? campaign.title,
-      description: data.description ?? campaign.description,
+    const updatedCampaign = new Campaign(
+      campaign.id,
+      campaign.managerId,
+      data.title ?? campaign.title,
+      data.description ?? campaign.description,
+      campaign.status,
       startDate,
       endDate,
-    });
+      campaign.createdAt,
+      new Date(),
+      campaign.deletedAt,
+      campaign.finishedAt,
+    );
 
-    return this.campaignRepository.updateCampaign(campaign);
+    return this.campaignRepository.updateCampaign(updatedCampaign);
   }
 }

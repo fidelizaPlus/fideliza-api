@@ -3,9 +3,16 @@ import type {
   IAuthProvider,
   SignInInput,
 } from '@/users/domain/interface/authProvider';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Injectable,
+  InternalServerErrorException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { supabase, supabaseAdmin } from './createClient';
 import { RefreshTokenError } from '@/users/app/Error/error-refreshToken';
+import { AuthError } from '@supabase/supabase-js';
 
 @Injectable()
 export class SupabaseAuthProvider implements IAuthProvider {
@@ -33,12 +40,29 @@ export class SupabaseAuthProvider implements IAuthProvider {
       throw new UnauthorizedException(authError?.message ?? 'Not possible to sign out');
   }
 
+  private handleAuthAdminError(authError: AuthError): never {
+    if (
+      authError.code === 'email_exists' ||
+      authError.code === 'user_already_exists' ||
+      authError.status === 409
+    ) {
+      throw new ConflictException(authError.message);
+    }
+
+    if (authError.status === 400 || authError.status === 422) {
+      throw new BadRequestException(authError.message);
+    }
+
+    // Fallback (plano B): qualquer outro erro vira 500 de forma explícita
+    throw new InternalServerErrorException(authError.message);
+  }
+
   async changeEmail(authUserId: string, email: string) {
     const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(authUserId, {
       email,
     });
 
-    if (authError) throw new Error(authError.message);
+    if (authError) this.handleAuthAdminError(authError);
   }
 
   async createAuthUser(data: CreateAuthUserInput) {
@@ -54,8 +78,13 @@ export class SupabaseAuthProvider implements IAuthProvider {
       },
     });
 
-    if (!authData?.user || authError)
-      throw new Error(authError?.message ?? 'Could not create authentication user');
+    if (authError) {
+      this.handleAuthAdminError(authError);
+    }
+
+    if (!authData?.user) {
+      throw new InternalServerErrorException('Could not create authentication user');
+    }
 
     return { id: authData.user.id };
   }

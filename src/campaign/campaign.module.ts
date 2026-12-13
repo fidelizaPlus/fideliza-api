@@ -15,6 +15,10 @@ import { ListCampaignService } from './app/services/listCampaign.service';
 import { ListCampaignController } from './presentation/controllers/campaign/listCampaigns.controller';
 import { GetCampaignByIdController } from './presentation/controllers/campaign/getCampaign.controller';
 import { GetCampaignByIdService } from './app/services/getCampaignById.service';
+import { PublishCampaignService } from './app/services/publishCampaign.service';
+import { PublishCampaignController } from './presentation/controllers/campaign/updateCampaignStatus.controller';
+import { ActivateScheduledService } from './app/services/activateScheduledCampaigns.service';
+import { ActivateScheduledCampaignsJob } from './infra/jobs/activateScheduledCampaigns.job';
 
 @Module({
   imports: [PrismaModule, UserModule],
@@ -26,6 +30,9 @@ import { GetCampaignByIdService } from './app/services/getCampaignById.service';
     FinishExpiredCampaignsJob,
     ListCampaignService,
     GetCampaignByIdService,
+    PublishCampaignService,
+    ActivateScheduledService,
+    ActivateScheduledCampaignsJob,
     {
       provide: CAMPAIGN_REPOSITORY,
       useClass: CampaignRepository,
@@ -37,6 +44,7 @@ import { GetCampaignByIdService } from './app/services/getCampaignById.service';
     DeleteCampaignController,
     ListCampaignController,
     GetCampaignByIdController,
+    PublishCampaignController,
   ],
   exports: [CreateCampaignService, UpdateCampaignService, DeleteCampaignService],
 })

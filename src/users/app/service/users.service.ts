@@ -21,13 +21,18 @@ export class UserService {
     return this.createUser(data, Role.CLIENT);
   }
 
-  // save in db
-  async createUser(data: CreateUserInput, role: Role): Promise<User> {
-    const user = await this.userRepository.findUserByEmail(data.email);
+  // verify email
+  async ensureEmailAvailable(email: string): Promise<void> {
+    const mail = await this.userRepository.findUserByEmail(email);
 
-    if (user) {
+    if (mail) {
       throw new UserAlreadyExist();
     }
+  }
+
+  // save in db
+  async createUser(data: CreateUserInput, role: Role): Promise<User> {
+    await this.ensureEmailAvailable(data.email);
 
     return this.userRepository.createUser({
       ...data,

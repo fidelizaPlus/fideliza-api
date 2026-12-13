@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, Matches, MinLength } from 'class-validator';
 
 export class RegisterUserDTO {
   @ApiProperty({
@@ -8,6 +8,7 @@ export class RegisterUserDTO {
   })
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[A-Za-zÀ-ÖØ-öø-ÿ\s]+$/)
   name!: string;
 
   @ApiProperty({

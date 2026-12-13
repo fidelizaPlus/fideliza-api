@@ -38,6 +38,9 @@ export class AuthService {
     const validationData = registerUserSchema.parse(data);
     const { name, email, password } = validationData;
 
+    // verifying email
+    await this.userService.ensureEmailAvailable(email);
+
     // create auth on supabase
     const authData = await this.authProvider.createAuthUser({ name, email, password, role });
 

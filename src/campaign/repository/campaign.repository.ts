@@ -57,6 +57,22 @@ export class CampaignRepository implements ICampaignRepository {
     return campaign.map((campaign) => CampaignMapper.toDomain(campaign));
   }
 
+  async findScheduledCampaignsReadyToActivate(now: Date): Promise<DomainCampaign[]> {
+    const campaigns = await this.prisma.campaign.findMany({
+      where: {
+        status: 'SCHEDULED',
+        startDate: {
+          lte: now,
+        },
+        endDate: {
+          gt: now,
+        },
+      },
+    });
+
+    return campaigns.map((campaign) => CampaignMapper.toDomain(campaign));
+  }
+
   async findExpiredActiveCampaigns(now: Date): Promise<DomainCampaign[]> {
     const campaigns = await this.prisma.campaign.findMany({
       where: {
@@ -68,6 +84,22 @@ export class CampaignRepository implements ICampaignRepository {
     });
 
     return campaigns.map((campaign) => CampaignMapper.toDomain(campaign));
+  }
+
+  async activateCampaignIfReady(id: string, now: Date) {
+    const campaign = await this.prisma.campaign.updateMany({
+      where: {
+        id,
+        status: 'SCHEDULED',
+        startDate: { lte: now },
+        endDate: { gt: now },
+      },
+      data: {
+        status: 'ACTIVE',
+      },
+    });
+
+    return campaign.count > 0;
   }
 
   async finishCampaignIfExpired(id: string, now: Date): Promise<boolean> {

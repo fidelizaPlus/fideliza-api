@@ -13,7 +13,7 @@ import { AuthGuard } from '../../guards/auth/auth.guard';
 import type { AuthenticatedRequest } from '../../interfaces/authenticatedRequest.interface';
 
 @ApiTags('Delete user')
-@ApiBearerAuth()
+@ApiBearerAuth('access-token')
 @UseGuards(AuthGuard)
 @Controller('users')
 export class DeleteManagerController {

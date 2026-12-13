@@ -103,8 +103,9 @@ model Establishment {
   name String
   type String
   logo String?
+  cnpj String  @unique
 
-  userId    String     @unique @db.Uuid
+  userId    String     @db.Uuid
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   address   Address?
   purchases Purchase[]
