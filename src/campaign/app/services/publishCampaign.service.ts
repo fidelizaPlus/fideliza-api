@@ -13,6 +13,7 @@ import { Status } from '@/campaign/domain/enum/status.enum';
 import { CampaignNotDraft } from '../Error/campaign-not-draft';
 import { CampaignAlreadyExpired } from '../Error/campaign-already-expired';
 
+/** Valida o gestor e as condições da campanha antes de publicá-la. */
 @Injectable()
 export class PublishCampaignService {
   constructor(
@@ -23,6 +24,7 @@ export class PublishCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Publica um rascunho do gestor como agendado ou ativo, conforme a data de início. */
   async publish(managerId: string, campaignId: string) {
     const manager = await this.userRepository.findUserById(managerId);
 

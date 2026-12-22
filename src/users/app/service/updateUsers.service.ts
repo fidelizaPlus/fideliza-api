@@ -6,6 +6,7 @@ import { AUTH_PROVIDER } from '@/users/domain/interface/authProvider';
 import type { IAuthProvider } from '@/users/domain/interface/authProvider';
 import { EmailAlreadyExists } from '../Error/email-already-exists';
 
+/** Atualiza dados do usuário e sincroniza mudanças de e-mail com o Supabase Auth. */
 @Injectable()
 export class UpdateUsersService {
   constructor(
@@ -16,6 +17,7 @@ export class UpdateUsersService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Alterar o e-mail atualiza o Supabase Auth e reverte essa alteração se a gravação no banco falhar. */
   async update(id: string, data: { name?: string; email?: string }) {
     const user = await this.userRepository.findUserById(id);
 

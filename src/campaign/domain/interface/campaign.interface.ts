@@ -10,6 +10,7 @@ export interface CreateCampaignData {
   endDate: Date;
 }
 
+/** Define as operações para consultar, criar, atualizar e excluir campanhas no banco. */
 export interface ICampaignRepository {
   createCampaign(data: CreateCampaignData): Promise<Campaign>;
   findCampaignById(id: string): Promise<Campaign | null>;

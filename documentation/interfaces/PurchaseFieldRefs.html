@@ -1,0 +1,2266 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  PurchaseFieldRefs</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Purchase.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the Purchase model</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#amount" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">amount</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#createdAt" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">createdAt</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#establishmentId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">establishmentId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#pointsEarned" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">pointsEarned</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#userId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">userId</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="amount"></a>
+                                <span class="name "><b>amount</b>
+                                    <a href="#amount">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>amount:     <code>Prisma.FieldRef&lt;Purchase | Decimal&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | Decimal&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1274" class="link-to-prism">generated/prisma/models/Purchase.ts:1274</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="createdAt"></a>
+                                <span class="name "><b>createdAt</b>
+                                    <a href="#createdAt">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>createdAt:     <code>Prisma.FieldRef&lt;Purchase | DateTime&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | DateTime&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1276" class="link-to-prism">generated/prisma/models/Purchase.ts:1276</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="establishmentId"></a>
+                                <span class="name "><b>establishmentId</b>
+                                    <a href="#establishmentId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>establishmentId:     <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1278" class="link-to-prism">generated/prisma/models/Purchase.ts:1278</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:     <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1273" class="link-to-prism">generated/prisma/models/Purchase.ts:1273</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="pointsEarned"></a>
+                                <span class="name "><b>pointsEarned</b>
+                                    <a href="#pointsEarned">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>pointsEarned:     <code>Prisma.FieldRef&lt;Purchase | Int&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | Int&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1275" class="link-to-prism">generated/prisma/models/Purchase.ts:1275</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="userId"></a>
+                                <span class="name "><b>userId</b>
+                                    <a href="#userId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>userId:     <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;Purchase | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1277" class="link-to-prism">generated/prisma/models/Purchase.ts:1277</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Purchase
+ * 
+ */
+export type PurchaseModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$PurchasePayload&gt;
+
+export type AggregatePurchase &#x3D; {
+  _count: PurchaseCountAggregateOutputType | null
+  _avg: PurchaseAvgAggregateOutputType | null
+  _sum: PurchaseSumAggregateOutputType | null
+  _min: PurchaseMinAggregateOutputType | null
+  _max: PurchaseMaxAggregateOutputType | null
+}
+
+export type PurchaseAvgAggregateOutputType &#x3D; {
+  amount: runtime.Decimal | null
+  pointsEarned: number | null
+}
+
+export type PurchaseSumAggregateOutputType &#x3D; {
+  amount: runtime.Decimal | null
+  pointsEarned: number | null
+}
+
+export type PurchaseMinAggregateOutputType &#x3D; {
+  id: string | null
+  amount: runtime.Decimal | null
+  pointsEarned: number | null
+  createdAt: Date | null
+  userId: string | null
+  establishmentId: string | null
+}
+
+export type PurchaseMaxAggregateOutputType &#x3D; {
+  id: string | null
+  amount: runtime.Decimal | null
+  pointsEarned: number | null
+  createdAt: Date | null
+  userId: string | null
+  establishmentId: string | null
+}
+
+export type PurchaseCountAggregateOutputType &#x3D; {
+  id: number
+  amount: number
+  pointsEarned: number
+  createdAt: number
+  userId: number
+  establishmentId: number
+  _all: number
+}
+
+
+export type PurchaseAvgAggregateInputType &#x3D; {
+  amount?: true
+  pointsEarned?: true
+}
+
+export type PurchaseSumAggregateInputType &#x3D; {
+  amount?: true
+  pointsEarned?: true
+}
+
+export type PurchaseMinAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  pointsEarned?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+}
+
+export type PurchaseMaxAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  pointsEarned?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+}
+
+export type PurchaseCountAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  pointsEarned?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+  _all?: true
+}
+
+export type PurchaseAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Purchase to aggregate.
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Purchases to fetch.
+   */
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Purchases from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Purchases.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Purchases
+  **/
+  _count?: true | PurchaseCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: PurchaseAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PurchaseSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: PurchaseMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: PurchaseMaxAggregateInputType
+}
+
+export type GetPurchaseAggregateType&lt;T extends PurchaseAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregatePurchase]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregatePurchase[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregatePurchase[P]&gt;
+}
+
+
+
+
+export type PurchaseGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PurchaseWhereInput
+  orderBy?: Prisma.PurchaseOrderByWithAggregationInput | Prisma.PurchaseOrderByWithAggregationInput[]
+  by: Prisma.PurchaseScalarFieldEnum[] | Prisma.PurchaseScalarFieldEnum
+  having?: Prisma.PurchaseScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: PurchaseCountAggregateInputType | true
+  _avg?: PurchaseAvgAggregateInputType
+  _sum?: PurchaseSumAggregateInputType
+  _min?: PurchaseMinAggregateInputType
+  _max?: PurchaseMaxAggregateInputType
+}
+
+export type PurchaseGroupByOutputType &#x3D; {
+  id: string
+  amount: runtime.Decimal
+  pointsEarned: number
+  createdAt: Date
+  userId: string
+  establishmentId: string
+  _count: PurchaseCountAggregateOutputType | null
+  _avg: PurchaseAvgAggregateOutputType | null
+  _sum: PurchaseSumAggregateOutputType | null
+  _min: PurchaseMinAggregateOutputType | null
+  _max: PurchaseMaxAggregateOutputType | null
+}
+
+export type GetPurchaseGroupByPayload&lt;T extends PurchaseGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;PurchaseGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof PurchaseGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], PurchaseGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], PurchaseGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type PurchaseWhereInput &#x3D; {
+  AND?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
+  OR?: Prisma.PurchaseWhereInput[]
+  NOT?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  amount?: Prisma.DecimalFilter&lt;&quot;Purchase&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFilter&lt;&quot;Purchase&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Purchase&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+  historyPoints?: Prisma.HistoryPointsListRelationFilter
+}
+
+export type PurchaseOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  establishment?: Prisma.EstablishmentOrderByWithRelationInput
+  historyPoints?: Prisma.HistoryPointsOrderByRelationAggregateInput
+}
+
+export type PurchaseWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  AND?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
+  OR?: Prisma.PurchaseWhereInput[]
+  NOT?: Prisma.PurchaseWhereInput | Prisma.PurchaseWhereInput[]
+  amount?: Prisma.DecimalFilter&lt;&quot;Purchase&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFilter&lt;&quot;Purchase&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Purchase&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+  historyPoints?: Prisma.HistoryPointsListRelationFilter
+}, &quot;id&quot;&gt;
+
+export type PurchaseOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  _count?: Prisma.PurchaseCountOrderByAggregateInput
+  _avg?: Prisma.PurchaseAvgOrderByAggregateInput
+  _max?: Prisma.PurchaseMaxOrderByAggregateInput
+  _min?: Prisma.PurchaseMinOrderByAggregateInput
+  _sum?: Prisma.PurchaseSumOrderByAggregateInput
+}
+
+export type PurchaseScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.PurchaseScalarWhereWithAggregatesInput | Prisma.PurchaseScalarWhereWithAggregatesInput[]
+  OR?: Prisma.PurchaseScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.PurchaseScalarWhereWithAggregatesInput | Prisma.PurchaseScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | string
+  amount?: Prisma.DecimalWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | number
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | Date | string
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | string
+  establishmentId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Purchase&quot;&gt; | string
+}
+
+export type PurchaseCreateInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPurchasesInput
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPurchasesInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseUncheckedCreateInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPurchasesNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseCreateManyInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+}
+
+export type PurchaseUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PurchaseUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PurchaseListRelationFilter &#x3D; {
+  every?: Prisma.PurchaseWhereInput
+  some?: Prisma.PurchaseWhereInput
+  none?: Prisma.PurchaseWhereInput
+}
+
+export type PurchaseOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type PurchaseCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PurchaseAvgOrderByAggregateInput &#x3D; {
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+}
+
+export type PurchaseMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PurchaseMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PurchaseSumOrderByAggregateInput &#x3D; {
+  amount?: Prisma.SortOrder
+  pointsEarned?: Prisma.SortOrder
+}
+
+export type PurchaseNullableScalarRelationFilter &#x3D; {
+  is?: Prisma.PurchaseWhereInput | null
+  isNot?: Prisma.PurchaseWhereInput | null
+}
+
+export type PurchaseCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt; | Prisma.PurchaseCreateWithoutUserInput[] | Prisma.PurchaseUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutUserInput | Prisma.PurchaseCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.PurchaseCreateManyUserInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt; | Prisma.PurchaseCreateWithoutUserInput[] | Prisma.PurchaseUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutUserInput | Prisma.PurchaseCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.PurchaseCreateManyUserInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt; | Prisma.PurchaseCreateWithoutUserInput[] | Prisma.PurchaseUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutUserInput | Prisma.PurchaseCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutUserInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.PurchaseCreateManyUserInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutUserInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutUserInput | Prisma.PurchaseUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt; | Prisma.PurchaseCreateWithoutUserInput[] | Prisma.PurchaseUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutUserInput | Prisma.PurchaseCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutUserInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.PurchaseCreateManyUserInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutUserInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutUserInput | Prisma.PurchaseUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseCreateNestedManyWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PurchaseCreateWithoutEstablishmentInput[] | Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput | Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput[]
+  createMany?: Prisma.PurchaseCreateManyEstablishmentInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PurchaseCreateWithoutEstablishmentInput[] | Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput | Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput[]
+  createMany?: Prisma.PurchaseCreateManyEstablishmentInputEnvelope
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+}
+
+export type PurchaseUpdateManyWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PurchaseCreateWithoutEstablishmentInput[] | Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput | Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutEstablishmentInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutEstablishmentInput[]
+  createMany?: Prisma.PurchaseCreateManyEstablishmentInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutEstablishmentInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutEstablishmentInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutEstablishmentInput | Prisma.PurchaseUpdateManyWithWhereWithoutEstablishmentInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PurchaseCreateWithoutEstablishmentInput[] | Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput | Prisma.PurchaseCreateOrConnectWithoutEstablishmentInput[]
+  upsert?: Prisma.PurchaseUpsertWithWhereUniqueWithoutEstablishmentInput | Prisma.PurchaseUpsertWithWhereUniqueWithoutEstablishmentInput[]
+  createMany?: Prisma.PurchaseCreateManyEstablishmentInputEnvelope
+  set?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  disconnect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  delete?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  connect?: Prisma.PurchaseWhereUniqueInput | Prisma.PurchaseWhereUniqueInput[]
+  update?: Prisma.PurchaseUpdateWithWhereUniqueWithoutEstablishmentInput | Prisma.PurchaseUpdateWithWhereUniqueWithoutEstablishmentInput[]
+  updateMany?: Prisma.PurchaseUpdateManyWithWhereWithoutEstablishmentInput | Prisma.PurchaseUpdateManyWithWhereWithoutEstablishmentInput[]
+  deleteMany?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+}
+
+export type DecimalFieldUpdateOperationsInput &#x3D; {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type IntFieldUpdateOperationsInput &#x3D; {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type PurchaseCreateNestedOneWithoutHistoryPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedCreateWithoutHistoryPointsInput&gt;
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutHistoryPointsInput
+  connect?: Prisma.PurchaseWhereUniqueInput
+}
+
+export type PurchaseUpdateOneWithoutHistoryPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedCreateWithoutHistoryPointsInput&gt;
+  connectOrCreate?: Prisma.PurchaseCreateOrConnectWithoutHistoryPointsInput
+  upsert?: Prisma.PurchaseUpsertWithoutHistoryPointsInput
+  disconnect?: Prisma.PurchaseWhereInput | boolean
+  delete?: Prisma.PurchaseWhereInput | boolean
+  connect?: Prisma.PurchaseWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.PurchaseUpdateToOneWithWhereWithoutHistoryPointsInput, Prisma.PurchaseUpdateWithoutHistoryPointsInput&gt;, Prisma.PurchaseUncheckedUpdateWithoutHistoryPointsInput&gt;
+}
+
+export type PurchaseCreateWithoutUserInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPurchasesInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  establishmentId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt;
+}
+
+export type PurchaseCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.PurchaseCreateManyUserInput | Prisma.PurchaseCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type PurchaseUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutUserInput, Prisma.PurchaseUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutUserInput, Prisma.PurchaseUncheckedCreateWithoutUserInput&gt;
+}
+
+export type PurchaseUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutUserInput, Prisma.PurchaseUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type PurchaseUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.PurchaseScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type PurchaseScalarWhereInput &#x3D; {
+  AND?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+  OR?: Prisma.PurchaseScalarWhereInput[]
+  NOT?: Prisma.PurchaseScalarWhereInput | Prisma.PurchaseScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  amount?: Prisma.DecimalFilter&lt;&quot;Purchase&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFilter&lt;&quot;Purchase&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Purchase&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Purchase&quot;&gt; | string
+}
+
+export type PurchaseCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPurchasesInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseUncheckedCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  userId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPurchaseInput
+}
+
+export type PurchaseCreateOrConnectWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt;
+}
+
+export type PurchaseCreateManyEstablishmentInputEnvelope &#x3D; {
+  data: Prisma.PurchaseCreateManyEstablishmentInput | Prisma.PurchaseCreateManyEstablishmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type PurchaseUpsertWithWhereUniqueWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutEstablishmentInput, Prisma.PurchaseUncheckedUpdateWithoutEstablishmentInput&gt;
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutEstablishmentInput, Prisma.PurchaseUncheckedCreateWithoutEstablishmentInput&gt;
+}
+
+export type PurchaseUpdateWithWhereUniqueWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutEstablishmentInput, Prisma.PurchaseUncheckedUpdateWithoutEstablishmentInput&gt;
+}
+
+export type PurchaseUpdateManyWithWhereWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PurchaseScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentInput&gt;
+}
+
+export type PurchaseCreateWithoutHistoryPointsInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPurchasesInput
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPurchasesInput
+}
+
+export type PurchaseUncheckedCreateWithoutHistoryPointsInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+}
+
+export type PurchaseCreateOrConnectWithoutHistoryPointsInput &#x3D; {
+  where: Prisma.PurchaseWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedCreateWithoutHistoryPointsInput&gt;
+}
+
+export type PurchaseUpsertWithoutHistoryPointsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedUpdateWithoutHistoryPointsInput&gt;
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedCreateWithoutHistoryPointsInput&gt;
+  where?: Prisma.PurchaseWhereInput
+}
+
+export type PurchaseUpdateToOneWithWhereWithoutHistoryPointsInput &#x3D; {
+  where?: Prisma.PurchaseWhereInput
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateWithoutHistoryPointsInput, Prisma.PurchaseUncheckedUpdateWithoutHistoryPointsInput&gt;
+}
+
+export type PurchaseUpdateWithoutHistoryPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPurchasesNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutHistoryPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PurchaseCreateManyUserInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  establishmentId: string
+}
+
+export type PurchaseUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPurchasesNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PurchaseCreateManyEstablishmentInput &#x3D; {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned: number
+  createdAt?: Date | string
+  userId: string
+}
+
+export type PurchaseUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPurchasesNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPurchaseNestedInput
+}
+
+export type PurchaseUncheckedUpdateManyWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  pointsEarned?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+/**
+ * Count Type PurchaseCountOutputType
+ */
+
+export type PurchaseCountOutputType &#x3D; {
+  historyPoints: number
+}
+
+export type PurchaseCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  historyPoints?: boolean | PurchaseCountOutputTypeCountHistoryPointsArgs
+}
+
+/**
+ * PurchaseCountOutputType without action
+ */
+export type PurchaseCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the PurchaseCountOutputType
+   */
+  select?: Prisma.PurchaseCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * PurchaseCountOutputType without action
+ */
+export type PurchaseCountOutputTypeCountHistoryPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.HistoryPointsWhereInput
+}
+
+
+export type PurchaseSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  pointsEarned?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+  historyPoints?: boolean | Prisma.Purchase$historyPointsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;purchase&quot;]&gt;
+
+export type PurchaseSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  pointsEarned?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;purchase&quot;]&gt;
+
+export type PurchaseSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  pointsEarned?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;purchase&quot;]&gt;
+
+export type PurchaseSelectScalar &#x3D; {
+  id?: boolean
+  amount?: boolean
+  pointsEarned?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+}
+
+export type PurchaseOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;amount&quot; | &quot;pointsEarned&quot; | &quot;createdAt&quot; | &quot;userId&quot; | &quot;establishmentId&quot;, ExtArgs[&quot;result&quot;][&quot;purchase&quot;]&gt;
+export type PurchaseInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+  historyPoints?: boolean | Prisma.Purchase$historyPointsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PurchaseCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type PurchaseIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+export type PurchaseIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $PurchasePayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Purchase&quot;
+  objects: {
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    establishment: Prisma.$EstablishmentPayload&lt;ExtArgs&gt;
+    historyPoints: Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    amount: runtime.Decimal
+    pointsEarned: number
+    createdAt: Date
+    userId: string
+    establishmentId: string
+  }, ExtArgs[&quot;result&quot;][&quot;purchase&quot;]&gt;
+  composites: {}
+}
+
+export type PurchaseGetPayload&lt;S extends boolean | null | undefined | PurchaseDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload, S&gt;
+
+export type PurchaseCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;PurchaseFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: PurchaseCountAggregateInputType | true
+  }
+
+export interface PurchaseDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Purchase&#x27;], meta: { name: &#x27;Purchase&#x27; } }
+  /**
+   * Find zero or one Purchase that matches the filter.
+   * @param {PurchaseFindUniqueArgs} args - Arguments to find a Purchase
+   * @example
+   * // Get one Purchase
+   * const purchase &#x3D; await prisma.purchase.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends PurchaseFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Purchase that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {PurchaseFindUniqueOrThrowArgs} args - Arguments to find a Purchase
+   * @example
+   * // Get one Purchase
+   * const purchase &#x3D; await prisma.purchase.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends PurchaseFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Purchase that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseFindFirstArgs} args - Arguments to find a Purchase
+   * @example
+   * // Get one Purchase
+   * const purchase &#x3D; await prisma.purchase.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends PurchaseFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Purchase that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseFindFirstOrThrowArgs} args - Arguments to find a Purchase
+   * @example
+   * // Get one Purchase
+   * const purchase &#x3D; await prisma.purchase.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends PurchaseFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Purchases that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Purchases
+   * const purchases &#x3D; await prisma.purchase.findMany()
+   * 
+   * // Get first 10 Purchases
+   * const purchases &#x3D; await prisma.purchase.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const purchaseWithIdOnly &#x3D; await prisma.purchase.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends PurchaseFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Purchase.
+   * @param {PurchaseCreateArgs} args - Arguments to create a Purchase.
+   * @example
+   * // Create one Purchase
+   * const Purchase &#x3D; await prisma.purchase.create({
+   *   data: {
+   *     // ... data to create a Purchase
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends PurchaseCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Purchases.
+   * @param {PurchaseCreateManyArgs} args - Arguments to create many Purchases.
+   * @example
+   * // Create many Purchases
+   * const purchase &#x3D; await prisma.purchase.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends PurchaseCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Purchases and returns the data saved in the database.
+   * @param {PurchaseCreateManyAndReturnArgs} args - Arguments to create many Purchases.
+   * @example
+   * // Create many Purchases
+   * const purchase &#x3D; await prisma.purchase.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Purchases and only return the &#x60;id&#x60;
+   * const purchaseWithIdOnly &#x3D; await prisma.purchase.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends PurchaseCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Purchase.
+   * @param {PurchaseDeleteArgs} args - Arguments to delete one Purchase.
+   * @example
+   * // Delete one Purchase
+   * const Purchase &#x3D; await prisma.purchase.delete({
+   *   where: {
+   *     // ... filter to delete one Purchase
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends PurchaseDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Purchase.
+   * @param {PurchaseUpdateArgs} args - Arguments to update one Purchase.
+   * @example
+   * // Update one Purchase
+   * const purchase &#x3D; await prisma.purchase.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends PurchaseUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Purchases.
+   * @param {PurchaseDeleteManyArgs} args - Arguments to filter Purchases to delete.
+   * @example
+   * // Delete a few Purchases
+   * const { count } &#x3D; await prisma.purchase.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends PurchaseDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PurchaseDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Purchases.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Purchases
+   * const purchase &#x3D; await prisma.purchase.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends PurchaseUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Purchases and returns the data updated in the database.
+   * @param {PurchaseUpdateManyAndReturnArgs} args - Arguments to update many Purchases.
+   * @example
+   * // Update many Purchases
+   * const purchase &#x3D; await prisma.purchase.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Purchases and only return the &#x60;id&#x60;
+   * const purchaseWithIdOnly &#x3D; await prisma.purchase.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends PurchaseUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Purchase.
+   * @param {PurchaseUpsertArgs} args - Arguments to update or create a Purchase.
+   * @example
+   * // Update or create a Purchase
+   * const purchase &#x3D; await prisma.purchase.upsert({
+   *   create: {
+   *     // ... data to create a Purchase
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Purchase we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends PurchaseUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, PurchaseUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Purchases.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseCountArgs} args - Arguments to filter Purchases to count.
+   * @example
+   * // Count the number of Purchases
+   * const count &#x3D; await prisma.purchase.count({
+   *   where: {
+   *     // ... the filter for the Purchases we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends PurchaseCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, PurchaseCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], PurchaseCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Purchase.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends PurchaseAggregateArgs&gt;(args: Prisma.Subset&lt;T, PurchaseAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetPurchaseAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Purchase.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PurchaseGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends PurchaseGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: PurchaseGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: PurchaseGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, PurchaseGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetPurchaseGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Purchase model
+ */
+readonly fields: PurchaseFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Purchase.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__PurchaseClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  establishment&lt;T extends Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  historyPoints&lt;T extends Prisma.Purchase$historyPointsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Purchase$historyPointsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Purchase model
+ */
+export interface PurchaseFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;String&#x27;&gt;
+  readonly amount: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;Decimal&#x27;&gt;
+  readonly pointsEarned: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;DateTime&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;String&#x27;&gt;
+  readonly establishmentId: Prisma.FieldRef&lt;&quot;Purchase&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Purchase findUnique
+ */
+export type PurchaseFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Purchase to fetch.
+   */
+  where: Prisma.PurchaseWhereUniqueInput
+}
+
+/**
+ * Purchase findUniqueOrThrow
+ */
+export type PurchaseFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Purchase to fetch.
+   */
+  where: Prisma.PurchaseWhereUniqueInput
+}
+
+/**
+ * Purchase findFirst
+ */
+export type PurchaseFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Purchase to fetch.
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Purchases to fetch.
+   */
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Purchases.
+   */
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Purchases from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Purchases.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Purchases.
+   */
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * Purchase findFirstOrThrow
+ */
+export type PurchaseFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Purchase to fetch.
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Purchases to fetch.
+   */
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Purchases.
+   */
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Purchases from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Purchases.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Purchases.
+   */
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * Purchase findMany
+ */
+export type PurchaseFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Purchases to fetch.
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Purchases to fetch.
+   */
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Purchases.
+   */
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Purchases from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Purchases.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Purchases.
+   */
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * Purchase create
+ */
+export type PurchaseCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Purchase.
+   */
+  data: Prisma.XOR&lt;Prisma.PurchaseCreateInput, Prisma.PurchaseUncheckedCreateInput&gt;
+}
+
+/**
+ * Purchase createMany
+ */
+export type PurchaseCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Purchases.
+   */
+  data: Prisma.PurchaseCreateManyInput | Prisma.PurchaseCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Purchase createManyAndReturn
+ */
+export type PurchaseCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Purchases.
+   */
+  data: Prisma.PurchaseCreateManyInput | Prisma.PurchaseCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Purchase update
+ */
+export type PurchaseUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Purchase.
+   */
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateInput, Prisma.PurchaseUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Purchase to update.
+   */
+  where: Prisma.PurchaseWhereUniqueInput
+}
+
+/**
+ * Purchase updateMany
+ */
+export type PurchaseUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Purchases.
+   */
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Purchases to update
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * Limit how many Purchases to update.
+   */
+  limit?: number
+}
+
+/**
+ * Purchase updateManyAndReturn
+ */
+export type PurchaseUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Purchases.
+   */
+  data: Prisma.XOR&lt;Prisma.PurchaseUpdateManyMutationInput, Prisma.PurchaseUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Purchases to update
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * Limit how many Purchases to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Purchase upsert
+ */
+export type PurchaseUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Purchase to update in case it exists.
+   */
+  where: Prisma.PurchaseWhereUniqueInput
+  /**
+   * In case the Purchase found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Purchase with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.PurchaseCreateInput, Prisma.PurchaseUncheckedCreateInput&gt;
+  /**
+   * In case the Purchase was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.PurchaseUpdateInput, Prisma.PurchaseUncheckedUpdateInput&gt;
+}
+
+/**
+ * Purchase delete
+ */
+export type PurchaseDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Purchase to delete.
+   */
+  where: Prisma.PurchaseWhereUniqueInput
+}
+
+/**
+ * Purchase deleteMany
+ */
+export type PurchaseDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Purchases to delete
+   */
+  where?: Prisma.PurchaseWhereInput
+  /**
+   * Limit how many Purchases to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Purchase.historyPoints
+ */
+export type Purchase$historyPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.HistoryPointsWhereInput
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HistoryPointsScalarFieldEnum | Prisma.HistoryPointsScalarFieldEnum[]
+}
+
+/**
+ * Purchase without action
+ */
+export type PurchaseDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'PurchaseFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

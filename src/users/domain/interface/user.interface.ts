@@ -8,6 +8,7 @@ export interface CreateUserData {
   role: Role;
 }
 
+/** Porta de persistência de usuários, injetada via USER_REPOSITORY. */
 export interface IUserRepository {
   createUser(data: CreateUserData): Promise<User>;
   findUserById(id: string): Promise<User | null>;

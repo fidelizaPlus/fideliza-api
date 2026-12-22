@@ -16,6 +16,7 @@ import { CampaignStartDateInPast } from '../Error/startDate-past';
 import { Campaign } from '@/campaign/domain/entity/campaign.entity';
 import { Status } from '@/campaign/domain/enum/status.enum';
 
+/** Edita campanhas em rascunho pertencentes ao gestor autenticado. */
 @Injectable()
 export class UpdateCampaignService {
   constructor(
@@ -26,6 +27,7 @@ export class UpdateCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Só permite editar campanhas em rascunho e valida as datas antes de salvar as alterações. */
   async updateCampaign(campaignId: string, managerId: string, data: IUpdateCampaignData) {
     const manager = await this.userRepository.findUserById(managerId);
 

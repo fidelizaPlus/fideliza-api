@@ -6,6 +6,7 @@ import { Role } from '@/users/domain/enum/user.enum';
 import { AUTH_PROVIDER } from '@/users/domain/interface/authProvider';
 import type { IAuthProvider } from '@/users/domain/interface/authProvider';
 
+/** Exclui a conta do usuário no Supabase Auth e no banco, conferindo o perfil esperado. */
 @Injectable()
 export class DeleteUserService {
   constructor(
@@ -16,6 +17,7 @@ export class DeleteUserService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Remove o usuário do Supabase antes do banco, rejeitando perfis diferentes de expectedRole. */
   async delete(id: string, expectedRole: Role) {
     const user = await this.userRepository.findUserById(id);
 

@@ -9,6 +9,7 @@ import { CampaignNotFound } from '../Error/campaign-not-found';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
 import { Status } from '@/campaign/domain/enum/status.enum';
 
+/** Exclui rascunhos fisicamente e aplica soft delete nas demais campanhas. */
 @Injectable()
 export class DeleteCampaignService {
   constructor(
@@ -19,6 +20,7 @@ export class DeleteCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Apaga rascunhos e marca as demais campanhas como excluídas para preservar o histórico. */
   async campaignDelete(campaignId: string, managerId: string) {
     const manager = await this.userRepository.findUserById(managerId);
 

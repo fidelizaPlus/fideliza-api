@@ -31,6 +31,7 @@ export interface AuthSession {
   };
 }
 
+/** Contrato de autenticação externa, implementado por SupabaseAuthProvider. */
 export interface IAuthProvider {
   createAuthUser(data: CreateAuthUserInput): Promise<AuthUser>;
 

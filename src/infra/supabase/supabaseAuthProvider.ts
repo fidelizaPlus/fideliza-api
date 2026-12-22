@@ -14,6 +14,7 @@ import { supabase, supabaseAdmin } from './createClient';
 import { RefreshTokenError } from '@/users/app/Error/error-refreshToken';
 import { AuthError } from '@supabase/supabase-js';
 
+/** Implementa as operações de autenticação usando o Supabase. */
 @Injectable()
 export class SupabaseAuthProvider implements IAuthProvider {
   async signIn(data: SignInInput) {
@@ -40,6 +41,7 @@ export class SupabaseAuthProvider implements IAuthProvider {
       throw new UnauthorizedException(authError?.message ?? 'Not possible to sign out');
   }
 
+  /** Converte erros do Supabase Admin em conflitos, dados inválidos ou erros internos. */
   private handleAuthAdminError(authError: AuthError): never {
     if (
       authError.code === 'email_exists' ||

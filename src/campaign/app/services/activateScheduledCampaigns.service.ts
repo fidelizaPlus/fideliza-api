@@ -4,6 +4,7 @@ import {
 } from '@/campaign/domain/interface/campaign.interface';
 import { Inject, Injectable } from '@nestjs/common';
 
+/** Responsável por ativar campanhas agendadas quando chega a data de início. */
 @Injectable()
 export class ActivateScheduledService {
   constructor(
@@ -11,6 +12,7 @@ export class ActivateScheduledService {
     private readonly campaignRepository: ICampaignRepository,
   ) {}
 
+  /** Ativa campanhas agendadas cujo início já chegou e que ainda não expiraram. */
   async activateScheduledCampaign() {
     const now = new Date();
 

@@ -1,0 +1,3710 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CouponDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Coupon.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#fields" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">fields</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#aggregate" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">aggregate</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#count" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">count</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#create" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">create</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#delete" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">delete</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#deleteMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">deleteMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirst" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirst</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirstOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirstOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUnique" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUnique</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUniqueOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUniqueOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#groupBy" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">groupBy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#update" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">update</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#upsert" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">upsert</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate&lt;T&gt;(args: Prisma.Subset<T | CouponAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1125"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1125</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a Coupon.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | CouponAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetCouponAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count&lt;T&gt;(args?: Prisma.Subset<T | CouponCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1091"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1091</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of Coupons.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of Coupons
+const count = await prisma.coupon.count({
+  where: {
+    // ... the filter for the Coupons we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | CouponCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Coupons to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create&lt;T&gt;(args: Prisma.SelectSubset<T | CouponCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="924"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:924</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a Coupon.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one Coupon
+const Coupon = await prisma.coupon.create({
+  data: {
+    // ... data to create a Coupon
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a Coupon.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="938"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:938</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Coupons.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Coupons
+const coupon = await prisma.coupon.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Coupons.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="962"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:962</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Coupons and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Coupons
+const coupon = await prisma.coupon.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many Coupons and only return the <code>id</code>
+const couponWithIdOnly = await prisma.coupon.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Coupons.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete&lt;T&gt;(args: Prisma.SelectSubset<T | CouponDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="976"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:976</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a Coupon.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one Coupon
+const Coupon = await prisma.coupon.delete({
+  where: {
+    // ... filter to delete one Coupon
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one Coupon.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1007"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1007</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more Coupons.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few Coupons
+const { count } = await prisma.coupon.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Coupons to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="876"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:876</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Coupon that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Coupon
+const coupon = await prisma.coupon.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Coupon</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="892"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:892</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Coupon that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Coupon
+const coupon = await prisma.coupon.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Coupon</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany&lt;T&gt;(args?: Prisma.SelectSubset<T | CouponFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="910"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:910</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more Coupons that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all Coupons
+const coupons = await prisma.coupon.findMany()</code></pre></div><p>// Get first 10 Coupons
+const coupons = await prisma.coupon.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const couponWithIdOnly = await prisma.coupon.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique&lt;T&gt;(args: Prisma.SelectSubset<T | CouponFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="847"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:847</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one Coupon that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Coupon
+const coupon = await prisma.coupon.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Coupon</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow&lt;T&gt;(args: Prisma.SelectSubset<T | CouponFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="861"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:861</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one Coupon that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Coupon
+const coupon = await prisma.coupon.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Coupon</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy&lt;T, HasSelectOrTake, OrderByArg, OrderFields, ByFields, ByValid, HavingFields, HavingValid, ByEmpty, InputErrors&gt;(args: Prisma.SubsetIntersection<T & CouponGroupByArgs & OrderByArg> & InputErrors)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1145"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1145</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by Coupon.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SubsetIntersection&lt;T &amp; CouponGroupByArgs &amp; OrderByArg&gt; &amp; InputErrors</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update&lt;T&gt;(args: Prisma.SelectSubset<T | CouponUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="993"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:993</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one Coupon.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one Coupon
+const coupon = await prisma.coupon.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one Coupon.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany&lt;T&gt;(args: Prisma.SelectSubset<T | CouponUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1026"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1026</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Coupons.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Coupons
+const coupon = await prisma.coupon.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn&lt;T&gt;(args: Prisma.SelectSubset<T | CouponUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1056"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1056</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Coupons and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Coupons
+const coupon = await prisma.coupon.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more Coupons and only return the <code>id</code>
+const couponWithIdOnly = await prisma.coupon.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many Coupons.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert&lt;T&gt;(args: Prisma.SelectSubset<T | CouponUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1075"
+                                    class="link-to-prism">generated/prisma/models/Coupon.ts:1075</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one Coupon.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a Coupon
+const coupon = await prisma.coupon.upsert({
+  create: {
+    // ... data to create a Coupon
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the Coupon we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | CouponUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a Coupon.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__CouponClient.html" target="_self" >Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>{ types: Prisma.TypeMap[&#x27;model&#x27;][&#x27;Coupon&#x27;]; meta: { name: Coupon } }</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="834" class="link-to-prism">generated/prisma/models/Coupon.ts:834</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="fields"></a>
+                                <span class="name "><b>fields</b>
+                                    <a href="#fields">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>fields:         <code><a href="../interfaces/CouponFieldRefs.html" target="_self" >CouponFieldRefs</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/CouponFieldRefs.html" target="_self" >CouponFieldRefs</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1206" class="link-to-prism">generated/prisma/models/Coupon.ts:1206</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Fields of the Coupon model</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Coupon
+ * 
+ */
+export type CouponModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CouponPayload&gt;
+
+export type AggregateCoupon &#x3D; {
+  _count: CouponCountAggregateOutputType | null
+  _avg: CouponAvgAggregateOutputType | null
+  _sum: CouponSumAggregateOutputType | null
+  _min: CouponMinAggregateOutputType | null
+  _max: CouponMaxAggregateOutputType | null
+}
+
+export type CouponAvgAggregateOutputType &#x3D; {
+  discountValue: runtime.Decimal | null
+}
+
+export type CouponSumAggregateOutputType &#x3D; {
+  discountValue: runtime.Decimal | null
+}
+
+export type CouponMinAggregateOutputType &#x3D; {
+  id: string | null
+  code: string | null
+  discountValue: runtime.Decimal | null
+  status: string | null
+  createdAt: Date | null
+  validUntil: Date | null
+  usedAt: Date | null
+  userId: string | null
+  campaignId: string | null
+}
+
+export type CouponMaxAggregateOutputType &#x3D; {
+  id: string | null
+  code: string | null
+  discountValue: runtime.Decimal | null
+  status: string | null
+  createdAt: Date | null
+  validUntil: Date | null
+  usedAt: Date | null
+  userId: string | null
+  campaignId: string | null
+}
+
+export type CouponCountAggregateOutputType &#x3D; {
+  id: number
+  code: number
+  discountValue: number
+  status: number
+  createdAt: number
+  validUntil: number
+  usedAt: number
+  userId: number
+  campaignId: number
+  _all: number
+}
+
+
+export type CouponAvgAggregateInputType &#x3D; {
+  discountValue?: true
+}
+
+export type CouponSumAggregateInputType &#x3D; {
+  discountValue?: true
+}
+
+export type CouponMinAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  discountValue?: true
+  status?: true
+  createdAt?: true
+  validUntil?: true
+  usedAt?: true
+  userId?: true
+  campaignId?: true
+}
+
+export type CouponMaxAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  discountValue?: true
+  status?: true
+  createdAt?: true
+  validUntil?: true
+  usedAt?: true
+  userId?: true
+  campaignId?: true
+}
+
+export type CouponCountAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  discountValue?: true
+  status?: true
+  createdAt?: true
+  validUntil?: true
+  usedAt?: true
+  userId?: true
+  campaignId?: true
+  _all?: true
+}
+
+export type CouponAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Coupon to aggregate.
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Coupons to fetch.
+   */
+  orderBy?: Prisma.CouponOrderByWithRelationInput | Prisma.CouponOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CouponWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Coupons from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Coupons.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Coupons
+  **/
+  _count?: true | CouponCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: CouponAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CouponSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CouponMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CouponMaxAggregateInputType
+}
+
+export type GetCouponAggregateType&lt;T extends CouponAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCoupon]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCoupon[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCoupon[P]&gt;
+}
+
+
+
+
+export type CouponGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CouponWhereInput
+  orderBy?: Prisma.CouponOrderByWithAggregationInput | Prisma.CouponOrderByWithAggregationInput[]
+  by: Prisma.CouponScalarFieldEnum[] | Prisma.CouponScalarFieldEnum
+  having?: Prisma.CouponScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CouponCountAggregateInputType | true
+  _avg?: CouponAvgAggregateInputType
+  _sum?: CouponSumAggregateInputType
+  _min?: CouponMinAggregateInputType
+  _max?: CouponMaxAggregateInputType
+}
+
+export type CouponGroupByOutputType &#x3D; {
+  id: string
+  code: string
+  discountValue: runtime.Decimal
+  status: string
+  createdAt: Date
+  validUntil: Date | null
+  usedAt: Date | null
+  userId: string
+  campaignId: string
+  _count: CouponCountAggregateOutputType | null
+  _avg: CouponAvgAggregateOutputType | null
+  _sum: CouponSumAggregateOutputType | null
+  _min: CouponMinAggregateOutputType | null
+  _max: CouponMaxAggregateOutputType | null
+}
+
+export type GetCouponGroupByPayload&lt;T extends CouponGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CouponGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CouponGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CouponGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CouponGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CouponWhereInput &#x3D; {
+  AND?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
+  OR?: Prisma.CouponWhereInput[]
+  NOT?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  code?: Prisma.StringFilter&lt;&quot;Coupon&quot;&gt; | string
+  discountValue?: Prisma.DecimalFilter&lt;&quot;Coupon&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFilter&lt;&quot;Coupon&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Coupon&quot;&gt; | Date | string
+  validUntil?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  userId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}
+
+export type CouponOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  campaign?: Prisma.CampaignOrderByWithRelationInput
+}
+
+export type CouponWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  code?: string
+  AND?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
+  OR?: Prisma.CouponWhereInput[]
+  NOT?: Prisma.CouponWhereInput | Prisma.CouponWhereInput[]
+  discountValue?: Prisma.DecimalFilter&lt;&quot;Coupon&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFilter&lt;&quot;Coupon&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Coupon&quot;&gt; | Date | string
+  validUntil?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  userId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}, &quot;id&quot; | &quot;code&quot;&gt;
+
+export type CouponOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
+  usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  _count?: Prisma.CouponCountOrderByAggregateInput
+  _avg?: Prisma.CouponAvgOrderByAggregateInput
+  _max?: Prisma.CouponMaxOrderByAggregateInput
+  _min?: Prisma.CouponMinOrderByAggregateInput
+  _sum?: Prisma.CouponSumOrderByAggregateInput
+}
+
+export type CouponScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CouponScalarWhereWithAggregatesInput | Prisma.CouponScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CouponScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CouponScalarWhereWithAggregatesInput | Prisma.CouponScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | string
+  code?: Prisma.StringWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | string
+  discountValue?: Prisma.DecimalWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | Date | string
+  validUntil?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  usedAt?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | string
+  campaignId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Coupon&quot;&gt; | string
+}
+
+export type CouponCreateInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutCouponsInput
+  campaign: Prisma.CampaignCreateNestedOneWithoutCouponsInput
+}
+
+export type CouponUncheckedCreateInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  userId: string
+  campaignId: string
+}
+
+export type CouponUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutCouponsNestedInput
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutCouponsNestedInput
+}
+
+export type CouponUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CouponCreateManyInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  userId: string
+  campaignId: string
+}
+
+export type CouponUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type CouponUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CouponListRelationFilter &#x3D; {
+  every?: Prisma.CouponWhereInput
+  some?: Prisma.CouponWhereInput
+  none?: Prisma.CouponWhereInput
+}
+
+export type CouponOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type CouponCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  validUntil?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CouponAvgOrderByAggregateInput &#x3D; {
+  discountValue?: Prisma.SortOrder
+}
+
+export type CouponMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  validUntil?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CouponMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  discountValue?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  validUntil?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CouponSumOrderByAggregateInput &#x3D; {
+  discountValue?: Prisma.SortOrder
+}
+
+export type CouponCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt; | Prisma.CouponCreateWithoutUserInput[] | Prisma.CouponUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutUserInput | Prisma.CouponCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CouponCreateManyUserInputEnvelope
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+}
+
+export type CouponUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt; | Prisma.CouponCreateWithoutUserInput[] | Prisma.CouponUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutUserInput | Prisma.CouponCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CouponCreateManyUserInputEnvelope
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+}
+
+export type CouponUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt; | Prisma.CouponCreateWithoutUserInput[] | Prisma.CouponUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutUserInput | Prisma.CouponCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CouponUpsertWithWhereUniqueWithoutUserInput | Prisma.CouponUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CouponCreateManyUserInputEnvelope
+  set?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  disconnect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  delete?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  update?: Prisma.CouponUpdateWithWhereUniqueWithoutUserInput | Prisma.CouponUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CouponUpdateManyWithWhereWithoutUserInput | Prisma.CouponUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+}
+
+export type CouponUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt; | Prisma.CouponCreateWithoutUserInput[] | Prisma.CouponUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutUserInput | Prisma.CouponCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CouponUpsertWithWhereUniqueWithoutUserInput | Prisma.CouponUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CouponCreateManyUserInputEnvelope
+  set?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  disconnect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  delete?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  update?: Prisma.CouponUpdateWithWhereUniqueWithoutUserInput | Prisma.CouponUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CouponUpdateManyWithWhereWithoutUserInput | Prisma.CouponUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+}
+
+export type CouponCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt; | Prisma.CouponCreateWithoutCampaignInput[] | Prisma.CouponUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutCampaignInput | Prisma.CouponCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.CouponCreateManyCampaignInputEnvelope
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+}
+
+export type CouponUncheckedCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt; | Prisma.CouponCreateWithoutCampaignInput[] | Prisma.CouponUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutCampaignInput | Prisma.CouponCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.CouponCreateManyCampaignInputEnvelope
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+}
+
+export type CouponUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt; | Prisma.CouponCreateWithoutCampaignInput[] | Prisma.CouponUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutCampaignInput | Prisma.CouponCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.CouponUpsertWithWhereUniqueWithoutCampaignInput | Prisma.CouponUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.CouponCreateManyCampaignInputEnvelope
+  set?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  disconnect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  delete?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  update?: Prisma.CouponUpdateWithWhereUniqueWithoutCampaignInput | Prisma.CouponUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.CouponUpdateManyWithWhereWithoutCampaignInput | Prisma.CouponUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+}
+
+export type CouponUncheckedUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt; | Prisma.CouponCreateWithoutCampaignInput[] | Prisma.CouponUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CouponCreateOrConnectWithoutCampaignInput | Prisma.CouponCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.CouponUpsertWithWhereUniqueWithoutCampaignInput | Prisma.CouponUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.CouponCreateManyCampaignInputEnvelope
+  set?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  disconnect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  delete?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  connect?: Prisma.CouponWhereUniqueInput | Prisma.CouponWhereUniqueInput[]
+  update?: Prisma.CouponUpdateWithWhereUniqueWithoutCampaignInput | Prisma.CouponUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.CouponUpdateManyWithWhereWithoutCampaignInput | Prisma.CouponUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+}
+
+export type CouponCreateWithoutUserInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  campaign: Prisma.CampaignCreateNestedOneWithoutCouponsInput
+}
+
+export type CouponUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  campaignId: string
+}
+
+export type CouponCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CouponCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.CouponCreateManyUserInput | Prisma.CouponCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type CouponUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CouponUpdateWithoutUserInput, Prisma.CouponUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.CouponCreateWithoutUserInput, Prisma.CouponUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CouponUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CouponUpdateWithoutUserInput, Prisma.CouponUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type CouponUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.CouponScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CouponUpdateManyMutationInput, Prisma.CouponUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type CouponScalarWhereInput &#x3D; {
+  AND?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+  OR?: Prisma.CouponScalarWhereInput[]
+  NOT?: Prisma.CouponScalarWhereInput | Prisma.CouponScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  code?: Prisma.StringFilter&lt;&quot;Coupon&quot;&gt; | string
+  discountValue?: Prisma.DecimalFilter&lt;&quot;Coupon&quot;&gt; | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFilter&lt;&quot;Coupon&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Coupon&quot;&gt; | Date | string
+  validUntil?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;Coupon&quot;&gt; | Date | string | null
+  userId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Coupon&quot;&gt; | string
+}
+
+export type CouponCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutCouponsInput
+}
+
+export type CouponUncheckedCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  userId: string
+}
+
+export type CouponCreateOrConnectWithoutCampaignInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type CouponCreateManyCampaignInputEnvelope &#x3D; {
+  data: Prisma.CouponCreateManyCampaignInput | Prisma.CouponCreateManyCampaignInput[]
+  skipDuplicates?: boolean
+}
+
+export type CouponUpsertWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CouponUpdateWithoutCampaignInput, Prisma.CouponUncheckedUpdateWithoutCampaignInput&gt;
+  create: Prisma.XOR&lt;Prisma.CouponCreateWithoutCampaignInput, Prisma.CouponUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type CouponUpdateWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.CouponWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CouponUpdateWithoutCampaignInput, Prisma.CouponUncheckedUpdateWithoutCampaignInput&gt;
+}
+
+export type CouponUpdateManyWithWhereWithoutCampaignInput &#x3D; {
+  where: Prisma.CouponScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CouponUpdateManyMutationInput, Prisma.CouponUncheckedUpdateManyWithoutCampaignInput&gt;
+}
+
+export type CouponCreateManyUserInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  campaignId: string
+}
+
+export type CouponUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutCouponsNestedInput
+}
+
+export type CouponUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CouponUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CouponCreateManyCampaignInput &#x3D; {
+  id?: string
+  code: string
+  discountValue: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status: string
+  createdAt?: Date | string
+  validUntil?: Date | string | null
+  usedAt?: Date | string | null
+  userId: string
+}
+
+export type CouponUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutCouponsNestedInput
+}
+
+export type CouponUncheckedUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CouponUncheckedUpdateManyWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  discountValue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+
+export type CouponSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  discountValue?: boolean
+  status?: boolean
+  createdAt?: boolean
+  validUntil?: boolean
+  usedAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;coupon&quot;]&gt;
+
+export type CouponSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  discountValue?: boolean
+  status?: boolean
+  createdAt?: boolean
+  validUntil?: boolean
+  usedAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;coupon&quot;]&gt;
+
+export type CouponSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  discountValue?: boolean
+  status?: boolean
+  createdAt?: boolean
+  validUntil?: boolean
+  usedAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;coupon&quot;]&gt;
+
+export type CouponSelectScalar &#x3D; {
+  id?: boolean
+  code?: boolean
+  discountValue?: boolean
+  status?: boolean
+  createdAt?: boolean
+  validUntil?: boolean
+  usedAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+}
+
+export type CouponOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;code&quot; | &quot;discountValue&quot; | &quot;status&quot; | &quot;createdAt&quot; | &quot;validUntil&quot; | &quot;usedAt&quot; | &quot;userId&quot; | &quot;campaignId&quot;, ExtArgs[&quot;result&quot;][&quot;coupon&quot;]&gt;
+export type CouponInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type CouponIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type CouponIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $CouponPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Coupon&quot;
+  objects: {
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    campaign: Prisma.$CampaignPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    code: string
+    discountValue: runtime.Decimal
+    status: string
+    createdAt: Date
+    validUntil: Date | null
+    usedAt: Date | null
+    userId: string
+    campaignId: string
+  }, ExtArgs[&quot;result&quot;][&quot;coupon&quot;]&gt;
+  composites: {}
+}
+
+export type CouponGetPayload&lt;S extends boolean | null | undefined | CouponDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload, S&gt;
+
+export type CouponCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CouponFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CouponCountAggregateInputType | true
+  }
+
+export interface CouponDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Coupon&#x27;], meta: { name: &#x27;Coupon&#x27; } }
+  /**
+   * Find zero or one Coupon that matches the filter.
+   * @param {CouponFindUniqueArgs} args - Arguments to find a Coupon
+   * @example
+   * // Get one Coupon
+   * const coupon &#x3D; await prisma.coupon.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CouponFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Coupon that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CouponFindUniqueOrThrowArgs} args - Arguments to find a Coupon
+   * @example
+   * // Get one Coupon
+   * const coupon &#x3D; await prisma.coupon.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CouponFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Coupon that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponFindFirstArgs} args - Arguments to find a Coupon
+   * @example
+   * // Get one Coupon
+   * const coupon &#x3D; await prisma.coupon.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CouponFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Coupon that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponFindFirstOrThrowArgs} args - Arguments to find a Coupon
+   * @example
+   * // Get one Coupon
+   * const coupon &#x3D; await prisma.coupon.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CouponFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Coupons that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Coupons
+   * const coupons &#x3D; await prisma.coupon.findMany()
+   * 
+   * // Get first 10 Coupons
+   * const coupons &#x3D; await prisma.coupon.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const couponWithIdOnly &#x3D; await prisma.coupon.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends CouponFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Coupon.
+   * @param {CouponCreateArgs} args - Arguments to create a Coupon.
+   * @example
+   * // Create one Coupon
+   * const Coupon &#x3D; await prisma.coupon.create({
+   *   data: {
+   *     // ... data to create a Coupon
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CouponCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Coupons.
+   * @param {CouponCreateManyArgs} args - Arguments to create many Coupons.
+   * @example
+   * // Create many Coupons
+   * const coupon &#x3D; await prisma.coupon.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CouponCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Coupons and returns the data saved in the database.
+   * @param {CouponCreateManyAndReturnArgs} args - Arguments to create many Coupons.
+   * @example
+   * // Create many Coupons
+   * const coupon &#x3D; await prisma.coupon.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Coupons and only return the &#x60;id&#x60;
+   * const couponWithIdOnly &#x3D; await prisma.coupon.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CouponCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Coupon.
+   * @param {CouponDeleteArgs} args - Arguments to delete one Coupon.
+   * @example
+   * // Delete one Coupon
+   * const Coupon &#x3D; await prisma.coupon.delete({
+   *   where: {
+   *     // ... filter to delete one Coupon
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CouponDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Coupon.
+   * @param {CouponUpdateArgs} args - Arguments to update one Coupon.
+   * @example
+   * // Update one Coupon
+   * const coupon &#x3D; await prisma.coupon.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CouponUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Coupons.
+   * @param {CouponDeleteManyArgs} args - Arguments to filter Coupons to delete.
+   * @example
+   * // Delete a few Coupons
+   * const { count } &#x3D; await prisma.coupon.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CouponDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CouponDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Coupons.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Coupons
+   * const coupon &#x3D; await prisma.coupon.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CouponUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Coupons and returns the data updated in the database.
+   * @param {CouponUpdateManyAndReturnArgs} args - Arguments to update many Coupons.
+   * @example
+   * // Update many Coupons
+   * const coupon &#x3D; await prisma.coupon.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Coupons and only return the &#x60;id&#x60;
+   * const couponWithIdOnly &#x3D; await prisma.coupon.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CouponUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Coupon.
+   * @param {CouponUpsertArgs} args - Arguments to update or create a Coupon.
+   * @example
+   * // Update or create a Coupon
+   * const coupon &#x3D; await prisma.coupon.upsert({
+   *   create: {
+   *     // ... data to create a Coupon
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Coupon we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CouponUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CouponUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CouponClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Coupons.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponCountArgs} args - Arguments to filter Coupons to count.
+   * @example
+   * // Count the number of Coupons
+   * const count &#x3D; await prisma.coupon.count({
+   *   where: {
+   *     // ... the filter for the Coupons we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CouponCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CouponCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CouponCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Coupon.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CouponAggregateArgs&gt;(args: Prisma.Subset&lt;T, CouponAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCouponAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Coupon.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CouponGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CouponGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CouponGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CouponGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CouponGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCouponGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Coupon model
+ */
+readonly fields: CouponFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Coupon.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CouponClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  campaign&lt;T extends Prisma.CampaignDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Coupon model
+ */
+export interface CouponFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;String&#x27;&gt;
+  readonly code: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;String&#x27;&gt;
+  readonly discountValue: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;Decimal&#x27;&gt;
+  readonly status: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;String&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;DateTime&#x27;&gt;
+  readonly validUntil: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;DateTime&#x27;&gt;
+  readonly usedAt: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;DateTime&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;String&#x27;&gt;
+  readonly campaignId: Prisma.FieldRef&lt;&quot;Coupon&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Coupon findUnique
+ */
+export type CouponFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Coupon to fetch.
+   */
+  where: Prisma.CouponWhereUniqueInput
+}
+
+/**
+ * Coupon findUniqueOrThrow
+ */
+export type CouponFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Coupon to fetch.
+   */
+  where: Prisma.CouponWhereUniqueInput
+}
+
+/**
+ * Coupon findFirst
+ */
+export type CouponFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Coupon to fetch.
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Coupons to fetch.
+   */
+  orderBy?: Prisma.CouponOrderByWithRelationInput | Prisma.CouponOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Coupons.
+   */
+  cursor?: Prisma.CouponWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Coupons from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Coupons.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Coupons.
+   */
+  distinct?: Prisma.CouponScalarFieldEnum | Prisma.CouponScalarFieldEnum[]
+}
+
+/**
+ * Coupon findFirstOrThrow
+ */
+export type CouponFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Coupon to fetch.
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Coupons to fetch.
+   */
+  orderBy?: Prisma.CouponOrderByWithRelationInput | Prisma.CouponOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Coupons.
+   */
+  cursor?: Prisma.CouponWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Coupons from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Coupons.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Coupons.
+   */
+  distinct?: Prisma.CouponScalarFieldEnum | Prisma.CouponScalarFieldEnum[]
+}
+
+/**
+ * Coupon findMany
+ */
+export type CouponFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Coupons to fetch.
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Coupons to fetch.
+   */
+  orderBy?: Prisma.CouponOrderByWithRelationInput | Prisma.CouponOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Coupons.
+   */
+  cursor?: Prisma.CouponWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Coupons from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Coupons.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Coupons.
+   */
+  distinct?: Prisma.CouponScalarFieldEnum | Prisma.CouponScalarFieldEnum[]
+}
+
+/**
+ * Coupon create
+ */
+export type CouponCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Coupon.
+   */
+  data: Prisma.XOR&lt;Prisma.CouponCreateInput, Prisma.CouponUncheckedCreateInput&gt;
+}
+
+/**
+ * Coupon createMany
+ */
+export type CouponCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Coupons.
+   */
+  data: Prisma.CouponCreateManyInput | Prisma.CouponCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Coupon createManyAndReturn
+ */
+export type CouponCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Coupons.
+   */
+  data: Prisma.CouponCreateManyInput | Prisma.CouponCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Coupon update
+ */
+export type CouponUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Coupon.
+   */
+  data: Prisma.XOR&lt;Prisma.CouponUpdateInput, Prisma.CouponUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Coupon to update.
+   */
+  where: Prisma.CouponWhereUniqueInput
+}
+
+/**
+ * Coupon updateMany
+ */
+export type CouponUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Coupons.
+   */
+  data: Prisma.XOR&lt;Prisma.CouponUpdateManyMutationInput, Prisma.CouponUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Coupons to update
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * Limit how many Coupons to update.
+   */
+  limit?: number
+}
+
+/**
+ * Coupon updateManyAndReturn
+ */
+export type CouponUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Coupons.
+   */
+  data: Prisma.XOR&lt;Prisma.CouponUpdateManyMutationInput, Prisma.CouponUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Coupons to update
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * Limit how many Coupons to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Coupon upsert
+ */
+export type CouponUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Coupon to update in case it exists.
+   */
+  where: Prisma.CouponWhereUniqueInput
+  /**
+   * In case the Coupon found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Coupon with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CouponCreateInput, Prisma.CouponUncheckedCreateInput&gt;
+  /**
+   * In case the Coupon was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CouponUpdateInput, Prisma.CouponUncheckedUpdateInput&gt;
+}
+
+/**
+ * Coupon delete
+ */
+export type CouponDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Coupon to delete.
+   */
+  where: Prisma.CouponWhereUniqueInput
+}
+
+/**
+ * Coupon deleteMany
+ */
+export type CouponDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Coupons to delete
+   */
+  where?: Prisma.CouponWhereInput
+  /**
+   * Limit how many Coupons to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Coupon without action
+ */
+export type CouponDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CouponDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

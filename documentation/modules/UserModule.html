@@ -1,0 +1,691 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content module">
+                   <div class="content-data">
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+    <li class="breadcrumb-item">Modules</li>
+    <li class="breadcrumb-item" >UserModule</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/users/user.module.ts</code>
+</div>
+
+<div class="text-center module-graph-container">
+    <div id="module-graph-svg">
+        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.47.0 (20210316.0004)
+ -->
+<!-- Title: dependencies Pages: 1 -->
+<svg width="1712pt" height="284pt"
+ viewBox="0.00 0.00 1712.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 280)">
+<title>dependencies</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-280 1708,-280 1708,4 -4,4"/>
+<text text-anchor="start" x="831.01" y="-42.4" font-family="Times-12" font-weight="bold" font-size="14.00">Legend</text>
+<polygon fill="#ffffb3" stroke="transparent" points="618,-10 618,-30 638,-30 638,-10 618,-10"/>
+<text text-anchor="start" x="641.63" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Declarations</text>
+<polygon fill="#8dd3c7" stroke="transparent" points="731,-10 731,-30 751,-30 751,-10 731,-10"/>
+<text text-anchor="start" x="754.73" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Module</text>
+<polygon fill="#80b1d3" stroke="transparent" points="817,-10 817,-30 837,-30 837,-10 817,-10"/>
+<text text-anchor="start" x="840.78" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Bootstrap</text>
+<polygon fill="#fdb462" stroke="transparent" points="914,-10 914,-30 934,-30 934,-10 914,-10"/>
+<text text-anchor="start" x="937.67" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Providers</text>
+<polygon fill="#fb8072" stroke="transparent" points="1010,-10 1010,-30 1030,-30 1030,-10 1010,-10"/>
+<text text-anchor="start" x="1033.73" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Exports</text>
+<g id="clust1" class="cluster">
+<title>cluster_UserModule</title>
+<polygon fill="none" stroke="black" stroke-dasharray="1,5" points="8,-70 8,-268 1696,-268 1696,-70 8,-70"/>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_UserModule_providers</title>
+<polygon fill="none" stroke="black" points="138,-78 138,-130 1688,-130 1688,-78 138,-78"/>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_UserModule_exports</title>
+<polygon fill="none" stroke="black" points="732,-208 732,-260 936,-260 936,-208 732,-208"/>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_UserModule_imports</title>
+<polygon fill="none" stroke="black" points="16,-78 16,-130 130,-130 130,-78 16,-78"/>
+</g>
+<!-- PrismaModule -->
+<g id="node1" class="node"><a xlink:href="../modules/PrismaModule.html" href="../modules/PrismaModule.html" target="_top">
+<title>PrismaModule</title>
+<polygon fill="#8dd3c7" stroke="black" points="122.43,-122 119.43,-126 98.43,-126 95.43,-122 23.57,-122 23.57,-86 122.43,-86 122.43,-122"/>
+<text text-anchor="middle" x="73" y="-99.8" font-family="Times,serif" font-size="14.00">PrismaModule</text>
+</a></g>
+<!-- UserModule -->
+<g id="node2" class="node"><a xlink:href="../modules/UserModule.html" href="../modules/UserModule.html" target="_top">
+<title>UserModule</title>
+<polygon fill="#8dd3c7" stroke="black" points="877.98,-187 874.98,-191 853.98,-191 850.98,-187 792.02,-187 792.02,-151 877.98,-151 877.98,-187"/>
+<text text-anchor="middle" x="835" y="-164.8" font-family="Times,serif" font-size="14.00">UserModule</text>
+</a></g>
+<!-- PrismaModule&#45;&gt;UserModule -->
+<g id="edge1" class="edge">
+<title>PrismaModule&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M73,-122.01C73,-144.49 73,-180 73,-180 73,-180 781.85,-180 781.85,-180"/>
+<polygon fill="black" stroke="black" points="781.85,-183.5 791.85,-180 781.85,-176.5 781.85,-183.5"/>
+</g>
+<!-- AuthGuard  -->
+<g id="node3" class="node"><a xlink:href="../guards/AuthGuard.html" href="../guards/AuthGuard.html" target="_top">
+<title>AuthGuard </title>
+<polygon fill="#fb8072" stroke="black" points="928.48,-252 845.52,-252 845.52,-216 928.48,-216 928.48,-252"/>
+<text text-anchor="middle" x="887" y="-229.8" font-family="Times,serif" font-size="14.00">AuthGuard </text>
+</a></g>
+<!-- UserModule&#45;&gt;AuthGuard  -->
+<g id="edge2" class="edge">
+<title>UserModule&#45;&gt;AuthGuard </title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M861.87,-187.11C861.87,-187.11 861.87,-205.99 861.87,-205.99"/>
+<polygon fill="black" stroke="black" points="858.37,-205.99 861.87,-215.99 865.37,-205.99 858.37,-205.99"/>
+</g>
+<!-- UserService  -->
+<g id="node4" class="node"><a xlink:href="../injectables/UserService.html" href="../injectables/UserService.html" target="_top">
+<title>UserService </title>
+<polygon fill="#fb8072" stroke="black" points="827.9,-252 740.1,-252 740.1,-216 827.9,-216 827.9,-252"/>
+<text text-anchor="middle" x="784" y="-229.8" font-family="Times,serif" font-size="14.00">UserService </text>
+</a></g>
+<!-- UserModule&#45;&gt;UserService  -->
+<g id="edge3" class="edge">
+<title>UserModule&#45;&gt;UserService </title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M809.98,-187.11C809.98,-187.11 809.98,-205.99 809.98,-205.99"/>
+<polygon fill="black" stroke="black" points="806.48,-205.99 809.98,-215.99 813.48,-205.99 806.48,-205.99"/>
+</g>
+<!-- AuthService -->
+<g id="node5" class="node"><a xlink:href="../injectables/AuthService.html" href="../injectables/AuthService.html" target="_top">
+<title>AuthService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1621" cy="-104" rx="59.11" ry="18"/>
+<text text-anchor="middle" x="1621" y="-99.8" font-family="Times,serif" font-size="14.00">AuthService</text>
+</a></g>
+<!-- AuthService&#45;&gt;UserModule -->
+<g id="edge4" class="edge">
+<title>AuthService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M1621,-122.01C1621,-144.49 1621,-180 1621,-180 1621,-180 888.1,-180 888.1,-180"/>
+<polygon fill="black" stroke="black" points="888.1,-176.5 878.1,-180 888.1,-183.5 888.1,-176.5"/>
+</g>
+<!-- DeleteUserService -->
+<g id="node6" class="node"><a xlink:href="../injectables/DeleteUserService.html" href="../injectables/DeleteUserService.html" target="_top">
+<title>DeleteUserService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1460" cy="-104" rx="83.34" ry="18"/>
+<text text-anchor="middle" x="1460" y="-99.8" font-family="Times,serif" font-size="14.00">DeleteUserService</text>
+</a></g>
+<!-- DeleteUserService&#45;&gt;UserModule -->
+<g id="edge5" class="edge">
+<title>DeleteUserService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M1460,-122.13C1460,-142.57 1460,-173 1460,-173 1460,-173 888.45,-173 888.45,-173"/>
+<polygon fill="black" stroke="black" points="888.45,-169.5 878.45,-173 888.45,-176.5 888.45,-169.5"/>
+</g>
+<!-- RefreshTokenService -->
+<g id="node7" class="node"><a xlink:href="../injectables/RefreshTokenService.html" href="../injectables/RefreshTokenService.html" target="_top">
+<title>RefreshTokenService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1264" cy="-104" rx="94.88" ry="18"/>
+<text text-anchor="middle" x="1264" y="-99.8" font-family="Times,serif" font-size="14.00">RefreshTokenService</text>
+</a></g>
+<!-- RefreshTokenService&#45;&gt;UserModule -->
+<g id="edge6" class="edge">
+<title>RefreshTokenService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M1264,-122.27C1264,-140.56 1264,-166 1264,-166 1264,-166 888.1,-166 888.1,-166"/>
+<polygon fill="black" stroke="black" points="888.1,-162.5 878.1,-166 888.1,-169.5 888.1,-162.5"/>
+</g>
+<!-- SignInService -->
+<g id="node8" class="node"><a xlink:href="../injectables/SignInService.html" href="../injectables/SignInService.html" target="_top">
+<title>SignInService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1086" cy="-104" rx="65.99" ry="18"/>
+<text text-anchor="middle" x="1086" y="-99.8" font-family="Times,serif" font-size="14.00">SignInService</text>
+</a></g>
+<!-- SignInService&#45;&gt;UserModule -->
+<g id="edge7" class="edge">
+<title>SignInService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M1086,-122.01C1086,-138.05 1086,-159 1086,-159 1086,-159 888.15,-159 888.15,-159"/>
+<polygon fill="black" stroke="black" points="888.15,-155.5 878.15,-159 888.15,-162.5 888.15,-155.5"/>
+</g>
+<!-- SignOutService -->
+<g id="node9" class="node"><a xlink:href="../injectables/SignOutService.html" href="../injectables/SignOutService.html" target="_top">
+<title>SignOutService</title>
+<ellipse fill="#fdb462" stroke="black" cx="930" cy="-104" rx="72.37" ry="18"/>
+<text text-anchor="middle" x="930" y="-99.8" font-family="Times,serif" font-size="14.00">SignOutService</text>
+</a></g>
+<!-- SignOutService&#45;&gt;UserModule -->
+<g id="edge8" class="edge">
+<title>SignOutService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M867.9,-113.31C867.9,-113.31 867.9,-140.85 867.9,-140.85"/>
+<polygon fill="black" stroke="black" points="864.4,-140.85 867.9,-150.85 871.4,-140.85 864.4,-140.85"/>
+</g>
+<!-- SupabaseAuthProvider -->
+<g id="node10" class="node"><a xlink:href="../injectables/SupabaseAuthProvider.html" href="../injectables/SupabaseAuthProvider.html" target="_top">
+<title>SupabaseAuthProvider</title>
+<ellipse fill="#fdb462" stroke="black" cx="740" cy="-104" rx="100.14" ry="18"/>
+<text text-anchor="middle" x="740" y="-99.8" font-family="Times,serif" font-size="14.00">SupabaseAuthProvider</text>
+</a></g>
+<!-- SupabaseAuthProvider&#45;&gt;UserModule -->
+<g id="edge9" class="edge">
+<title>SupabaseAuthProvider&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M816.04,-115.92C816.04,-115.92 816.04,-140.77 816.04,-140.77"/>
+<polygon fill="black" stroke="black" points="812.54,-140.77 816.04,-150.77 819.54,-140.77 812.54,-140.77"/>
+</g>
+<!-- UpdateUsersService -->
+<g id="node11" class="node"><a xlink:href="../injectables/UpdateUsersService.html" href="../injectables/UpdateUsersService.html" target="_top">
+<title>UpdateUsersService</title>
+<ellipse fill="#fdb462" stroke="black" cx="532" cy="-104" rx="89.72" ry="18"/>
+<text text-anchor="middle" x="532" y="-99.8" font-family="Times,serif" font-size="14.00">UpdateUsersService</text>
+</a></g>
+<!-- UpdateUsersService&#45;&gt;UserModule -->
+<g id="edge10" class="edge">
+<title>UpdateUsersService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M532,-122.01C532,-138.05 532,-159 532,-159 532,-159 781.91,-159 781.91,-159"/>
+<polygon fill="black" stroke="black" points="781.91,-162.5 791.91,-159 781.91,-155.5 781.91,-162.5"/>
+</g>
+<!-- UserRepository -->
+<g id="node12" class="node"><a xlink:href="../injectables/UserRepository.html" href="../injectables/UserRepository.html" target="_top">
+<title>UserRepository</title>
+<ellipse fill="#fdb462" stroke="black" cx="352" cy="-104" rx="71.79" ry="18"/>
+<text text-anchor="middle" x="352" y="-99.8" font-family="Times,serif" font-size="14.00">UserRepository</text>
+</a></g>
+<!-- UserRepository&#45;&gt;UserModule -->
+<g id="edge11" class="edge">
+<title>UserRepository&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M352,-122.27C352,-140.56 352,-166 352,-166 352,-166 781.71,-166 781.71,-166"/>
+<polygon fill="black" stroke="black" points="781.71,-169.5 791.71,-166 781.71,-162.5 781.71,-169.5"/>
+</g>
+<!-- UserService -->
+<g id="node13" class="node"><a xlink:href="../injectables/UserService.html" href="../injectables/UserService.html" target="_top">
+<title>UserService</title>
+<ellipse fill="#fdb462" stroke="black" cx="204" cy="-104" rx="58.44" ry="18"/>
+<text text-anchor="middle" x="204" y="-99.8" font-family="Times,serif" font-size="14.00">UserService</text>
+</a></g>
+<!-- UserService&#45;&gt;UserModule -->
+<g id="edge12" class="edge">
+<title>UserService&#45;&gt;UserModule</title>
+<path fill="none" stroke="black" d="M204,-122.13C204,-142.57 204,-173 204,-173 204,-173 781.63,-173 781.63,-173"/>
+<polygon fill="black" stroke="black" points="781.63,-176.5 791.63,-173 781.63,-169.5 781.63,-176.5"/>
+</g>
+</g>
+</svg>
+
+    </div>
+    <i id="fullscreen" class="icon ion-ios-resize module-graph-fullscreen-btn" aria-hidden="true"></i>
+    <div class="btn-group size-buttons">
+        <button id="zoom-in" class="btn btn-default btn-sm">Zoom in</button>
+        <button id="reset" class="btn btn-default btn-sm">Reset</button>
+        <button id="zoom-out" class="btn btn-default btn-sm">Zoom out</button>
+    </div>
+</div>
+<script src="../js/libs/svg-pan-zoom.min.js"></script>
+<script src="../js/svg-pan-zoom.controls.js"></script>
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item">
+        <a href="#info" 
+            class="nav-link"
+            class="nav-link active"
+            role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+    </li>
+    <li class="nav-item">
+        <a href="#source" 
+            class="nav-link"
+            
+            role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+
+        <div class="container-fluid module">
+            <div class="row">
+                <div class="col-sm-3">
+                    <h3>Providers<a href="https://angular.io/api/core/NgModule#providers" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module providers"><span class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../injectables/AuthService.html">AuthService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/DeleteUserService.html">DeleteUserService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/RefreshTokenService.html">RefreshTokenService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/SignInService.html">SignInService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/SignOutService.html">SignOutService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/SupabaseAuthProvider.html">SupabaseAuthProvider</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UpdateUsersService.html">UpdateUsersService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UserRepository.html">UserRepository</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UserService.html">UserService</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Controllers<a href="https://docs.nestjs.com/controllers" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module controllers"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../controllers/RegisterClientController.html">RegisterClientController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/RegisterManagerController.html">RegisterManagerController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/DeleteManagerController.html">DeleteManagerController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/DeleteClientController.html">DeleteClientController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/LoginController.html">LoginController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/SignOutController.html">SignOutController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/RefreshTokenController.html">RefreshTokenController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/UpdateUsersController.html">UpdateUsersController</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Imports<a href="https://angular.io/api/core/NgModule#imports" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module imports"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../modules/PrismaModule.html">PrismaModule</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Exports<a href="https://angular.io/api/core/NgModule#exports" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module exports"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../s/AuthGuard.html">AuthGuard</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UserService.html">UserService</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../modules/AppModule.html" target="_self" >AppModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../modules/CampaignModule.html" target="_self" >CampaignModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../modules/PrismaModule.html" target="_self" >PrismaModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../guards/AuthGuard.html" target="_self" >AuthGuard</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/RegisterClientController.html" target="_self" >RegisterClientController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/RegisterManagerController.html" target="_self" >RegisterManagerController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/DeleteManagerController.html" target="_self" >DeleteManagerController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/DeleteClientController.html" target="_self" >DeleteClientController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/LoginController.html" target="_self" >LoginController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/SignOutController.html" target="_self" >SignOutController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/RefreshTokenController.html" target="_self" >RefreshTokenController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/UpdateUsersController.html" target="_self" >UpdateUsersController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/DeleteUserService.html" target="_self" >DeleteUserService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/RefreshTokenService.html" target="_self" >RefreshTokenService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/SignInService.html" target="_self" >SignInService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/SignOutService.html" target="_self" >SignOutService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/SupabaseAuthProvider.html" target="_self" >SupabaseAuthProvider</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/UpdateUsersService.html" target="_self" >UpdateUsersService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/UserRepository.html" target="_self" >UserRepository</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { PrismaModule } from &#x27;@/shared/prisma/prismaService.module&#x27;;
+import { Module } from &#x27;@nestjs/common&#x27;;
+import { UserRepository } from &#x27;./repository/user.repository&#x27;;
+import { UserService } from &#x27;./app/service/users.service&#x27;;
+import { USER_REPOSITORY } from &#x27;./domain/interface/user.interface&#x27;;
+import { AuthService } from &#x27;./app/service/userAuth.service&#x27;;
+import { RegisterClientController } from &#x27;./presentation/controllers/auth/registerClient.controller&#x27;;
+import { RegisterManagerController } from &#x27;./presentation/controllers/auth/registerManager.controller&#x27;;
+import { DeleteManagerController } from &#x27;./presentation/controllers/user/deleteManager.controller&#x27;;
+import { DeleteClientController } from &#x27;./presentation/controllers/user/deleteClient.controller&#x27;;
+import { DeleteUserService } from &#x27;./app/service/deleteUser.service&#x27;;
+import { AUTH_PROVIDER } from &#x27;./domain/interface/authProvider&#x27;;
+import { SupabaseAuthProvider } from &#x27;@/infra/supabase/supabaseAuthProvider&#x27;;
+import { AuthGuard } from &#x27;./presentation/guards/auth/auth.guard&#x27;;
+import { LoginController } from &#x27;./presentation/controllers/auth/login.controller&#x27;;
+import { SignOutController } from &#x27;./presentation/controllers/auth/signout.controller&#x27;;
+import { SignInService } from &#x27;./app/service/signin.service&#x27;;
+import { SignOutService } from &#x27;./app/service/signout.service&#x27;;
+import { RefreshTokenService } from &#x27;./app/service/refreshToken.service&#x27;;
+import { RefreshTokenController } from &#x27;./presentation/controllers/auth/refreshToken.controller&#x27;;
+import { UpdateUsersService } from &#x27;./app/service/updateUsers.service&#x27;;
+import { UpdateUsersController } from &#x27;./presentation/controllers/user/updateUsers.controller&#x27;;
+
+@Module({
+  imports: [PrismaModule],
+  providers: [
+    UserService,
+    AuthService,
+    DeleteUserService,
+    AuthGuard,
+    SignInService,
+    SignOutService,
+    RefreshTokenService,
+    UpdateUsersService,
+    {
+      provide: USER_REPOSITORY,
+      useClass: UserRepository,
+    },
+    {
+      provide: AUTH_PROVIDER,
+      useClass: SupabaseAuthProvider,
+    },
+  ],
+  controllers: [
+    RegisterClientController,
+    RegisterManagerController,
+    DeleteManagerController,
+    DeleteClientController,
+    LoginController,
+    SignOutController,
+    RefreshTokenController,
+    UpdateUsersController,
+  ],
+
+  exports: [UserService, USER_REPOSITORY, AUTH_PROVIDER, AuthGuard],
+})
+export class UserModule {}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'module';
+            var COMPODOC_CURRENT_PAGE_URL = 'UserModule.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

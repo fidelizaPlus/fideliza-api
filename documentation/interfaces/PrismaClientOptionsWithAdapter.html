@@ -1,0 +1,2761 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  PrismaClientOptionsWithAdapter</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/internal/prismaNamespace.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p><code>PrismaClient</code> options for connecting to your database through a driver adapter. This is the common case in Prisma 7.</p>
+<p>Learn more: <a href="https://pris.ly/d/driver-adapters">https://pris.ly/d/driver-adapters</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../interfaces/PrismaClientBaseOptions.html" target="_self" >PrismaClientBaseOptions</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../interfaces/PrismaClientBaseOptions.html" target="_self" >PrismaClientBaseOptions</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#accelerateUrl" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">accelerateUrl</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#adapter" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">adapter</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#comments" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">comments</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#errorFormat" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">errorFormat</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#log" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">log</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#omit" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">omit</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#queryPlanCacheMaxSize" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">queryPlanCacheMaxSize</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#transactionOptions" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">transactionOptions</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="accelerateUrl"></a>
+                                <span class="name "><b>accelerateUrl</b>
+                                    <a href="#accelerateUrl">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>accelerateUrl:     <code>never</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>never</code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1861" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1861</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="adapter"></a>
+                                <span class="name "><b>adapter</b>
+                                    <a href="#adapter">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>adapter:         <code><a href="../miscellaneous/variables.html#Sql" target="_self" >runtime.SqlDriverAdapterFactory</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../miscellaneous/variables.html#Sql" target="_self" >runtime.SqlDriverAdapterFactory</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1860" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1860</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by <code>@prisma/adapter-pg</code>, <code>@prisma/adapter-libsql</code>, <code>@prisma/adapter-planetscale</code>, etc.</p>
+<p>A driver adapter is <strong>required</strong> unless you connect to your database through Prisma Accelerate (in which case use <code>accelerateUrl</code> instead).</p>
+<p>Learn more: <a href="https://pris.ly/d/driver-adapters">https://pris.ly/d/driver-adapters</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">import { PrismaPg } from &#39;&#64;prisma/adapter-pg&#39;
+import { PrismaClient } from &#39;./generated/prisma/client&#39;
+
+
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+const prisma = new PrismaClient({ adapter })</code></pre></div></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="comments"></a>
+                                <span class="name "><b>comments</b>
+                                    <a href="#comments">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>comments:         <code><a href="../miscellaneous/variables.html#Sql" target="_self" >runtime.SqlCommenterPlugin[]</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../miscellaneous/variables.html#Sql" target="_self" >runtime.SqlCommenterPlugin[]</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1805" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1805</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>SQL commenter plugins that add metadata to SQL queries as comments.
+Comments follow the sqlcommenter format: <a href="https://google.github.io/sqlcommenter/">https://google.github.io/sqlcommenter/</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const prisma = new PrismaClient({
+  adapter,
+  comments: [
+    traceContext(),
+    queryInsights(),
+  ],
+})</code></pre></div></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="errorFormat"></a>
+                                <span class="name "><b>errorFormat</b>
+                                    <a href="#errorFormat">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>errorFormat:         <code><a href="../miscellaneous/typealiases.html#ErrorFormat" target="_self" >ErrorFormat</a></code>
+</code>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td class="col-md-4">
+                                <i>Default value : </i><code>&quot;colorless&quot;
+</code>
+                            </td>
+                        </tr>
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#ErrorFormat" target="_self" >ErrorFormat</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1739" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1739</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>&quot;colorless&quot;</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="log"></a>
+                                <span class="name "><b>log</b>
+                                    <a href="#log">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>log:     <code>(LogLevel | LogDefinition)[]</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>(LogLevel | LogDefinition)[]</code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1764" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1764</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><b>Example :</b><div><pre class="line-numbers"><code class="language-none">// Shorthand for `emit: &#39;stdout&#39;`
+log: [&#39;query&#39;, &#39;info&#39;, &#39;warn&#39;, &#39;error&#39;]
+
+
+// Emit as events only
+log: [
+  { emit: &#39;event&#39;, level: &#39;query&#39; },
+  { emit: &#39;event&#39;, level: &#39;info&#39; },
+  { emit: &#39;event&#39;, level: &#39;warn&#39; }
+  { emit: &#39;event&#39;, level: &#39;error&#39; }
+]
+
+
+/ Emit as events and log to stdout
+og: [
+ { emit: &#39;stdout&#39;, level: &#39;query&#39; },
+ { emit: &#39;stdout&#39;, level: &#39;info&#39; },
+ { emit: &#39;stdout&#39;, level: &#39;warn&#39; }
+ { emit: &#39;stdout&#39;, level: &#39;error&#39; }
+
+</code></pre></div><p>Read more in our <a href="https://pris.ly/d/logging">docs</a>.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="omit"></a>
+                                <span class="name "><b>omit</b>
+                                    <a href="#omit">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>omit:         <code><a href="../miscellaneous/typealiases.html#GlobalOmitConfig" target="_self" >GlobalOmitConfig</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#GlobalOmitConfig" target="_self" >GlobalOmitConfig</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1789" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1789</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Global configuration for omitting model fields by default.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const prisma = new PrismaClient({
+  omit: {
+    user: {
+      password: true
+    }
+  }
+})</code></pre></div></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="queryPlanCacheMaxSize"></a>
+                                <span class="name "><b>queryPlanCacheMaxSize</b>
+                                    <a href="#queryPlanCacheMaxSize">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>queryPlanCacheMaxSize:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1820" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1820</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Optional maximum size for the query plan cache. If not provided, a default size will be used.
+A value of <code>0</code> can be used to disable the cache entirely. A higher cache size can improve
+performance for applications that execute a large number of unique queries, while a smaller
+cache size can reduce memory usage.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const prisma = new PrismaClient({
+  adapter,
+  queryPlanCacheMaxSize: 100,
+})</code></pre></div></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="transactionOptions"></a>
+                                <span class="name "><b>transactionOptions</b>
+                                    <a href="#transactionOptions">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>transactionOptions:     <code>{ maxWait?: number; timeout?: number; isolationLevel?: TransactionIsolationLevel }</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>{ maxWait?: number; timeout?: number; isolationLevel?: TransactionIsolationLevel }</code>
+
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-nested-properties">
+                                        <i>Properties :</i>
+                                        <ul class="index-list">
+                                                <li>
+                                                    <span class="io-nested-property-name"><code>maxWait?:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code></span>
+                                                </li>
+                                                <li>
+                                                    <span class="io-nested-property-name"><code>timeout?:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code></span>
+                                                </li>
+                                                <li>
+                                                    <span class="io-nested-property-name"><code>isolationLevel?:         <code><a href="../miscellaneous/variables.html#TransactionIsolationLevel" target="_self" >TransactionIsolationLevel</a></code>
+</code></span>
+                                                </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Optional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1770" class="link-to-prism">generated/prisma/internal/prismaNamespace.ts:1770</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>The default values for transactionOptions
+maxWait ?= 2000
+timeout ?= 5000</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as Prisma from &quot;../models.js&quot;
+import { type PrismaClient } from &quot;./class.js&quot;
+
+export type * from &#x27;../models.js&#x27;
+
+export type DMMF &#x3D; typeof runtime.DMMF
+
+export type PrismaPromise&lt;T&gt; &#x3D; runtime.Types.Public.PrismaPromise&lt;T&gt;
+
+/**
+ * Prisma Errors
+ */
+
+export const PrismaClientKnownRequestError &#x3D; runtime.PrismaClientKnownRequestError
+export type PrismaClientKnownRequestError &#x3D; runtime.PrismaClientKnownRequestError
+
+export const PrismaClientUnknownRequestError &#x3D; runtime.PrismaClientUnknownRequestError
+export type PrismaClientUnknownRequestError &#x3D; runtime.PrismaClientUnknownRequestError
+
+export const PrismaClientRustPanicError &#x3D; runtime.PrismaClientRustPanicError
+export type PrismaClientRustPanicError &#x3D; runtime.PrismaClientRustPanicError
+
+export const PrismaClientInitializationError &#x3D; runtime.PrismaClientInitializationError
+export type PrismaClientInitializationError &#x3D; runtime.PrismaClientInitializationError
+
+export const PrismaClientValidationError &#x3D; runtime.PrismaClientValidationError
+export type PrismaClientValidationError &#x3D; runtime.PrismaClientValidationError
+
+/**
+ * Re-export of sql-template-tag
+ */
+export const sql &#x3D; runtime.sqltag
+export const empty &#x3D; runtime.empty
+export const join &#x3D; runtime.join
+export const raw &#x3D; runtime.raw
+export const Sql &#x3D; runtime.Sql
+export type Sql &#x3D; runtime.Sql
+
+
+
+/**
+ * Decimal.js
+ */
+export const Decimal &#x3D; runtime.Decimal
+export type Decimal &#x3D; runtime.Decimal
+
+export type DecimalJsLike &#x3D; runtime.DecimalJsLike
+
+/**
+* Extensions
+*/
+export type Extension &#x3D; runtime.Types.Extensions.UserArgs
+export const getExtensionContext &#x3D; runtime.Extensions.getExtensionContext
+export type Args&lt;T, F extends runtime.Operation&gt; &#x3D; runtime.Types.Public.Args&lt;T, F&gt;
+export type Payload&lt;T, F extends runtime.Operation &#x3D; never&gt; &#x3D; runtime.Types.Public.Payload&lt;T, F&gt;
+export type Result&lt;T, A, F extends runtime.Operation&gt; &#x3D; runtime.Types.Public.Result&lt;T, A, F&gt;
+export type Exact&lt;A, W&gt; &#x3D; runtime.Types.Public.Exact&lt;A, W&gt;
+
+export type PrismaVersion &#x3D; {
+  client: string
+  engine: string
+}
+
+/**
+ * Prisma Client JS version: 7.9.1
+ * Query Engine version: e922089b7d7502aff4249d5da3420f6fa55fc6ad
+ */
+export const prismaVersion: PrismaVersion &#x3D; {
+  client: &quot;7.9.1&quot;,
+  engine: &quot;e922089b7d7502aff4249d5da3420f6fa55fc6ad&quot;
+}
+
+/**
+ * Utility Types
+ */
+
+export type Bytes &#x3D; runtime.Bytes
+export type JsonObject &#x3D; runtime.JsonObject
+export type JsonArray &#x3D; runtime.JsonArray
+export type JsonValue &#x3D; runtime.JsonValue
+export type InputJsonObject &#x3D; runtime.InputJsonObject
+export type InputJsonArray &#x3D; runtime.InputJsonArray
+export type InputJsonValue &#x3D; runtime.InputJsonValue
+
+
+export const NullTypes &#x3D; {
+  DbNull: runtime.NullTypes.DbNull as (new (secret: never) &#x3D;&gt; typeof runtime.DbNull),
+  JsonNull: runtime.NullTypes.JsonNull as (new (secret: never) &#x3D;&gt; typeof runtime.JsonNull),
+  AnyNull: runtime.NullTypes.AnyNull as (new (secret: never) &#x3D;&gt; typeof runtime.AnyNull),
+}
+/**
+ * Helper for filtering JSON entries that have &#x60;null&#x60; on the database (empty on the db)
+ *
+ * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
+ */
+export const DbNull &#x3D; runtime.DbNull
+
+/**
+ * Helper for filtering JSON entries that have JSON &#x60;null&#x60; values (not empty on the db)
+ *
+ * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
+ */
+export const JsonNull &#x3D; runtime.JsonNull
+
+/**
+ * Helper for filtering JSON entries that are &#x60;Prisma.DbNull&#x60; or &#x60;Prisma.JsonNull&#x60;
+ *
+ * @see https://www.prisma.io/docs/concepts/components/prisma-client/working-with-fields/working-with-json-fields#filtering-on-a-json-field
+ */
+export const AnyNull &#x3D; runtime.AnyNull
+
+
+type SelectAndInclude &#x3D; {
+  select: any
+  include: any
+}
+
+type SelectAndOmit &#x3D; {
+  select: any
+  omit: any
+}
+
+/**
+ * From T, pick a set of properties whose keys are in the union K
+ */
+type Prisma__Pick&lt;T, K extends keyof T&gt; &#x3D; {
+    [P in K]: T[P];
+};
+
+export type Enumerable&lt;T&gt; &#x3D; T | Array&lt;T&gt;;
+
+/**
+ * Subset
+ * @desc From &#x60;T&#x60; pick properties that exist in &#x60;U&#x60;. Simple version of Intersection
+ */
+export type Subset&lt;T, U&gt; &#x3D; {
+  [key in keyof T]: key extends keyof U ? T[key] : never;
+};
+
+/**
+ * Resolved type of the argument passed to the &#x60;PrismaClient&#x60; constructor.
+ *
+ * When called without a narrower options type (the common case), this resolves
+ * to &#x60;PrismaClientOptions&#x60; directly, which produces a clear TypeScript error
+ * message (&#x60;not assignable to parameter of type &#x27;PrismaClientOptions&#x27;&#x60;) when
+ * the argument is missing or incomplete. When the user supplies a narrower
+ * options type (e.g. via a literal), it falls back to &#x60;Subset&#x60; to keep
+ * filtering out unknown properties.
+ */
+export type PrismaClientConstructorArgs&lt;Options extends PrismaClientOptions&gt; &#x3D;
+  [PrismaClientOptions] extends [Options] ? PrismaClientOptions : Subset&lt;Options, PrismaClientOptions&gt;;
+
+/**
+ * SelectSubset
+ * @desc From &#x60;T&#x60; pick properties that exist in &#x60;U&#x60;. Simple version of Intersection.
+ * Additionally, it validates, if both select and include are present. If the case, it errors.
+ */
+export type SelectSubset&lt;T, U&gt; &#x3D; {
+  [key in keyof T]: key extends keyof U ? T[key] : never
+} &amp;
+  (T extends SelectAndInclude
+    ? &#x27;Please either choose &#x60;select&#x60; or &#x60;include&#x60;.&#x27;
+    : T extends SelectAndOmit
+      ? &#x27;Please either choose &#x60;select&#x60; or &#x60;omit&#x60;.&#x27;
+      : {})
+
+/**
+ * Subset + Intersection
+ * @desc From &#x60;T&#x60; pick properties that exist in &#x60;U&#x60; and intersect &#x60;K&#x60;
+ */
+export type SubsetIntersection&lt;T, U, K&gt; &#x3D; {
+  [key in keyof T]: key extends keyof U ? T[key] : never
+} &amp;
+  K
+
+type Without&lt;T, U&gt; &#x3D; { [P in Exclude&lt;keyof T, keyof U&gt;]?: never };
+
+/**
+ * XOR is needed to have a real mutually exclusive union type
+ * https://stackoverflow.com/questions/42123407/does-typescript-support-mutually-exclusive-types
+ */
+export type XOR&lt;T, U&gt; &#x3D;
+  T extends object ?
+  U extends object ?
+    ((Without&lt;T, U&gt; &amp; U) | (Without&lt;U, T&gt; &amp; T)) &amp; object
+  : U : T
+
+
+/**
+ * Is T a Record?
+ */
+type IsObject&lt;T extends any&gt; &#x3D; T extends Array&lt;any&gt;
+? False
+: T extends Date
+? False
+: T extends Uint8Array
+? False
+: T extends BigInt
+? False
+: T extends object
+? True
+: False
+
+
+/**
+ * If it&#x27;s T[], return T
+ */
+export type UnEnumerate&lt;T extends unknown&gt; &#x3D; T extends Array&lt;infer U&gt; ? U : T
+
+/**
+ * From ts-toolbelt
+ */
+
+type __Either&lt;O extends object, K extends Key&gt; &#x3D; Omit&lt;O, K&gt; &amp;
+  {
+    // Merge all but K
+    [P in K]: Prisma__Pick&lt;O, P &amp; keyof O&gt; // With K possibilities
+  }[K]
+
+type EitherStrict&lt;O extends object, K extends Key&gt; &#x3D; Strict&lt;__Either&lt;O, K&gt;&gt;
+
+type EitherLoose&lt;O extends object, K extends Key&gt; &#x3D; ComputeRaw&lt;__Either&lt;O, K&gt;&gt;
+
+type _Either&lt;
+  O extends object,
+  K extends Key,
+  strict extends Boolean
+&gt; &#x3D; {
+  1: EitherStrict&lt;O, K&gt;
+  0: EitherLoose&lt;O, K&gt;
+}[strict]
+
+export type Either&lt;
+  O extends object,
+  K extends Key,
+  strict extends Boolean &#x3D; 1
+&gt; &#x3D; O extends unknown ? _Either&lt;O, K, strict&gt; : never
+
+export type Union &#x3D; any
+
+export type PatchUndefined&lt;O extends object, O1 extends object&gt; &#x3D; {
+  [K in keyof O]: O[K] extends undefined ? At&lt;O1, K&gt; : O[K]
+} &amp; {}
+
+/** Helper Types for &quot;Merge&quot; **/
+export type IntersectOf&lt;U extends Union&gt; &#x3D; (
+  U extends unknown ? (k: U) &#x3D;&gt; void : never
+) extends (k: infer I) &#x3D;&gt; void
+  ? I
+  : never
+
+export type Overwrite&lt;O extends object, O1 extends object&gt; &#x3D; {
+    [K in keyof O]: K extends keyof O1 ? O1[K] : O[K];
+} &amp; {};
+
+type _Merge&lt;U extends object&gt; &#x3D; IntersectOf&lt;Overwrite&lt;U, {
+    [K in keyof U]-?: At&lt;U, K&gt;;
+}&gt;&gt;;
+
+type Key &#x3D; string | number | symbol;
+type AtStrict&lt;O extends object, K extends Key&gt; &#x3D; O[K &amp; keyof O];
+type AtLoose&lt;O extends object, K extends Key&gt; &#x3D; O extends unknown ? AtStrict&lt;O, K&gt; : never;
+export type At&lt;O extends object, K extends Key, strict extends Boolean &#x3D; 1&gt; &#x3D; {
+    1: AtStrict&lt;O, K&gt;;
+    0: AtLoose&lt;O, K&gt;;
+}[strict];
+
+export type ComputeRaw&lt;A extends any&gt; &#x3D; A extends Function ? A : {
+  [K in keyof A]: A[K];
+} &amp; {};
+
+export type OptionalFlat&lt;O&gt; &#x3D; {
+  [K in keyof O]?: O[K];
+} &amp; {};
+
+type _Record&lt;K extends keyof any, T&gt; &#x3D; {
+  [P in K]: T;
+};
+
+// cause typescript not to expand types and preserve names
+type NoExpand&lt;T&gt; &#x3D; T extends unknown ? T : never;
+
+// this type assumes the passed object is entirely optional
+export type AtLeast&lt;O extends object, K extends string&gt; &#x3D; NoExpand&lt;
+  O extends unknown
+  ? | (K extends keyof O ? { [P in K]: O[P] } &amp; O : O)
+    | {[P in keyof O as P extends K ? P : never]-?: O[P]} &amp; O
+  : never&gt;;
+
+type _Strict&lt;U, _U &#x3D; U&gt; &#x3D; U extends unknown ? U &amp; OptionalFlat&lt;_Record&lt;Exclude&lt;Keys&lt;_U&gt;, keyof U&gt;, never&gt;&gt; : never;
+
+export type Strict&lt;U extends object&gt; &#x3D; ComputeRaw&lt;_Strict&lt;U&gt;&gt;;
+/** End Helper Types for &quot;Merge&quot; **/
+
+export type Merge&lt;U extends object&gt; &#x3D; ComputeRaw&lt;_Merge&lt;Strict&lt;U&gt;&gt;&gt;;
+
+export type Boolean &#x3D; True | False
+
+export type True &#x3D; 1
+
+export type False &#x3D; 0
+
+export type Not&lt;B extends Boolean&gt; &#x3D; {
+  0: 1
+  1: 0
+}[B]
+
+export type Extends&lt;A1 extends any, A2 extends any&gt; &#x3D; [A1] extends [never]
+  ? 0 // anything &#x60;never&#x60; is false
+  : A1 extends A2
+  ? 1
+  : 0
+
+export type Has&lt;U extends Union, U1 extends Union&gt; &#x3D; Not&lt;
+  Extends&lt;Exclude&lt;U1, U&gt;, U1&gt;
+&gt;
+
+export type Or&lt;B1 extends Boolean, B2 extends Boolean&gt; &#x3D; {
+  0: {
+    0: 0
+    1: 1
+  }
+  1: {
+    0: 1
+    1: 1
+  }
+}[B1][B2]
+
+export type Keys&lt;U extends Union&gt; &#x3D; U extends unknown ? keyof U : never
+
+export type GetScalarType&lt;T, O&gt; &#x3D; O extends object ? {
+  [P in keyof T]: P extends keyof O
+    ? O[P]
+    : never
+} : never
+
+type FieldPaths&lt;
+  T,
+  U &#x3D; Omit&lt;T, &#x27;_avg&#x27; | &#x27;_sum&#x27; | &#x27;_count&#x27; | &#x27;_min&#x27; | &#x27;_max&#x27;&gt;
+&gt; &#x3D; IsObject&lt;T&gt; extends True ? U : T
+
+export type GetHavingFields&lt;T&gt; &#x3D; {
+  [K in keyof T]: Or&lt;
+    Or&lt;Extends&lt;&#x27;OR&#x27;, K&gt;, Extends&lt;&#x27;AND&#x27;, K&gt;&gt;,
+    Extends&lt;&#x27;NOT&#x27;, K&gt;
+  &gt; extends True
+    ? // infer is only needed to not hit TS limit
+      // based on the brilliant idea of Pierre-Antoine Mills
+      // https://github.com/microsoft/TypeScript/issues/30188#issuecomment-478938437
+      T[K] extends infer TK
+      ? GetHavingFields&lt;UnEnumerate&lt;TK&gt; extends object ? Merge&lt;UnEnumerate&lt;TK&gt;&gt; : never&gt;
+      : never
+    : {} extends FieldPaths&lt;T[K]&gt;
+    ? never
+    : K
+}[keyof T]
+
+/**
+ * Convert tuple to union
+ */
+type _TupleToUnion&lt;T&gt; &#x3D; T extends (infer E)[] ? E : never
+type TupleToUnion&lt;K extends readonly any[]&gt; &#x3D; _TupleToUnion&lt;K&gt;
+export type MaybeTupleToUnion&lt;T&gt; &#x3D; T extends any[] ? TupleToUnion&lt;T&gt; : T
+
+/**
+ * Like &#x60;Pick&#x60;, but additionally can also accept an array of keys
+ */
+export type PickEnumerable&lt;T, K extends Enumerable&lt;keyof T&gt; | keyof T&gt; &#x3D; Prisma__Pick&lt;T, MaybeTupleToUnion&lt;K&gt;&gt;
+
+/**
+ * Exclude all keys with underscores
+ */
+export type ExcludeUnderscoreKeys&lt;T extends string&gt; &#x3D; T extends &#x60;_${string}&#x60; ? never : T
+
+
+export type FieldRef&lt;Model, FieldType&gt; &#x3D; runtime.FieldRef&lt;Model, FieldType&gt;
+
+type FieldRefInputType&lt;Model, FieldType&gt; &#x3D; Model extends never ? never : FieldRef&lt;Model, FieldType&gt;
+
+
+export const ModelName &#x3D; {
+  User: &#x27;User&#x27;,
+  Profile: &#x27;Profile&#x27;,
+  Campaign: &#x27;Campaign&#x27;,
+  CampaignTarget: &#x27;CampaignTarget&#x27;,
+  Notification: &#x27;Notification&#x27;,
+  Establishment: &#x27;Establishment&#x27;,
+  Address: &#x27;Address&#x27;,
+  Purchase: &#x27;Purchase&#x27;,
+  Coupon: &#x27;Coupon&#x27;,
+  Point: &#x27;Point&#x27;,
+  HistoryPoints: &#x27;HistoryPoints&#x27;,
+  Reward: &#x27;Reward&#x27;,
+  RewardRedemption: &#x27;RewardRedemption&#x27;
+} as const
+
+export type ModelName &#x3D; (typeof ModelName)[keyof typeof ModelName]
+
+
+
+export interface TypeMapCb&lt;GlobalOmitOptions &#x3D; {}&gt; extends runtime.Types.Utils.Fn&lt;{extArgs: runtime.Types.Extensions.InternalArgs }, runtime.Types.Utils.Record&lt;string, any&gt;&gt; {
+  returns: TypeMap&lt;this[&#x27;params&#x27;][&#x27;extArgs&#x27;], GlobalOmitOptions&gt;
+}
+
+export type TypeMap&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; &#x3D; {
+  globalOmitOptions: {
+    omit: GlobalOmitOptions
+  }
+  meta: {
+    modelProps: &quot;user&quot; | &quot;profile&quot; | &quot;campaign&quot; | &quot;campaignTarget&quot; | &quot;notification&quot; | &quot;establishment&quot; | &quot;address&quot; | &quot;purchase&quot; | &quot;coupon&quot; | &quot;point&quot; | &quot;historyPoints&quot; | &quot;reward&quot; | &quot;rewardRedemption&quot;
+    txIsolationLevel: TransactionIsolationLevel
+  }
+  model: {
+    User: {
+      payload: Prisma.$UserPayload&lt;ExtArgs&gt;
+      fields: Prisma.UserFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.UserFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        findMany: {
+          args: Prisma.UserFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;[]
+        }
+        create: {
+          args: Prisma.UserCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        createMany: {
+          args: Prisma.UserCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.UserDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        update: {
+          args: Prisma.UserUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.UserDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.UserUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$UserPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.UserAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateUser&gt;
+        }
+        groupBy: {
+          args: Prisma.UserGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.UserGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.UserCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.UserCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Profile: {
+      payload: Prisma.$ProfilePayload&lt;ExtArgs&gt;
+      fields: Prisma.ProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProfileFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProfileFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        findFirst: {
+          args: Prisma.ProfileFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProfileFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        findMany: {
+          args: Prisma.ProfileFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;[]
+        }
+        create: {
+          args: Prisma.ProfileCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        createMany: {
+          args: Prisma.ProfileCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProfileCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;[]
+        }
+        delete: {
+          args: Prisma.ProfileDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        update: {
+          args: Prisma.ProfileUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.ProfileDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProfileUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProfileUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.ProfileUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$ProfilePayload&gt;
+        }
+        aggregate: {
+          args: Prisma.ProfileAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateProfile&gt;
+        }
+        groupBy: {
+          args: Prisma.ProfileGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.ProfileGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.ProfileCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.ProfileCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Campaign: {
+      payload: Prisma.$CampaignPayload&lt;ExtArgs&gt;
+      fields: Prisma.CampaignFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CampaignFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CampaignFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.CampaignFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CampaignFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        findMany: {
+          args: Prisma.CampaignFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;[]
+        }
+        create: {
+          args: Prisma.CampaignCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        createMany: {
+          args: Prisma.CampaignCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CampaignCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.CampaignDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        update: {
+          args: Prisma.CampaignUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.CampaignDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CampaignUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CampaignUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.CampaignUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.CampaignAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateCampaign&gt;
+        }
+        groupBy: {
+          args: Prisma.CampaignGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CampaignGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.CampaignCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CampaignCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    CampaignTarget: {
+      payload: Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;
+      fields: Prisma.CampaignTargetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CampaignTargetFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CampaignTargetFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.CampaignTargetFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CampaignTargetFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        findMany: {
+          args: Prisma.CampaignTargetFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;[]
+        }
+        create: {
+          args: Prisma.CampaignTargetCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        createMany: {
+          args: Prisma.CampaignTargetCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CampaignTargetCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.CampaignTargetDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        update: {
+          args: Prisma.CampaignTargetUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.CampaignTargetDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CampaignTargetUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CampaignTargetUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.CampaignTargetUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CampaignTargetPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.CampaignTargetAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateCampaignTarget&gt;
+        }
+        groupBy: {
+          args: Prisma.CampaignTargetGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CampaignTargetGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.CampaignTargetCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CampaignTargetCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Notification: {
+      payload: Prisma.$NotificationPayload&lt;ExtArgs&gt;
+      fields: Prisma.NotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        findMany: {
+          args: Prisma.NotificationFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;[]
+        }
+        create: {
+          args: Prisma.NotificationCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.NotificationDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        update: {
+          args: Prisma.NotificationUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.NotificationUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$NotificationPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateNotification&gt;
+        }
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.NotificationGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.NotificationCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.NotificationCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Establishment: {
+      payload: Prisma.$EstablishmentPayload&lt;ExtArgs&gt;
+      fields: Prisma.EstablishmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EstablishmentFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EstablishmentFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.EstablishmentFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EstablishmentFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        findMany: {
+          args: Prisma.EstablishmentFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;[]
+        }
+        create: {
+          args: Prisma.EstablishmentCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        createMany: {
+          args: Prisma.EstablishmentCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EstablishmentCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.EstablishmentDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        update: {
+          args: Prisma.EstablishmentUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.EstablishmentDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EstablishmentUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EstablishmentUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.EstablishmentUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$EstablishmentPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.EstablishmentAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateEstablishment&gt;
+        }
+        groupBy: {
+          args: Prisma.EstablishmentGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.EstablishmentGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.EstablishmentCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.EstablishmentCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Address: {
+      payload: Prisma.$AddressPayload&lt;ExtArgs&gt;
+      fields: Prisma.AddressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AddressFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AddressFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.AddressFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AddressFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        findMany: {
+          args: Prisma.AddressFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;[]
+        }
+        create: {
+          args: Prisma.AddressCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        createMany: {
+          args: Prisma.AddressCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AddressCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.AddressDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        update: {
+          args: Prisma.AddressUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.AddressDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AddressUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AddressUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.AddressUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$AddressPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.AddressAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateAddress&gt;
+        }
+        groupBy: {
+          args: Prisma.AddressGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AddressGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.AddressCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AddressCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Purchase: {
+      payload: Prisma.$PurchasePayload&lt;ExtArgs&gt;
+      fields: Prisma.PurchaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PurchaseFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PurchaseFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        findFirst: {
+          args: Prisma.PurchaseFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PurchaseFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        findMany: {
+          args: Prisma.PurchaseFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;[]
+        }
+        create: {
+          args: Prisma.PurchaseCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        createMany: {
+          args: Prisma.PurchaseCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PurchaseCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;[]
+        }
+        delete: {
+          args: Prisma.PurchaseDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        update: {
+          args: Prisma.PurchaseUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.PurchaseDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PurchaseUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PurchaseUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.PurchaseUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PurchasePayload&gt;
+        }
+        aggregate: {
+          args: Prisma.PurchaseAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregatePurchase&gt;
+        }
+        groupBy: {
+          args: Prisma.PurchaseGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.PurchaseGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.PurchaseCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.PurchaseCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Coupon: {
+      payload: Prisma.$CouponPayload&lt;ExtArgs&gt;
+      fields: Prisma.CouponFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CouponFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CouponFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.CouponFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CouponFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        findMany: {
+          args: Prisma.CouponFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;[]
+        }
+        create: {
+          args: Prisma.CouponCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        createMany: {
+          args: Prisma.CouponCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CouponCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.CouponDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        update: {
+          args: Prisma.CouponUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.CouponDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CouponUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CouponUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.CouponUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$CouponPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.CouponAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateCoupon&gt;
+        }
+        groupBy: {
+          args: Prisma.CouponGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CouponGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.CouponCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.CouponCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Point: {
+      payload: Prisma.$PointPayload&lt;ExtArgs&gt;
+      fields: Prisma.PointFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PointFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PointFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.PointFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PointFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        findMany: {
+          args: Prisma.PointFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;[]
+        }
+        create: {
+          args: Prisma.PointCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        createMany: {
+          args: Prisma.PointCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PointCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.PointDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        update: {
+          args: Prisma.PointUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.PointDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PointUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PointUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.PointUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$PointPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.PointAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregatePoint&gt;
+        }
+        groupBy: {
+          args: Prisma.PointGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.PointGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.PointCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.PointCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    HistoryPoints: {
+      payload: Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;
+      fields: Prisma.HistoryPointsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HistoryPointsFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HistoryPointsFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.HistoryPointsFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HistoryPointsFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        findMany: {
+          args: Prisma.HistoryPointsFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;[]
+        }
+        create: {
+          args: Prisma.HistoryPointsCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        createMany: {
+          args: Prisma.HistoryPointsCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HistoryPointsCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.HistoryPointsDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        update: {
+          args: Prisma.HistoryPointsUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.HistoryPointsDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HistoryPointsUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HistoryPointsUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.HistoryPointsUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$HistoryPointsPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.HistoryPointsAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateHistoryPoints&gt;
+        }
+        groupBy: {
+          args: Prisma.HistoryPointsGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.HistoryPointsGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.HistoryPointsCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.HistoryPointsCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    Reward: {
+      payload: Prisma.$RewardPayload&lt;ExtArgs&gt;
+      fields: Prisma.RewardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RewardFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RewardFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.RewardFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RewardFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        findMany: {
+          args: Prisma.RewardFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;[]
+        }
+        create: {
+          args: Prisma.RewardCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        createMany: {
+          args: Prisma.RewardCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RewardCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.RewardDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        update: {
+          args: Prisma.RewardUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.RewardDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RewardUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RewardUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.RewardUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.RewardAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateReward&gt;
+        }
+        groupBy: {
+          args: Prisma.RewardGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.RewardGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.RewardCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.RewardCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+    RewardRedemption: {
+      payload: Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;
+      fields: Prisma.RewardRedemptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RewardRedemptionFindUniqueArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt; | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RewardRedemptionFindUniqueOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        findFirst: {
+          args: Prisma.RewardRedemptionFindFirstArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt; | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RewardRedemptionFindFirstOrThrowArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        findMany: {
+          args: Prisma.RewardRedemptionFindManyArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;[]
+        }
+        create: {
+          args: Prisma.RewardRedemptionCreateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        createMany: {
+          args: Prisma.RewardRedemptionCreateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RewardRedemptionCreateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;[]
+        }
+        delete: {
+          args: Prisma.RewardRedemptionDeleteArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        update: {
+          args: Prisma.RewardRedemptionUpdateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        deleteMany: {
+          args: Prisma.RewardRedemptionDeleteManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RewardRedemptionUpdateManyArgs&lt;ExtArgs&gt;
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RewardRedemptionUpdateManyAndReturnArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;[]
+        }
+        upsert: {
+          args: Prisma.RewardRedemptionUpsertArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.PayloadToResult&lt;Prisma.$RewardRedemptionPayload&gt;
+        }
+        aggregate: {
+          args: Prisma.RewardRedemptionAggregateArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.AggregateRewardRedemption&gt;
+        }
+        groupBy: {
+          args: Prisma.RewardRedemptionGroupByArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.RewardRedemptionGroupByOutputType&gt;[]
+        }
+        count: {
+          args: Prisma.RewardRedemptionCountArgs&lt;ExtArgs&gt;
+          result: runtime.Types.Utils.Optional&lt;Prisma.RewardRedemptionCountAggregateOutputType&gt; | number
+        }
+      }
+    }
+  }
+} &amp; {
+  other: {
+    payload: any
+    operations: {
+      $executeRaw: {
+        args: [query: TemplateStringsArray | Sql, ...values: any[]],
+        result: any
+      }
+      $executeRawUnsafe: {
+        args: [query: string, ...values: any[]],
+        result: any
+      }
+      $queryRaw: {
+        args: [query: TemplateStringsArray | Sql, ...values: any[]],
+        result: any
+      }
+      $queryRawUnsafe: {
+        args: [query: string, ...values: any[]],
+        result: any
+      }
+    }
+  }
+}
+
+/**
+ * Enums
+ */
+
+export const TransactionIsolationLevel &#x3D; runtime.makeStrictEnum({
+  ReadUncommitted: &#x27;ReadUncommitted&#x27;,
+  ReadCommitted: &#x27;ReadCommitted&#x27;,
+  RepeatableRead: &#x27;RepeatableRead&#x27;,
+  Serializable: &#x27;Serializable&#x27;
+} as const)
+
+export type TransactionIsolationLevel &#x3D; (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const UserScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  authUserId: &#x27;authUserId&#x27;,
+  name: &#x27;name&#x27;,
+  email: &#x27;email&#x27;,
+  role: &#x27;role&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  updatedAt: &#x27;updatedAt&#x27;
+} as const
+
+export type UserScalarFieldEnum &#x3D; (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ProfileScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  phone: &#x27;phone&#x27;,
+  photo: &#x27;photo&#x27;,
+  userId: &#x27;userId&#x27;
+} as const
+
+export type ProfileScalarFieldEnum &#x3D; (typeof ProfileScalarFieldEnum)[keyof typeof ProfileScalarFieldEnum]
+
+
+export const CampaignScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  title: &#x27;title&#x27;,
+  description: &#x27;description&#x27;,
+  status: &#x27;status&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  startDate: &#x27;startDate&#x27;,
+  endDate: &#x27;endDate&#x27;,
+  updatedAt: &#x27;updatedAt&#x27;,
+  deletedAt: &#x27;deletedAt&#x27;,
+  finishedAt: &#x27;finishedAt&#x27;,
+  managerId: &#x27;managerId&#x27;
+} as const
+
+export type CampaignScalarFieldEnum &#x3D; (typeof CampaignScalarFieldEnum)[keyof typeof CampaignScalarFieldEnum]
+
+
+export const CampaignTargetScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  userId: &#x27;userId&#x27;,
+  campaignId: &#x27;campaignId&#x27;
+} as const
+
+export type CampaignTargetScalarFieldEnum &#x3D; (typeof CampaignTargetScalarFieldEnum)[keyof typeof CampaignTargetScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  description: &#x27;description&#x27;,
+  sentAt: &#x27;sentAt&#x27;,
+  campaignId: &#x27;campaignId&#x27;
+} as const
+
+export type NotificationScalarFieldEnum &#x3D; (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const EstablishmentScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  name: &#x27;name&#x27;,
+  type: &#x27;type&#x27;,
+  logo: &#x27;logo&#x27;,
+  cnpj: &#x27;cnpj&#x27;,
+  userId: &#x27;userId&#x27;
+} as const
+
+export type EstablishmentScalarFieldEnum &#x3D; (typeof EstablishmentScalarFieldEnum)[keyof typeof EstablishmentScalarFieldEnum]
+
+
+export const AddressScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  street: &#x27;street&#x27;,
+  number: &#x27;number&#x27;,
+  neighborhood: &#x27;neighborhood&#x27;,
+  city: &#x27;city&#x27;,
+  state: &#x27;state&#x27;,
+  zipCode: &#x27;zipCode&#x27;,
+  establishmentId: &#x27;establishmentId&#x27;
+} as const
+
+export type AddressScalarFieldEnum &#x3D; (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
+export const PurchaseScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  amount: &#x27;amount&#x27;,
+  pointsEarned: &#x27;pointsEarned&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  userId: &#x27;userId&#x27;,
+  establishmentId: &#x27;establishmentId&#x27;
+} as const
+
+export type PurchaseScalarFieldEnum &#x3D; (typeof PurchaseScalarFieldEnum)[keyof typeof PurchaseScalarFieldEnum]
+
+
+export const CouponScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  code: &#x27;code&#x27;,
+  discountValue: &#x27;discountValue&#x27;,
+  status: &#x27;status&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  validUntil: &#x27;validUntil&#x27;,
+  usedAt: &#x27;usedAt&#x27;,
+  userId: &#x27;userId&#x27;,
+  campaignId: &#x27;campaignId&#x27;
+} as const
+
+export type CouponScalarFieldEnum &#x3D; (typeof CouponScalarFieldEnum)[keyof typeof CouponScalarFieldEnum]
+
+
+export const PointScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  points: &#x27;points&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  userId: &#x27;userId&#x27;,
+  establishmentId: &#x27;establishmentId&#x27;
+} as const
+
+export type PointScalarFieldEnum &#x3D; (typeof PointScalarFieldEnum)[keyof typeof PointScalarFieldEnum]
+
+
+export const HistoryPointsScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  amount: &#x27;amount&#x27;,
+  type: &#x27;type&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  pointsId: &#x27;pointsId&#x27;,
+  rewardId: &#x27;rewardId&#x27;,
+  purchaseId: &#x27;purchaseId&#x27;
+} as const
+
+export type HistoryPointsScalarFieldEnum &#x3D; (typeof HistoryPointsScalarFieldEnum)[keyof typeof HistoryPointsScalarFieldEnum]
+
+
+export const RewardScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  title: &#x27;title&#x27;,
+  pointsRequired: &#x27;pointsRequired&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  validUntil: &#x27;validUntil&#x27;,
+  establishmentId: &#x27;establishmentId&#x27;
+} as const
+
+export type RewardScalarFieldEnum &#x3D; (typeof RewardScalarFieldEnum)[keyof typeof RewardScalarFieldEnum]
+
+
+export const RewardRedemptionScalarFieldEnum &#x3D; {
+  id: &#x27;id&#x27;,
+  code: &#x27;code&#x27;,
+  status: &#x27;status&#x27;,
+  createdAt: &#x27;createdAt&#x27;,
+  usedAt: &#x27;usedAt&#x27;,
+  rewardId: &#x27;rewardId&#x27;,
+  userId: &#x27;userId&#x27;
+} as const
+
+export type RewardRedemptionScalarFieldEnum &#x3D; (typeof RewardRedemptionScalarFieldEnum)[keyof typeof RewardRedemptionScalarFieldEnum]
+
+
+export const SortOrder &#x3D; {
+  asc: &#x27;asc&#x27;,
+  desc: &#x27;desc&#x27;
+} as const
+
+export type SortOrder &#x3D; (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const QueryMode &#x3D; {
+  default: &#x27;default&#x27;,
+  insensitive: &#x27;insensitive&#x27;
+} as const
+
+export type QueryMode &#x3D; (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder &#x3D; {
+  first: &#x27;first&#x27;,
+  last: &#x27;last&#x27;
+} as const
+
+export type NullsOrder &#x3D; (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+
+/**
+ * Field references
+ */
+
+
+/**
+ * Reference to a field of type &#x27;String&#x27;
+ */
+export type StringFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;String&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;String[]&#x27;
+ */
+export type ListStringFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;String[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Role&#x27;
+ */
+export type EnumRoleFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Role&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Role[]&#x27;
+ */
+export type ListEnumRoleFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Role[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;DateTime&#x27;
+ */
+export type DateTimeFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;DateTime&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;DateTime[]&#x27;
+ */
+export type ListDateTimeFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;DateTime[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Status&#x27;
+ */
+export type EnumStatusFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Status&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Status[]&#x27;
+ */
+export type ListEnumStatusFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Status[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Decimal&#x27;
+ */
+export type DecimalFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Decimal&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Decimal[]&#x27;
+ */
+export type ListDecimalFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Decimal[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Int&#x27;
+ */
+export type IntFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Int&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Int[]&#x27;
+ */
+export type ListIntFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Int[]&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Float&#x27;
+ */
+export type FloatFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Float&#x27;&gt;
+    
+
+
+/**
+ * Reference to a field of type &#x27;Float[]&#x27;
+ */
+export type ListFloatFieldRefInput&lt;$PrismaModel&gt; &#x3D; FieldRefInputType&lt;$PrismaModel, &#x27;Float[]&#x27;&gt;
+    
+
+/**
+ * Batch Payload for updateMany &amp; deleteMany &amp; createMany
+ */
+export type BatchPayload &#x3D; {
+  count: number
+}
+
+export const defineExtension &#x3D; runtime.Extensions.defineExtension as unknown as runtime.Types.Extensions.ExtendsHook&lt;&quot;define&quot;, TypeMapCb, runtime.Types.Extensions.DefaultArgs&gt;
+export type DefaultPrismaClient &#x3D; PrismaClient
+export type ErrorFormat &#x3D; &#x27;pretty&#x27; | &#x27;colorless&#x27; | &#x27;minimal&#x27;
+/**
+ * Options common to all variants of &#x60;PrismaClientOptions&#x60;, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
+ */
+export interface PrismaClientBaseOptions {
+  /**
+   * @default &quot;colorless&quot;
+   */
+  errorFormat?: ErrorFormat
+  /**
+   * @example
+   * &#x60;&#x60;&#x60;
+   * // Shorthand for &#x60;emit: &#x27;stdout&#x27;&#x60;
+   * log: [&#x27;query&#x27;, &#x27;info&#x27;, &#x27;warn&#x27;, &#x27;error&#x27;]
+   * 
+   * // Emit as events only
+   * log: [
+   *   { emit: &#x27;event&#x27;, level: &#x27;query&#x27; },
+   *   { emit: &#x27;event&#x27;, level: &#x27;info&#x27; },
+   *   { emit: &#x27;event&#x27;, level: &#x27;warn&#x27; }
+   *   { emit: &#x27;event&#x27;, level: &#x27;error&#x27; }
+   * ]
+   * 
+   * / Emit as events and log to stdout
+   * og: [
+   *  { emit: &#x27;stdout&#x27;, level: &#x27;query&#x27; },
+   *  { emit: &#x27;stdout&#x27;, level: &#x27;info&#x27; },
+   *  { emit: &#x27;stdout&#x27;, level: &#x27;warn&#x27; }
+   *  { emit: &#x27;stdout&#x27;, level: &#x27;error&#x27; }
+   * 
+   * &#x60;&#x60;&#x60;
+   * Read more in our [docs](https://pris.ly/d/logging).
+   */
+  log?: (LogLevel | LogDefinition)[]
+  /**
+   * The default values for transactionOptions
+   * maxWait ?&#x3D; 2000
+   * timeout ?&#x3D; 5000
+   */
+  transactionOptions?: {
+    maxWait?: number
+    timeout?: number
+    isolationLevel?: TransactionIsolationLevel
+  }
+  /**
+   * Global configuration for omitting model fields by default.
+   * 
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const prisma &#x3D; new PrismaClient({
+   *   omit: {
+   *     user: {
+   *       password: true
+   *     }
+   *   }
+   * })
+   * &#x60;&#x60;&#x60;
+   */
+  omit?: GlobalOmitConfig
+  /**
+   * SQL commenter plugins that add metadata to SQL queries as comments.
+   * Comments follow the sqlcommenter format: https://google.github.io/sqlcommenter/
+   * 
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const prisma &#x3D; new PrismaClient({
+   *   adapter,
+   *   comments: [
+   *     traceContext(),
+   *     queryInsights(),
+   *   ],
+   * })
+   * &#x60;&#x60;&#x60;
+   */
+  comments?: runtime.SqlCommenterPlugin[]
+  /**
+   * Optional maximum size for the query plan cache. If not provided, a default size will be used.
+   * A value of &#x60;0&#x60; can be used to disable the cache entirely. A higher cache size can improve
+   * performance for applications that execute a large number of unique queries, while a smaller
+   * cache size can reduce memory usage.
+   * 
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const prisma &#x3D; new PrismaClient({
+   *   adapter,
+   *   queryPlanCacheMaxSize: 100,
+   * })
+   * &#x60;&#x60;&#x60;
+   */
+  queryPlanCacheMaxSize?: number
+}
+
+/**
+ * &#x60;PrismaClient&#x60; options for connecting to your database through Prisma Accelerate instead of a driver adapter.
+ * 
+ * Learn more: https://pris.ly/d/accelerate
+ */
+export interface PrismaClientOptionsWithAccelerateUrl extends PrismaClientBaseOptions {
+  /**
+   * The Prisma Accelerate connection URL. Use this option to connect to your database through Prisma Accelerate instead of using a driver adapter to connect directly.
+   * 
+   * Learn more: https://pris.ly/d/accelerate
+   */
+  accelerateUrl: string
+  adapter?: never
+}
+
+/**
+ * &#x60;PrismaClient&#x60; options for connecting to your database through a driver adapter. This is the common case in Prisma 7.
+ * 
+ * Learn more: https://pris.ly/d/driver-adapters
+ */
+export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions {
+  /**
+   * A driver adapter that PrismaClient uses to connect to your database, such as the ones provided by &#x60;@prisma/adapter-pg&#x60;, &#x60;@prisma/adapter-libsql&#x60;, &#x60;@prisma/adapter-planetscale&#x60;, etc.
+   * 
+   * A driver adapter is **required** unless you connect to your database through Prisma Accelerate (in which case use &#x60;accelerateUrl&#x60; instead).
+   * 
+   * Learn more: https://pris.ly/d/driver-adapters
+   * 
+   * @example
+   * &#x60;&#x60;&#x60;ts
+   * import { PrismaPg } from &#x27;@prisma/adapter-pg&#x27;
+   * import { PrismaClient } from &#x27;./generated/prisma/client&#x27;
+   * 
+   * const adapter &#x3D; new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * const prisma &#x3D; new PrismaClient({ adapter })
+   * &#x60;&#x60;&#x60;
+   */
+  adapter: runtime.SqlDriverAdapterFactory
+  accelerateUrl?: never
+}
+
+/**
+ * Options passed to the &#x60;PrismaClient&#x60; constructor.
+ * 
+ * A driver adapter (or, alternatively, a Prisma Accelerate URL) is **required**. See {@link PrismaClientOptionsWithAdapter} and {@link PrismaClientOptionsWithAccelerateUrl} for the two variants. All other properties live in {@link PrismaClientBaseOptions} and are optional.
+ * 
+ * Learn more about driver adapters: https://pris.ly/d/driver-adapters
+ */
+export type PrismaClientOptions &#x3D; PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
+export type GlobalOmitConfig &#x3D; {
+  user?: Prisma.UserOmit
+  profile?: Prisma.ProfileOmit
+  campaign?: Prisma.CampaignOmit
+  campaignTarget?: Prisma.CampaignTargetOmit
+  notification?: Prisma.NotificationOmit
+  establishment?: Prisma.EstablishmentOmit
+  address?: Prisma.AddressOmit
+  purchase?: Prisma.PurchaseOmit
+  coupon?: Prisma.CouponOmit
+  point?: Prisma.PointOmit
+  historyPoints?: Prisma.HistoryPointsOmit
+  reward?: Prisma.RewardOmit
+  rewardRedemption?: Prisma.RewardRedemptionOmit
+}
+
+/* Types for Logging */
+export type LogLevel &#x3D; &#x27;info&#x27; | &#x27;query&#x27; | &#x27;warn&#x27; | &#x27;error&#x27;
+export type LogDefinition &#x3D; {
+  level: LogLevel
+  emit: &#x27;stdout&#x27; | &#x27;event&#x27;
+}
+
+export type CheckIsLogLevel&lt;T&gt; &#x3D; T extends LogLevel ? T : never;
+
+export type GetLogType&lt;T&gt; &#x3D; CheckIsLogLevel&lt;
+  T extends LogDefinition ? T[&#x27;level&#x27;] : T
+&gt;;
+
+export type GetEvents&lt;T extends any[]&gt; &#x3D; T extends Array&lt;LogLevel | LogDefinition&gt;
+  ? GetLogType&lt;T[number]&gt;
+  : never;
+
+export type QueryEvent &#x3D; {
+  timestamp: Date
+  query: string
+  params: string
+  duration: number
+  target: string
+}
+
+export type LogEvent &#x3D; {
+  timestamp: Date
+  message: string
+  target: string
+}
+/* End Types for Logging */
+
+
+export type PrismaAction &#x3D;
+  | &#x27;findUnique&#x27;
+  | &#x27;findUniqueOrThrow&#x27;
+  | &#x27;findMany&#x27;
+  | &#x27;findFirst&#x27;
+  | &#x27;findFirstOrThrow&#x27;
+  | &#x27;create&#x27;
+  | &#x27;createMany&#x27;
+  | &#x27;createManyAndReturn&#x27;
+  | &#x27;update&#x27;
+  | &#x27;updateMany&#x27;
+  | &#x27;updateManyAndReturn&#x27;
+  | &#x27;upsert&#x27;
+  | &#x27;delete&#x27;
+  | &#x27;deleteMany&#x27;
+  | &#x27;executeRaw&#x27;
+  | &#x27;queryRaw&#x27;
+  | &#x27;aggregate&#x27;
+  | &#x27;count&#x27;
+  | &#x27;runCommandRaw&#x27;
+  | &#x27;findRaw&#x27;
+  | &#x27;groupBy&#x27;
+
+/**
+ * &#x60;PrismaClient&#x60; proxy available in interactive transactions.
+ */
+export type TransactionClient &#x3D; Omit&lt;DefaultPrismaClient, runtime.ITXClientDenyList&gt;
+
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'PrismaClientOptionsWithAdapter.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

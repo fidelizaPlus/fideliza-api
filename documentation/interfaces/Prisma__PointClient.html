@@ -1,0 +1,2519 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__PointClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Point.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for Point.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#catch" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">catch</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#establishment" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">establishment</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#finally" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">finally</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#historyPoints" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">historyPoints</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#then" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">then</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#user" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">user</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch&lt;TResult&gt;(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1194"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1194</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="establishment"></a>
+                    <span class="name">
+                        <span ><b>establishment</b></span>
+                        <a href="#establishment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>establishment&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.Subset&lt;T | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1180"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1180</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.Subset&lt;T | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1201"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1201</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="historyPoints"></a>
+                    <span class="name">
+                        <span ><b>historyPoints</b></span>
+                        <a href="#historyPoints"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>historyPoints&lt;T&gt;(args?: Prisma.Subset<T | Prisma.Point$historyPointsArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1181"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1181</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.Point$historyPointsArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult | Null&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then&lt;TResult1, TResult2&gt;(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1188"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1188</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>user&lt;T&gt;(args?: <a href="../classes/User.html" target="_self">Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1179"
+                                    class="link-to-prism">generated/prisma/models/Point.ts:1179</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/User.html" target="_self" >Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__UserClient.html" target="_self" >Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+
+
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1178" class="link-to-prism">generated/prisma/models/Point.ts:1178</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Point
+ * 
+ */
+export type PointModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$PointPayload&gt;
+
+export type AggregatePoint &#x3D; {
+  _count: PointCountAggregateOutputType | null
+  _avg: PointAvgAggregateOutputType | null
+  _sum: PointSumAggregateOutputType | null
+  _min: PointMinAggregateOutputType | null
+  _max: PointMaxAggregateOutputType | null
+}
+
+export type PointAvgAggregateOutputType &#x3D; {
+  points: number | null
+}
+
+export type PointSumAggregateOutputType &#x3D; {
+  points: number | null
+}
+
+export type PointMinAggregateOutputType &#x3D; {
+  id: string | null
+  points: number | null
+  createdAt: Date | null
+  userId: string | null
+  establishmentId: string | null
+}
+
+export type PointMaxAggregateOutputType &#x3D; {
+  id: string | null
+  points: number | null
+  createdAt: Date | null
+  userId: string | null
+  establishmentId: string | null
+}
+
+export type PointCountAggregateOutputType &#x3D; {
+  id: number
+  points: number
+  createdAt: number
+  userId: number
+  establishmentId: number
+  _all: number
+}
+
+
+export type PointAvgAggregateInputType &#x3D; {
+  points?: true
+}
+
+export type PointSumAggregateInputType &#x3D; {
+  points?: true
+}
+
+export type PointMinAggregateInputType &#x3D; {
+  id?: true
+  points?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+}
+
+export type PointMaxAggregateInputType &#x3D; {
+  id?: true
+  points?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+}
+
+export type PointCountAggregateInputType &#x3D; {
+  id?: true
+  points?: true
+  createdAt?: true
+  userId?: true
+  establishmentId?: true
+  _all?: true
+}
+
+export type PointAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Point to aggregate.
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Points to fetch.
+   */
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.PointWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Points from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Points.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Points
+  **/
+  _count?: true | PointCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: PointAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: PointSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: PointMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: PointMaxAggregateInputType
+}
+
+export type GetPointAggregateType&lt;T extends PointAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregatePoint]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregatePoint[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregatePoint[P]&gt;
+}
+
+
+
+
+export type PointGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PointWhereInput
+  orderBy?: Prisma.PointOrderByWithAggregationInput | Prisma.PointOrderByWithAggregationInput[]
+  by: Prisma.PointScalarFieldEnum[] | Prisma.PointScalarFieldEnum
+  having?: Prisma.PointScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: PointCountAggregateInputType | true
+  _avg?: PointAvgAggregateInputType
+  _sum?: PointSumAggregateInputType
+  _min?: PointMinAggregateInputType
+  _max?: PointMaxAggregateInputType
+}
+
+export type PointGroupByOutputType &#x3D; {
+  id: string
+  points: number
+  createdAt: Date
+  userId: string
+  establishmentId: string
+  _count: PointCountAggregateOutputType | null
+  _avg: PointAvgAggregateOutputType | null
+  _sum: PointSumAggregateOutputType | null
+  _min: PointMinAggregateOutputType | null
+  _max: PointMaxAggregateOutputType | null
+}
+
+export type GetPointGroupByPayload&lt;T extends PointGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;PointGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof PointGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], PointGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], PointGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type PointWhereInput &#x3D; {
+  AND?: Prisma.PointWhereInput | Prisma.PointWhereInput[]
+  OR?: Prisma.PointWhereInput[]
+  NOT?: Prisma.PointWhereInput | Prisma.PointWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  points?: Prisma.IntFilter&lt;&quot;Point&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Point&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+  historyPoints?: Prisma.HistoryPointsListRelationFilter
+}
+
+export type PointOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  points?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  establishment?: Prisma.EstablishmentOrderByWithRelationInput
+  historyPoints?: Prisma.HistoryPointsOrderByRelationAggregateInput
+}
+
+export type PointWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  userId_establishmentId?: Prisma.PointUserIdEstablishmentIdCompoundUniqueInput
+  AND?: Prisma.PointWhereInput | Prisma.PointWhereInput[]
+  OR?: Prisma.PointWhereInput[]
+  NOT?: Prisma.PointWhereInput | Prisma.PointWhereInput[]
+  points?: Prisma.IntFilter&lt;&quot;Point&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Point&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+  historyPoints?: Prisma.HistoryPointsListRelationFilter
+}, &quot;id&quot; | &quot;userId_establishmentId&quot;&gt;
+
+export type PointOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  points?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  _count?: Prisma.PointCountOrderByAggregateInput
+  _avg?: Prisma.PointAvgOrderByAggregateInput
+  _max?: Prisma.PointMaxOrderByAggregateInput
+  _min?: Prisma.PointMinOrderByAggregateInput
+  _sum?: Prisma.PointSumOrderByAggregateInput
+}
+
+export type PointScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.PointScalarWhereWithAggregatesInput | Prisma.PointScalarWhereWithAggregatesInput[]
+  OR?: Prisma.PointScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.PointScalarWhereWithAggregatesInput | Prisma.PointScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Point&quot;&gt; | string
+  points?: Prisma.IntWithAggregatesFilter&lt;&quot;Point&quot;&gt; | number
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Point&quot;&gt; | Date | string
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Point&quot;&gt; | string
+  establishmentId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Point&quot;&gt; | string
+}
+
+export type PointCreateInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPointsInput
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPointsInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPointsInput
+}
+
+export type PointUncheckedCreateInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPointsInput
+}
+
+export type PointUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPointsNestedInput
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPointsNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPointsNestedInput
+}
+
+export type PointCreateManyInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+}
+
+export type PointUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PointUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PointListRelationFilter &#x3D; {
+  every?: Prisma.PointWhereInput
+  some?: Prisma.PointWhereInput
+  none?: Prisma.PointWhereInput
+}
+
+export type PointOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type PointUserIdEstablishmentIdCompoundUniqueInput &#x3D; {
+  userId: string
+  establishmentId: string
+}
+
+export type PointCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  points?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PointAvgOrderByAggregateInput &#x3D; {
+  points?: Prisma.SortOrder
+}
+
+export type PointMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  points?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PointMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  points?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type PointSumOrderByAggregateInput &#x3D; {
+  points?: Prisma.SortOrder
+}
+
+export type PointScalarRelationFilter &#x3D; {
+  is?: Prisma.PointWhereInput
+  isNot?: Prisma.PointWhereInput
+}
+
+export type PointCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt; | Prisma.PointCreateWithoutUserInput[] | Prisma.PointUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutUserInput | Prisma.PointCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.PointCreateManyUserInputEnvelope
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+}
+
+export type PointUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt; | Prisma.PointCreateWithoutUserInput[] | Prisma.PointUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutUserInput | Prisma.PointCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.PointCreateManyUserInputEnvelope
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+}
+
+export type PointUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt; | Prisma.PointCreateWithoutUserInput[] | Prisma.PointUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutUserInput | Prisma.PointCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.PointUpsertWithWhereUniqueWithoutUserInput | Prisma.PointUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.PointCreateManyUserInputEnvelope
+  set?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  disconnect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  delete?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  update?: Prisma.PointUpdateWithWhereUniqueWithoutUserInput | Prisma.PointUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.PointUpdateManyWithWhereWithoutUserInput | Prisma.PointUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+}
+
+export type PointUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt; | Prisma.PointCreateWithoutUserInput[] | Prisma.PointUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutUserInput | Prisma.PointCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.PointUpsertWithWhereUniqueWithoutUserInput | Prisma.PointUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.PointCreateManyUserInputEnvelope
+  set?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  disconnect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  delete?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  update?: Prisma.PointUpdateWithWhereUniqueWithoutUserInput | Prisma.PointUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.PointUpdateManyWithWhereWithoutUserInput | Prisma.PointUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+}
+
+export type PointCreateNestedManyWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PointCreateWithoutEstablishmentInput[] | Prisma.PointUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutEstablishmentInput | Prisma.PointCreateOrConnectWithoutEstablishmentInput[]
+  createMany?: Prisma.PointCreateManyEstablishmentInputEnvelope
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+}
+
+export type PointUncheckedCreateNestedManyWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PointCreateWithoutEstablishmentInput[] | Prisma.PointUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutEstablishmentInput | Prisma.PointCreateOrConnectWithoutEstablishmentInput[]
+  createMany?: Prisma.PointCreateManyEstablishmentInputEnvelope
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+}
+
+export type PointUpdateManyWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PointCreateWithoutEstablishmentInput[] | Prisma.PointUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutEstablishmentInput | Prisma.PointCreateOrConnectWithoutEstablishmentInput[]
+  upsert?: Prisma.PointUpsertWithWhereUniqueWithoutEstablishmentInput | Prisma.PointUpsertWithWhereUniqueWithoutEstablishmentInput[]
+  createMany?: Prisma.PointCreateManyEstablishmentInputEnvelope
+  set?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  disconnect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  delete?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  update?: Prisma.PointUpdateWithWhereUniqueWithoutEstablishmentInput | Prisma.PointUpdateWithWhereUniqueWithoutEstablishmentInput[]
+  updateMany?: Prisma.PointUpdateManyWithWhereWithoutEstablishmentInput | Prisma.PointUpdateManyWithWhereWithoutEstablishmentInput[]
+  deleteMany?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+}
+
+export type PointUncheckedUpdateManyWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt; | Prisma.PointCreateWithoutEstablishmentInput[] | Prisma.PointUncheckedCreateWithoutEstablishmentInput[]
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutEstablishmentInput | Prisma.PointCreateOrConnectWithoutEstablishmentInput[]
+  upsert?: Prisma.PointUpsertWithWhereUniqueWithoutEstablishmentInput | Prisma.PointUpsertWithWhereUniqueWithoutEstablishmentInput[]
+  createMany?: Prisma.PointCreateManyEstablishmentInputEnvelope
+  set?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  disconnect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  delete?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  connect?: Prisma.PointWhereUniqueInput | Prisma.PointWhereUniqueInput[]
+  update?: Prisma.PointUpdateWithWhereUniqueWithoutEstablishmentInput | Prisma.PointUpdateWithWhereUniqueWithoutEstablishmentInput[]
+  updateMany?: Prisma.PointUpdateManyWithWhereWithoutEstablishmentInput | Prisma.PointUpdateManyWithWhereWithoutEstablishmentInput[]
+  deleteMany?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+}
+
+export type PointCreateNestedOneWithoutHistoryPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutHistoryPointsInput, Prisma.PointUncheckedCreateWithoutHistoryPointsInput&gt;
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutHistoryPointsInput
+  connect?: Prisma.PointWhereUniqueInput
+}
+
+export type PointUpdateOneRequiredWithoutHistoryPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.PointCreateWithoutHistoryPointsInput, Prisma.PointUncheckedCreateWithoutHistoryPointsInput&gt;
+  connectOrCreate?: Prisma.PointCreateOrConnectWithoutHistoryPointsInput
+  upsert?: Prisma.PointUpsertWithoutHistoryPointsInput
+  connect?: Prisma.PointWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.PointUpdateToOneWithWhereWithoutHistoryPointsInput, Prisma.PointUpdateWithoutHistoryPointsInput&gt;, Prisma.PointUncheckedUpdateWithoutHistoryPointsInput&gt;
+}
+
+export type PointCreateWithoutUserInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPointsInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPointsInput
+}
+
+export type PointUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  establishmentId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPointsInput
+}
+
+export type PointCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt;
+}
+
+export type PointCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.PointCreateManyUserInput | Prisma.PointCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type PointUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.PointUpdateWithoutUserInput, Prisma.PointUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutUserInput, Prisma.PointUncheckedCreateWithoutUserInput&gt;
+}
+
+export type PointUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.PointUpdateWithoutUserInput, Prisma.PointUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type PointUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.PointScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.PointUpdateManyMutationInput, Prisma.PointUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type PointScalarWhereInput &#x3D; {
+  AND?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+  OR?: Prisma.PointScalarWhereInput[]
+  NOT?: Prisma.PointScalarWhereInput | Prisma.PointScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  points?: Prisma.IntFilter&lt;&quot;Point&quot;&gt; | number
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;Point&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Point&quot;&gt; | string
+}
+
+export type PointCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPointsInput
+  historyPoints?: Prisma.HistoryPointsCreateNestedManyWithoutPointsInput
+}
+
+export type PointUncheckedCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  userId: string
+  historyPoints?: Prisma.HistoryPointsUncheckedCreateNestedManyWithoutPointsInput
+}
+
+export type PointCreateOrConnectWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt;
+}
+
+export type PointCreateManyEstablishmentInputEnvelope &#x3D; {
+  data: Prisma.PointCreateManyEstablishmentInput | Prisma.PointCreateManyEstablishmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type PointUpsertWithWhereUniqueWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.PointUpdateWithoutEstablishmentInput, Prisma.PointUncheckedUpdateWithoutEstablishmentInput&gt;
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutEstablishmentInput, Prisma.PointUncheckedCreateWithoutEstablishmentInput&gt;
+}
+
+export type PointUpdateWithWhereUniqueWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.PointUpdateWithoutEstablishmentInput, Prisma.PointUncheckedUpdateWithoutEstablishmentInput&gt;
+}
+
+export type PointUpdateManyWithWhereWithoutEstablishmentInput &#x3D; {
+  where: Prisma.PointScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.PointUpdateManyMutationInput, Prisma.PointUncheckedUpdateManyWithoutEstablishmentInput&gt;
+}
+
+export type PointCreateWithoutHistoryPointsInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPointsInput
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutPointsInput
+}
+
+export type PointUncheckedCreateWithoutHistoryPointsInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  userId: string
+  establishmentId: string
+}
+
+export type PointCreateOrConnectWithoutHistoryPointsInput &#x3D; {
+  where: Prisma.PointWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutHistoryPointsInput, Prisma.PointUncheckedCreateWithoutHistoryPointsInput&gt;
+}
+
+export type PointUpsertWithoutHistoryPointsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.PointUpdateWithoutHistoryPointsInput, Prisma.PointUncheckedUpdateWithoutHistoryPointsInput&gt;
+  create: Prisma.XOR&lt;Prisma.PointCreateWithoutHistoryPointsInput, Prisma.PointUncheckedCreateWithoutHistoryPointsInput&gt;
+  where?: Prisma.PointWhereInput
+}
+
+export type PointUpdateToOneWithWhereWithoutHistoryPointsInput &#x3D; {
+  where?: Prisma.PointWhereInput
+  data: Prisma.XOR&lt;Prisma.PointUpdateWithoutHistoryPointsInput, Prisma.PointUncheckedUpdateWithoutHistoryPointsInput&gt;
+}
+
+export type PointUpdateWithoutHistoryPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPointsNestedInput
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateWithoutHistoryPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PointCreateManyUserInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  establishmentId: string
+}
+
+export type PointUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutPointsNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PointCreateManyEstablishmentInput &#x3D; {
+  id?: string
+  points: number
+  createdAt?: Date | string
+  userId: string
+}
+
+export type PointUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPointsNestedInput
+  historyPoints?: Prisma.HistoryPointsUpdateManyWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  historyPoints?: Prisma.HistoryPointsUncheckedUpdateManyWithoutPointsNestedInput
+}
+
+export type PointUncheckedUpdateManyWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  points?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+/**
+ * Count Type PointCountOutputType
+ */
+
+export type PointCountOutputType &#x3D; {
+  historyPoints: number
+}
+
+export type PointCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  historyPoints?: boolean | PointCountOutputTypeCountHistoryPointsArgs
+}
+
+/**
+ * PointCountOutputType without action
+ */
+export type PointCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the PointCountOutputType
+   */
+  select?: Prisma.PointCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * PointCountOutputType without action
+ */
+export type PointCountOutputTypeCountHistoryPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.HistoryPointsWhereInput
+}
+
+
+export type PointSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  points?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+  historyPoints?: boolean | Prisma.Point$historyPointsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PointCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;point&quot;]&gt;
+
+export type PointSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  points?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;point&quot;]&gt;
+
+export type PointSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  points?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;point&quot;]&gt;
+
+export type PointSelectScalar &#x3D; {
+  id?: boolean
+  points?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  establishmentId?: boolean
+}
+
+export type PointOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;points&quot; | &quot;createdAt&quot; | &quot;userId&quot; | &quot;establishmentId&quot;, ExtArgs[&quot;result&quot;][&quot;point&quot;]&gt;
+export type PointInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+  historyPoints?: boolean | Prisma.Point$historyPointsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.PointCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type PointIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+export type PointIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $PointPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Point&quot;
+  objects: {
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    establishment: Prisma.$EstablishmentPayload&lt;ExtArgs&gt;
+    historyPoints: Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    points: number
+    createdAt: Date
+    userId: string
+    establishmentId: string
+  }, ExtArgs[&quot;result&quot;][&quot;point&quot;]&gt;
+  composites: {}
+}
+
+export type PointGetPayload&lt;S extends boolean | null | undefined | PointDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$PointPayload, S&gt;
+
+export type PointCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;PointFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: PointCountAggregateInputType | true
+  }
+
+export interface PointDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Point&#x27;], meta: { name: &#x27;Point&#x27; } }
+  /**
+   * Find zero or one Point that matches the filter.
+   * @param {PointFindUniqueArgs} args - Arguments to find a Point
+   * @example
+   * // Get one Point
+   * const point &#x3D; await prisma.point.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends PointFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, PointFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Point that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {PointFindUniqueOrThrowArgs} args - Arguments to find a Point
+   * @example
+   * // Get one Point
+   * const point &#x3D; await prisma.point.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends PointFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, PointFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Point that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointFindFirstArgs} args - Arguments to find a Point
+   * @example
+   * // Get one Point
+   * const point &#x3D; await prisma.point.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends PointFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Point that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointFindFirstOrThrowArgs} args - Arguments to find a Point
+   * @example
+   * // Get one Point
+   * const point &#x3D; await prisma.point.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends PointFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Points that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Points
+   * const points &#x3D; await prisma.point.findMany()
+   * 
+   * // Get first 10 Points
+   * const points &#x3D; await prisma.point.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const pointWithIdOnly &#x3D; await prisma.point.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends PointFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Point.
+   * @param {PointCreateArgs} args - Arguments to create a Point.
+   * @example
+   * // Create one Point
+   * const Point &#x3D; await prisma.point.create({
+   *   data: {
+   *     // ... data to create a Point
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends PointCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, PointCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Points.
+   * @param {PointCreateManyArgs} args - Arguments to create many Points.
+   * @example
+   * // Create many Points
+   * const point &#x3D; await prisma.point.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends PointCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Points and returns the data saved in the database.
+   * @param {PointCreateManyAndReturnArgs} args - Arguments to create many Points.
+   * @example
+   * // Create many Points
+   * const point &#x3D; await prisma.point.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Points and only return the &#x60;id&#x60;
+   * const pointWithIdOnly &#x3D; await prisma.point.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends PointCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Point.
+   * @param {PointDeleteArgs} args - Arguments to delete one Point.
+   * @example
+   * // Delete one Point
+   * const Point &#x3D; await prisma.point.delete({
+   *   where: {
+   *     // ... filter to delete one Point
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends PointDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, PointDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Point.
+   * @param {PointUpdateArgs} args - Arguments to update one Point.
+   * @example
+   * // Update one Point
+   * const point &#x3D; await prisma.point.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends PointUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, PointUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Points.
+   * @param {PointDeleteManyArgs} args - Arguments to filter Points to delete.
+   * @example
+   * // Delete a few Points
+   * const { count } &#x3D; await prisma.point.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends PointDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, PointDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Points.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Points
+   * const point &#x3D; await prisma.point.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends PointUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, PointUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Points and returns the data updated in the database.
+   * @param {PointUpdateManyAndReturnArgs} args - Arguments to update many Points.
+   * @example
+   * // Update many Points
+   * const point &#x3D; await prisma.point.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Points and only return the &#x60;id&#x60;
+   * const pointWithIdOnly &#x3D; await prisma.point.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends PointUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, PointUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Point.
+   * @param {PointUpsertArgs} args - Arguments to update or create a Point.
+   * @example
+   * // Update or create a Point
+   * const point &#x3D; await prisma.point.upsert({
+   *   create: {
+   *     // ... data to create a Point
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Point we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends PointUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, PointUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Points.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointCountArgs} args - Arguments to filter Points to count.
+   * @example
+   * // Count the number of Points
+   * const count &#x3D; await prisma.point.count({
+   *   where: {
+   *     // ... the filter for the Points we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends PointCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, PointCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], PointCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Point.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends PointAggregateArgs&gt;(args: Prisma.Subset&lt;T, PointAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetPointAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Point.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {PointGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends PointGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: PointGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: PointGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, PointGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetPointGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Point model
+ */
+readonly fields: PointFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Point.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__PointClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  establishment&lt;T extends Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  historyPoints&lt;T extends Prisma.Point$historyPointsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Point$historyPointsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Point model
+ */
+export interface PointFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Point&quot;, &#x27;String&#x27;&gt;
+  readonly points: Prisma.FieldRef&lt;&quot;Point&quot;, &#x27;Int&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;Point&quot;, &#x27;DateTime&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;Point&quot;, &#x27;String&#x27;&gt;
+  readonly establishmentId: Prisma.FieldRef&lt;&quot;Point&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Point findUnique
+ */
+export type PointFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Point to fetch.
+   */
+  where: Prisma.PointWhereUniqueInput
+}
+
+/**
+ * Point findUniqueOrThrow
+ */
+export type PointFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Point to fetch.
+   */
+  where: Prisma.PointWhereUniqueInput
+}
+
+/**
+ * Point findFirst
+ */
+export type PointFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Point to fetch.
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Points to fetch.
+   */
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Points.
+   */
+  cursor?: Prisma.PointWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Points from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Points.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Points.
+   */
+  distinct?: Prisma.PointScalarFieldEnum | Prisma.PointScalarFieldEnum[]
+}
+
+/**
+ * Point findFirstOrThrow
+ */
+export type PointFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Point to fetch.
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Points to fetch.
+   */
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Points.
+   */
+  cursor?: Prisma.PointWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Points from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Points.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Points.
+   */
+  distinct?: Prisma.PointScalarFieldEnum | Prisma.PointScalarFieldEnum[]
+}
+
+/**
+ * Point findMany
+ */
+export type PointFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Points to fetch.
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Points to fetch.
+   */
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Points.
+   */
+  cursor?: Prisma.PointWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Points from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Points.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Points.
+   */
+  distinct?: Prisma.PointScalarFieldEnum | Prisma.PointScalarFieldEnum[]
+}
+
+/**
+ * Point create
+ */
+export type PointCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Point.
+   */
+  data: Prisma.XOR&lt;Prisma.PointCreateInput, Prisma.PointUncheckedCreateInput&gt;
+}
+
+/**
+ * Point createMany
+ */
+export type PointCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Points.
+   */
+  data: Prisma.PointCreateManyInput | Prisma.PointCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Point createManyAndReturn
+ */
+export type PointCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Points.
+   */
+  data: Prisma.PointCreateManyInput | Prisma.PointCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Point update
+ */
+export type PointUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Point.
+   */
+  data: Prisma.XOR&lt;Prisma.PointUpdateInput, Prisma.PointUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Point to update.
+   */
+  where: Prisma.PointWhereUniqueInput
+}
+
+/**
+ * Point updateMany
+ */
+export type PointUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Points.
+   */
+  data: Prisma.XOR&lt;Prisma.PointUpdateManyMutationInput, Prisma.PointUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Points to update
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * Limit how many Points to update.
+   */
+  limit?: number
+}
+
+/**
+ * Point updateManyAndReturn
+ */
+export type PointUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Points.
+   */
+  data: Prisma.XOR&lt;Prisma.PointUpdateManyMutationInput, Prisma.PointUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Points to update
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * Limit how many Points to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Point upsert
+ */
+export type PointUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Point to update in case it exists.
+   */
+  where: Prisma.PointWhereUniqueInput
+  /**
+   * In case the Point found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Point with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.PointCreateInput, Prisma.PointUncheckedCreateInput&gt;
+  /**
+   * In case the Point was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.PointUpdateInput, Prisma.PointUncheckedUpdateInput&gt;
+}
+
+/**
+ * Point delete
+ */
+export type PointDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Point to delete.
+   */
+  where: Prisma.PointWhereUniqueInput
+}
+
+/**
+ * Point deleteMany
+ */
+export type PointDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Points to delete
+   */
+  where?: Prisma.PointWhereInput
+  /**
+   * Limit how many Points to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Point.historyPoints
+ */
+export type Point$historyPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.HistoryPointsWhereInput
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HistoryPointsScalarFieldEnum | Prisma.HistoryPointsScalarFieldEnum[]
+}
+
+/**
+ * Point without action
+ */
+export type PointDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__PointClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

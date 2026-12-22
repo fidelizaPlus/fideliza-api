@@ -1,0 +1,736 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content module">
+                   <div class="content-data">
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+    <li class="breadcrumb-item">Modules</li>
+    <li class="breadcrumb-item" >CampaignModule</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/campaign/campaign.module.ts</code>
+</div>
+
+<div class="text-center module-graph-container">
+    <div id="module-graph-svg">
+        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.47.0 (20210316.0004)
+ -->
+<!-- Title: dependencies Pages: 1 -->
+<svg width="2938pt" height="284pt"
+ viewBox="0.00 0.00 2938.00 284.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 280)">
+<title>dependencies</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-280 2934,-280 2934,4 -4,4"/>
+<text text-anchor="start" x="1444.01" y="-42.4" font-family="Times-12" font-weight="bold" font-size="14.00">Legend</text>
+<polygon fill="#ffffb3" stroke="transparent" points="1231,-10 1231,-30 1251,-30 1251,-10 1231,-10"/>
+<text text-anchor="start" x="1254.63" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Declarations</text>
+<polygon fill="#8dd3c7" stroke="transparent" points="1344,-10 1344,-30 1364,-30 1364,-10 1344,-10"/>
+<text text-anchor="start" x="1367.73" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Module</text>
+<polygon fill="#80b1d3" stroke="transparent" points="1430,-10 1430,-30 1450,-30 1450,-10 1430,-10"/>
+<text text-anchor="start" x="1453.78" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Bootstrap</text>
+<polygon fill="#fdb462" stroke="transparent" points="1527,-10 1527,-30 1547,-30 1547,-10 1527,-10"/>
+<text text-anchor="start" x="1550.67" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Providers</text>
+<polygon fill="#fb8072" stroke="transparent" points="1623,-10 1623,-30 1643,-30 1643,-10 1623,-10"/>
+<text text-anchor="start" x="1646.73" y="-15.4" font-family="Times-12" font-size="14.00"> &#160;Exports</text>
+<g id="clust1" class="cluster">
+<title>cluster_CampaignModule</title>
+<polygon fill="none" stroke="black" stroke-dasharray="1,5" points="8,-70 8,-268 2922,-268 2922,-70 8,-70"/>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_CampaignModule_imports</title>
+<polygon fill="none" stroke="black" points="2696,-78 2696,-130 2914,-130 2914,-78 2696,-78"/>
+</g>
+<g id="clust4" class="cluster">
+<title>cluster_CampaignModule_exports</title>
+<polygon fill="none" stroke="black" points="1335,-208 1335,-260 1859,-260 1859,-208 1335,-208"/>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_CampaignModule_providers</title>
+<polygon fill="none" stroke="black" points="16,-78 16,-130 2688,-130 2688,-78 16,-78"/>
+</g>
+<!-- PrismaModule -->
+<g id="node1" class="node"><a xlink:href="../modules/PrismaModule.html" href="../modules/PrismaModule.html" target="_top">
+<title>PrismaModule</title>
+<polygon fill="#8dd3c7" stroke="black" points="2906.43,-122 2903.43,-126 2882.43,-126 2879.43,-122 2807.57,-122 2807.57,-86 2906.43,-86 2906.43,-122"/>
+<text text-anchor="middle" x="2857" y="-99.8" font-family="Times,serif" font-size="14.00">PrismaModule</text>
+</a></g>
+<!-- CampaignModule -->
+<g id="node3" class="node"><a xlink:href="../modules/CampaignModule.html" href="../modules/CampaignModule.html" target="_top">
+<title>CampaignModule</title>
+<polygon fill="#8dd3c7" stroke="black" points="1657.6,-187 1654.6,-191 1633.6,-191 1630.6,-187 1540.4,-187 1540.4,-151 1657.6,-151 1657.6,-187"/>
+<text text-anchor="middle" x="1599" y="-164.8" font-family="Times,serif" font-size="14.00">CampaignModule</text>
+</a></g>
+<!-- PrismaModule&#45;&gt;CampaignModule -->
+<g id="edge1" class="edge">
+<title>PrismaModule&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M2857,-122.29C2857,-144.21 2857,-178 2857,-178 2857,-178 1667.57,-178 1667.57,-178"/>
+<polygon fill="black" stroke="black" points="1667.57,-174.5 1657.57,-178 1667.57,-181.5 1667.57,-174.5"/>
+</g>
+<!-- UserModule -->
+<g id="node2" class="node"><a xlink:href="../modules/UserModule.html" href="../modules/UserModule.html" target="_top">
+<title>UserModule</title>
+<polygon fill="#8dd3c7" stroke="black" points="2789.98,-122 2786.98,-126 2765.98,-126 2762.98,-122 2704.02,-122 2704.02,-86 2789.98,-86 2789.98,-122"/>
+<text text-anchor="middle" x="2747" y="-99.8" font-family="Times,serif" font-size="14.00">UserModule</text>
+</a></g>
+<!-- UserModule&#45;&gt;CampaignModule -->
+<g id="edge2" class="edge">
+<title>UserModule&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M2747,-122.03C2747,-142.77 2747,-174 2747,-174 2747,-174 1667.91,-174 1667.91,-174"/>
+<polygon fill="black" stroke="black" points="1667.91,-170.5 1657.91,-174 1667.91,-177.5 1667.91,-170.5"/>
+</g>
+<!-- CreateCampaignService  -->
+<g id="node4" class="node"><a xlink:href="../injectables/CreateCampaignService.html" href="../injectables/CreateCampaignService.html" target="_top">
+<title>CreateCampaignService </title>
+<polygon fill="#fb8072" stroke="black" points="1850.56,-252 1695.44,-252 1695.44,-216 1850.56,-216 1850.56,-252"/>
+<text text-anchor="middle" x="1773" y="-229.8" font-family="Times,serif" font-size="14.00">CreateCampaignService </text>
+</a></g>
+<!-- CampaignModule&#45;&gt;CreateCampaignService  -->
+<g id="edge3" class="edge">
+<title>CampaignModule&#45;&gt;CreateCampaignService </title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1657.78,-183C1679.79,-183 1699.55,-183 1699.55,-183 1699.55,-183 1699.55,-205.88 1699.55,-205.88"/>
+<polygon fill="black" stroke="black" points="1696.05,-205.88 1699.55,-215.88 1703.05,-205.88 1696.05,-205.88"/>
+</g>
+<!-- DeleteCampaignService  -->
+<g id="node5" class="node"><a xlink:href="../injectables/DeleteCampaignService.html" href="../injectables/DeleteCampaignService.html" target="_top">
+<title>DeleteCampaignService </title>
+<polygon fill="#fb8072" stroke="black" points="1676.56,-252 1521.44,-252 1521.44,-216 1676.56,-216 1676.56,-252"/>
+<text text-anchor="middle" x="1599" y="-229.8" font-family="Times,serif" font-size="14.00">DeleteCampaignService </text>
+</a></g>
+<!-- CampaignModule&#45;&gt;DeleteCampaignService  -->
+<g id="edge4" class="edge">
+<title>CampaignModule&#45;&gt;DeleteCampaignService </title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1599,-187.11C1599,-187.11 1599,-205.99 1599,-205.99"/>
+<polygon fill="black" stroke="black" points="1595.5,-205.99 1599,-215.99 1602.5,-205.99 1595.5,-205.99"/>
+</g>
+<!-- UpdateCampaignService  -->
+<g id="node6" class="node"><a xlink:href="../injectables/UpdateCampaignService.html" href="../injectables/UpdateCampaignService.html" target="_top">
+<title>UpdateCampaignService </title>
+<polygon fill="#fb8072" stroke="black" points="1502.95,-252 1343.05,-252 1343.05,-216 1502.95,-216 1502.95,-252"/>
+<text text-anchor="middle" x="1423" y="-229.8" font-family="Times,serif" font-size="14.00">UpdateCampaignService </text>
+</a></g>
+<!-- CampaignModule&#45;&gt;UpdateCampaignService  -->
+<g id="edge5" class="edge">
+<title>CampaignModule&#45;&gt;UpdateCampaignService </title>
+<path fill="none" stroke="black" stroke-dasharray="5,2" d="M1540.2,-183C1518.19,-183 1498.42,-183 1498.42,-183 1498.42,-183 1498.42,-205.88 1498.42,-205.88"/>
+<polygon fill="black" stroke="black" points="1494.92,-205.88 1498.42,-215.88 1501.92,-205.88 1494.92,-205.88"/>
+</g>
+<!-- ActivateScheduledCampaignsJob -->
+<g id="node7" class="node"><a xlink:href="../injectables/ActivateScheduledCampaignsJob.html" href="../injectables/ActivateScheduledCampaignsJob.html" target="_top">
+<title>ActivateScheduledCampaignsJob</title>
+<ellipse fill="#fdb462" stroke="black" cx="2539" cy="-104" rx="140.67" ry="18"/>
+<text text-anchor="middle" x="2539" y="-99.8" font-family="Times,serif" font-size="14.00">ActivateScheduledCampaignsJob</text>
+</a></g>
+<!-- ActivateScheduledCampaignsJob&#45;&gt;CampaignModule -->
+<g id="edge6" class="edge">
+<title>ActivateScheduledCampaignsJob&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M2539,-122.11C2539,-141.34 2539,-169 2539,-169 2539,-169 1667.8,-169 1667.8,-169"/>
+<polygon fill="black" stroke="black" points="1667.8,-165.5 1657.8,-169 1667.8,-172.5 1667.8,-165.5"/>
+</g>
+<!-- ActivateScheduledService -->
+<g id="node8" class="node"><a xlink:href="../injectables/ActivateScheduledService.html" href="../injectables/ActivateScheduledService.html" target="_top">
+<title>ActivateScheduledService</title>
+<ellipse fill="#fdb462" stroke="black" cx="2267" cy="-104" rx="112.86" ry="18"/>
+<text text-anchor="middle" x="2267" y="-99.8" font-family="Times,serif" font-size="14.00">ActivateScheduledService</text>
+</a></g>
+<!-- ActivateScheduledService&#45;&gt;CampaignModule -->
+<g id="edge7" class="edge">
+<title>ActivateScheduledService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M2267,-122.3C2267,-140.27 2267,-165 2267,-165 2267,-165 1667.7,-165 1667.7,-165"/>
+<polygon fill="black" stroke="black" points="1667.7,-161.5 1657.7,-165 1667.7,-168.5 1667.7,-161.5"/>
+</g>
+<!-- CampaignRepository -->
+<g id="node9" class="node"><a xlink:href="../injectables/CampaignRepository.html" href="../injectables/CampaignRepository.html" target="_top">
+<title>CampaignRepository</title>
+<ellipse fill="#fdb462" stroke="black" cx="2043" cy="-104" rx="93.22" ry="18"/>
+<text text-anchor="middle" x="2043" y="-99.8" font-family="Times,serif" font-size="14.00">CampaignRepository</text>
+</a></g>
+<!-- CampaignRepository&#45;&gt;CampaignModule -->
+<g id="edge8" class="edge">
+<title>CampaignRepository&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M2043,-122.03C2043,-138.4 2043,-160 2043,-160 2043,-160 1667.96,-160 1667.96,-160"/>
+<polygon fill="black" stroke="black" points="1667.96,-156.5 1657.96,-160 1667.96,-163.5 1667.96,-156.5"/>
+</g>
+<!-- CreateCampaignService -->
+<g id="node10" class="node"><a xlink:href="../injectables/CreateCampaignService.html" href="../injectables/CreateCampaignService.html" target="_top">
+<title>CreateCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1827" cy="-104" rx="104.77" ry="18"/>
+<text text-anchor="middle" x="1827" y="-99.8" font-family="Times,serif" font-size="14.00">CreateCampaignService</text>
+</a></g>
+<!-- CreateCampaignService&#45;&gt;CampaignModule -->
+<g id="edge9" class="edge">
+<title>CreateCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M1786.45,-120.74C1786.45,-135.94 1786.45,-156 1786.45,-156 1786.45,-156 1667.79,-156 1667.79,-156"/>
+<polygon fill="black" stroke="black" points="1667.79,-152.5 1657.79,-156 1667.79,-159.5 1667.79,-152.5"/>
+</g>
+<!-- DeleteCampaignService -->
+<g id="node11" class="node"><a xlink:href="../injectables/DeleteCampaignService.html" href="../injectables/DeleteCampaignService.html" target="_top">
+<title>DeleteCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1599" cy="-104" rx="104.77" ry="18"/>
+<text text-anchor="middle" x="1599" y="-99.8" font-family="Times,serif" font-size="14.00">DeleteCampaignService</text>
+</a></g>
+<!-- DeleteCampaignService&#45;&gt;CampaignModule -->
+<g id="edge10" class="edge">
+<title>DeleteCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M1599,-122.11C1599,-122.11 1599,-140.99 1599,-140.99"/>
+<polygon fill="black" stroke="black" points="1595.5,-140.99 1599,-150.99 1602.5,-140.99 1595.5,-140.99"/>
+</g>
+<!-- FinishExpiredCampaignService -->
+<g id="node12" class="node"><a xlink:href="../injectables/FinishExpiredCampaignService.html" href="../injectables/FinishExpiredCampaignService.html" target="_top">
+<title>FinishExpiredCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="1342" cy="-104" rx="134.31" ry="18"/>
+<text text-anchor="middle" x="1342" y="-99.8" font-family="Times,serif" font-size="14.00">FinishExpiredCampaignService</text>
+</a></g>
+<!-- FinishExpiredCampaignService&#45;&gt;CampaignModule -->
+<g id="edge11" class="edge">
+<title>FinishExpiredCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M1409.84,-119.6C1409.84,-134.92 1409.84,-156 1409.84,-156 1409.84,-156 1530.44,-156 1530.44,-156"/>
+<polygon fill="black" stroke="black" points="1530.44,-159.5 1540.44,-156 1530.44,-152.5 1530.44,-159.5"/>
+</g>
+<!-- FinishExpiredCampaignsJob -->
+<g id="node13" class="node"><a xlink:href="../injectables/FinishExpiredCampaignsJob.html" href="../injectables/FinishExpiredCampaignsJob.html" target="_top">
+<title>FinishExpiredCampaignsJob</title>
+<ellipse fill="#fdb462" stroke="black" cx="1067" cy="-104" rx="122.74" ry="18"/>
+<text text-anchor="middle" x="1067" y="-99.8" font-family="Times,serif" font-size="14.00">FinishExpiredCampaignsJob</text>
+</a></g>
+<!-- FinishExpiredCampaignsJob&#45;&gt;CampaignModule -->
+<g id="edge12" class="edge">
+<title>FinishExpiredCampaignsJob&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M1067,-122.03C1067,-138.4 1067,-160 1067,-160 1067,-160 1530.29,-160 1530.29,-160"/>
+<polygon fill="black" stroke="black" points="1530.29,-163.5 1540.29,-160 1530.29,-156.5 1530.29,-163.5"/>
+</g>
+<!-- GetCampaignByIdService -->
+<g id="node14" class="node"><a xlink:href="../injectables/GetCampaignByIdService.html" href="../injectables/GetCampaignByIdService.html" target="_top">
+<title>GetCampaignByIdService</title>
+<ellipse fill="#fdb462" stroke="black" cx="813" cy="-104" rx="112.88" ry="18"/>
+<text text-anchor="middle" x="813" y="-99.8" font-family="Times,serif" font-size="14.00">GetCampaignByIdService</text>
+</a></g>
+<!-- GetCampaignByIdService&#45;&gt;CampaignModule -->
+<g id="edge13" class="edge">
+<title>GetCampaignByIdService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M813,-122.3C813,-140.27 813,-165 813,-165 813,-165 1530.24,-165 1530.24,-165"/>
+<polygon fill="black" stroke="black" points="1530.24,-168.5 1540.24,-165 1530.24,-161.5 1530.24,-168.5"/>
+</g>
+<!-- ListCampaignService -->
+<g id="node15" class="node"><a xlink:href="../injectables/ListCampaignService.html" href="../injectables/ListCampaignService.html" target="_top">
+<title>ListCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="587" cy="-104" rx="94.92" ry="18"/>
+<text text-anchor="middle" x="587" y="-99.8" font-family="Times,serif" font-size="14.00">ListCampaignService</text>
+</a></g>
+<!-- ListCampaignService&#45;&gt;CampaignModule -->
+<g id="edge14" class="edge">
+<title>ListCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M587,-122.11C587,-141.34 587,-169 587,-169 587,-169 1530.22,-169 1530.22,-169"/>
+<polygon fill="black" stroke="black" points="1530.22,-172.5 1540.22,-169 1530.22,-165.5 1530.22,-172.5"/>
+</g>
+<!-- PublishCampaignService -->
+<g id="node16" class="node"><a xlink:href="../injectables/PublishCampaignService.html" href="../injectables/PublishCampaignService.html" target="_top">
+<title>PublishCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="366" cy="-104" rx="108.83" ry="18"/>
+<text text-anchor="middle" x="366" y="-99.8" font-family="Times,serif" font-size="14.00">PublishCampaignService</text>
+</a></g>
+<!-- PublishCampaignService&#45;&gt;CampaignModule -->
+<g id="edge15" class="edge">
+<title>PublishCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M366,-122.03C366,-142.77 366,-174 366,-174 366,-174 1530.36,-174 1530.36,-174"/>
+<polygon fill="black" stroke="black" points="1530.36,-177.5 1540.36,-174 1530.36,-170.5 1530.36,-177.5"/>
+</g>
+<!-- UpdateCampaignService -->
+<g id="node17" class="node"><a xlink:href="../injectables/UpdateCampaignService.html" href="../injectables/UpdateCampaignService.html" target="_top">
+<title>UpdateCampaignService</title>
+<ellipse fill="#fdb462" stroke="black" cx="132" cy="-104" rx="107.64" ry="18"/>
+<text text-anchor="middle" x="132" y="-99.8" font-family="Times,serif" font-size="14.00">UpdateCampaignService</text>
+</a></g>
+<!-- UpdateCampaignService&#45;&gt;CampaignModule -->
+<g id="edge16" class="edge">
+<title>UpdateCampaignService&#45;&gt;CampaignModule</title>
+<path fill="none" stroke="black" d="M132,-122.29C132,-144.21 132,-178 132,-178 132,-178 1530.13,-178 1530.13,-178"/>
+<polygon fill="black" stroke="black" points="1530.13,-181.5 1540.13,-178 1530.13,-174.5 1530.13,-181.5"/>
+</g>
+</g>
+</svg>
+
+    </div>
+    <i id="fullscreen" class="icon ion-ios-resize module-graph-fullscreen-btn" aria-hidden="true"></i>
+    <div class="btn-group size-buttons">
+        <button id="zoom-in" class="btn btn-default btn-sm">Zoom in</button>
+        <button id="reset" class="btn btn-default btn-sm">Reset</button>
+        <button id="zoom-out" class="btn btn-default btn-sm">Zoom out</button>
+    </div>
+</div>
+<script src="../js/libs/svg-pan-zoom.min.js"></script>
+<script src="../js/svg-pan-zoom.controls.js"></script>
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item">
+        <a href="#info" 
+            class="nav-link"
+            class="nav-link active"
+            role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+    </li>
+    <li class="nav-item">
+        <a href="#source" 
+            class="nav-link"
+            
+            role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+
+
+        <div class="container-fluid module">
+            <div class="row">
+                <div class="col-sm-3">
+                    <h3>Providers<a href="https://angular.io/api/core/NgModule#providers" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module providers"><span class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../injectables/ActivateScheduledCampaignsJob.html">ActivateScheduledCampaignsJob</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/ActivateScheduledService.html">ActivateScheduledService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/CampaignRepository.html">CampaignRepository</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/CreateCampaignService.html">CreateCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/DeleteCampaignService.html">DeleteCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/FinishExpiredCampaignService.html">FinishExpiredCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/FinishExpiredCampaignsJob.html">FinishExpiredCampaignsJob</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/GetCampaignByIdService.html">GetCampaignByIdService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/ListCampaignService.html">ListCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/PublishCampaignService.html">PublishCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UpdateCampaignService.html">UpdateCampaignService</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Controllers<a href="https://docs.nestjs.com/controllers" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module controllers"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../controllers/CampaignController.html">CampaignController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/UpdateCampaignController.html">UpdateCampaignController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/DeleteCampaignController.html">DeleteCampaignController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/ListCampaignController.html">ListCampaignController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/GetCampaignByIdController.html">GetCampaignByIdController</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../controllers/PublishCampaignController.html">PublishCampaignController</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Imports<a href="https://angular.io/api/core/NgModule#imports" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module imports"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../modules/PrismaModule.html">PrismaModule</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../modules/UserModule.html">UserModule</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-3">
+                    <h3>Exports<a href="https://angular.io/api/core/NgModule#exports" target="_blank" rel="noopener noreferrer"
+                            title="Official documentation about module exports"><span
+                                class="icon ion-ios-information-circle-outline"></a></h3>
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="../injectables/CreateCampaignService.html">CreateCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/DeleteCampaignService.html">DeleteCampaignService</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="../injectables/UpdateCampaignService.html">UpdateCampaignService</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../modules/AppModule.html" target="_self" >AppModule</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../modules/PrismaModule.html" target="_self" >PrismaModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../modules/UserModule.html" target="_self" >UserModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/CreateCampaignService.html" target="_self" >CreateCampaignService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/DeleteCampaignService.html" target="_self" >DeleteCampaignService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/UpdateCampaignService.html" target="_self" >UpdateCampaignService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/CampaignController.html" target="_self" >CampaignController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/UpdateCampaignController.html" target="_self" >UpdateCampaignController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/DeleteCampaignController.html" target="_self" >DeleteCampaignController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/ListCampaignController.html" target="_self" >ListCampaignController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/GetCampaignByIdController.html" target="_self" >GetCampaignByIdController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../controllers/PublishCampaignController.html" target="_self" >PublishCampaignController</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ActivateScheduledCampaignsJob.html" target="_self" >ActivateScheduledCampaignsJob</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ActivateScheduledService.html" target="_self" >ActivateScheduledService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/CampaignRepository.html" target="_self" >CampaignRepository</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/FinishExpiredCampaignService.html" target="_self" >FinishExpiredCampaignService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/FinishExpiredCampaignsJob.html" target="_self" >FinishExpiredCampaignsJob</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/GetCampaignByIdService.html" target="_self" >GetCampaignByIdService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/ListCampaignService.html" target="_self" >ListCampaignService</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="../injectables/PublishCampaignService.html" target="_self" >PublishCampaignService</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Module } from &#x27;@nestjs/common&#x27;;
+import { PrismaModule } from &#x27;@/shared/prisma/prismaService.module&#x27;;
+import { UserModule } from &#x27;@/users/user.module&#x27;;
+import { CreateCampaignService } from &#x27;./app/services/createCampaign.service&#x27;;
+import { UpdateCampaignService } from &#x27;./app/services/updateCampaign.service&#x27;;
+import { DeleteCampaignService } from &#x27;./app/services/deleteCampaign.service&#x27;;
+import { CAMPAIGN_REPOSITORY } from &#x27;./domain/interface/campaign.interface&#x27;;
+import { CampaignRepository } from &#x27;./repository/campaign.repository&#x27;;
+import { CampaignController } from &#x27;./presentation/controllers/campaign/createCampaign.controller&#x27;;
+import { UpdateCampaignController } from &#x27;./presentation/controllers/campaign/updateCampaign.controller&#x27;;
+import { DeleteCampaignController } from &#x27;./presentation/controllers/campaign/deleteCampaign.controller&#x27;;
+import { FinishExpiredCampaignService } from &#x27;./app/services/finishExpiredCampaigns.service&#x27;;
+import { FinishExpiredCampaignsJob } from &#x27;./infra/jobs/finishedExpiredCampaigns.job&#x27;;
+import { ListCampaignService } from &#x27;./app/services/listCampaign.service&#x27;;
+import { ListCampaignController } from &#x27;./presentation/controllers/campaign/listCampaigns.controller&#x27;;
+import { GetCampaignByIdController } from &#x27;./presentation/controllers/campaign/getCampaign.controller&#x27;;
+import { GetCampaignByIdService } from &#x27;./app/services/getCampaignById.service&#x27;;
+import { PublishCampaignService } from &#x27;./app/services/publishCampaign.service&#x27;;
+import { PublishCampaignController } from &#x27;./presentation/controllers/campaign/updateCampaignStatus.controller&#x27;;
+import { ActivateScheduledService } from &#x27;./app/services/activateScheduledCampaigns.service&#x27;;
+import { ActivateScheduledCampaignsJob } from &#x27;./infra/jobs/activateScheduledCampaigns.job&#x27;;
+
+@Module({
+  imports: [PrismaModule, UserModule],
+  providers: [
+    CreateCampaignService,
+    UpdateCampaignService,
+    DeleteCampaignService,
+    FinishExpiredCampaignService,
+    FinishExpiredCampaignsJob,
+    ListCampaignService,
+    GetCampaignByIdService,
+    PublishCampaignService,
+    ActivateScheduledService,
+    ActivateScheduledCampaignsJob,
+    {
+      provide: CAMPAIGN_REPOSITORY,
+      useClass: CampaignRepository,
+    },
+  ],
+  controllers: [
+    CampaignController,
+    UpdateCampaignController,
+    DeleteCampaignController,
+    ListCampaignController,
+    GetCampaignByIdController,
+    PublishCampaignController,
+  ],
+  exports: [CreateCampaignService, UpdateCampaignService, DeleteCampaignService],
+})
+export class CampaignModule {}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'module';
+            var COMPODOC_CURRENT_PAGE_URL = 'CampaignModule.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,1463 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  PrismaClient&lt;in LogOpts extends Prisma.LogLevel &#x3D; never, in out OmitOpts extends Prisma.PrismaClientOptions[&#x27;omit&#x27;] &#x3D; Prisma.PrismaClientOptions[&#x27;omit&#x27;], in out ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/internal/class.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <h2>Prisma Client</h2>
+<p>Type-safe database client for TypeScript</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const prisma = new PrismaClient({
+  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+})
+// Fetch zero or more Users
+const users = await prisma.user.findMany()</code></pre></div><p>Read more in our <a href="https://pris.ly/d/client">docs</a>.</p>
+
+            </p>
+
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../injectables/PrismaService.html" target="_self" >PrismaService</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#$extends" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">$extends</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#$connect" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$connect</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$disconnect" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$disconnect</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$executeRaw" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$executeRaw</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$executeRawUnsafe" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$executeRawUnsafe</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$on" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$on</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$queryRaw" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$queryRaw</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$queryRawUnsafe" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$queryRawUnsafe</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$transaction" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$transaction</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#$transaction" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">$transaction</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$connect"></a>
+                    <span class="name">
+                        <span ><b>$connect</b></span>
+                        <a href="#$connect"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$connect()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="116"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:116</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Connect with the database</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$disconnect"></a>
+                    <span class="name">
+                        <span ><b>$disconnect</b></span>
+                        <a href="#$disconnect"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$disconnect()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:121</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Disconnect from the database</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;void&gt;</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$executeRaw"></a>
+                    <span class="name">
+                        <span ><b>$executeRaw</b></span>
+                        <a href="#$executeRaw"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$executeRaw&lt;T&gt;(query: <a href="../interfaces/Template.html" target="_self">TemplateStringsArray | Prisma.Sql</a>, ...values: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:132</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Executes a prepared raw query and returns the number of affected rows.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const result = await prisma.$executeRaw`UPDATE User SET cool = ${true} WHERE email = ${&#39;user&#64;email.com&#39;};`</code></pre></div><p>Read more in our <a href="https://pris.ly/d/raw-queries">docs</a>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Template.html" target="_self" >TemplateStringsArray | Prisma.Sql</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>values</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;number&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$executeRawUnsafe"></a>
+                    <span class="name">
+                        <span ><b>$executeRawUnsafe</b></span>
+                        <a href="#$executeRawUnsafe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$executeRawUnsafe&lt;T&gt;(query: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, ...values: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="144"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:144</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Executes a raw query and returns the number of affected rows.
+Susceptible to SQL injections, see documentation.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const result = await prisma.$executeRawUnsafe(&#39;UPDATE User SET cool = $1 WHERE email = $2 ;&#39;, true, &#39;user&#64;email.com&#39;)</code></pre></div><p>Read more in our <a href="https://pris.ly/d/raw-queries">docs</a>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>values</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;number&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$on"></a>
+                    <span class="name">
+                        <span ><b>$on</b></span>
+                        <a href="#$on"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$on&lt;V&gt;(eventType: V, callback: (event: unknown) => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:111</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>V</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventType</td>
+                                            <td>
+                                                        <code>V</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>callback</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/PrismaClient.html" target="_self" >PrismaClient</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$queryRaw"></a>
+                    <span class="name">
+                        <span ><b>$queryRaw</b></span>
+                        <a href="#$queryRaw"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$queryRaw&lt;T&gt;(query: <a href="../interfaces/Template.html" target="_self">TemplateStringsArray | Prisma.Sql</a>, ...values: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="155"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:155</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Performs a prepared raw query and returns the <code>SELECT</code> data.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const result = await prisma.$queryRaw`SELECT * FROM User WHERE id = ${1} OR email = ${&#39;user&#64;email.com&#39;};`</code></pre></div><p>Read more in our <a href="https://pris.ly/d/raw-queries">docs</a>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Template.html" target="_self" >TemplateStringsArray | Prisma.Sql</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>values</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$queryRawUnsafe"></a>
+                    <span class="name">
+                        <span ><b>$queryRawUnsafe</b></span>
+                        <a href="#$queryRawUnsafe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$queryRawUnsafe&lt;T&gt;(query: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, ...values: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:167</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Performs a raw query and returns the <code>SELECT</code> data.
+Susceptible to SQL injections, see documentation.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const result = await prisma.$queryRawUnsafe(&#39;SELECT * FROM User WHERE id = $1 OR email = $2;&#39;, 1, &#39;user&#64;email.com&#39;)</code></pre></div><p>Read more in our <a href="https://pris.ly/d/raw-queries">docs</a>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>query</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>values</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$transaction"></a>
+                    <span class="name">
+                        <span ><b>$transaction</b></span>
+                        <a href="#$transaction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$transaction&lt;P&gt;(arg: [...P], options?: { maxWait?: number; timeout?: number; isolationLevel?: Prisma.TransactionIsolationLevel })</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="183"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:183</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>P</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows the running of a sequence of read/write operations that are guaranteed to either succeed or fail as a whole.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">const [george, bob, alice] = await prisma.$transaction([
+  prisma.user.create({ data: { name: &#39;George&#39; } }),
+  prisma.user.create({ data: { name: &#39;Bob&#39; } }),
+  prisma.user.create({ data: { name: &#39;Alice&#39; } }),
+])</code></pre></div><p>Read more in our <a href="https://www.prisma.io/docs/orm/prisma-client/queries/transactions">docs</a>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>arg</td>
+                                            <td>
+                                                        <code>[...P]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>options</td>
+                                            <td>
+                                                        <code>{ maxWait?: number; timeout?: number; isolationLevel?: Prisma.TransactionIsolationLevel }</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;runtime.Types.Utils.UnwrapTuple&lt;P&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="$transaction"></a>
+                    <span class="name">
+                        <span ><b>$transaction</b></span>
+                        <a href="#$transaction"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>$transaction&lt;R&gt;(fn: (prisma: <a href="../interfaces/PrismaClient.html">Omit<PrismaClient<never, Prisma.PrismaClientOptions, runtime.Types.Extensions.DefaultArgs>, runtime.ITXClientDenyList></a>) => void, options?: { maxWait?: number; timeout?: number; isolationLevel?: Prisma.TransactionIsolationLevel })</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">generated/prisma/internal/class.ts:185</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>R</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fn</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>options</td>
+                                            <td>
+                                                        <code>{ maxWait?: number; timeout?: number; isolationLevel?: Prisma.TransactionIsolationLevel }</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;R&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:        <code><a href="../miscellaneous/typealiases.html#TypeMap" target="_self" >{ types: Prisma.TypeMap[&#x27;other&#x27;] }</a></code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">generated/prisma/internal/class.ts:108</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="$extends"></a>
+                                <span class="name "><b>$extends</b>
+                                    <a href="#$extends">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>$extends:         <code><a href="../interfaces/TypeMapCb.html" target="_self" >runtime.Types.Extensions.ExtendsHook&lt;extends | Prisma.TypeMapCb&lt;OmitOpts&gt; | ExtArgs | runtime.Types.Utils.Call&lt;Prisma.TypeMapCb&lt;OmitOpts&gt;, { extArgs: ExtArgs }&gt;&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/TypeMapCb.html" target="_self" >runtime.Types.Extensions.ExtendsHook&lt;extends | Prisma.TypeMapCb&lt;OmitOpts&gt; | ExtArgs | runtime.Types.Utils.Call&lt;Prisma.TypeMapCb&lt;OmitOpts&gt;, { extArgs: ExtArgs }&gt;&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="187" class="link-to-prism">generated/prisma/internal/class.ts:187</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as Prisma from &quot;./prismaNamespace.js&quot;
+
+
+const config: runtime.GetPrismaClientConfig &#x3D; {
+  &quot;previewFeatures&quot;: [],
+  &quot;clientVersion&quot;: &quot;7.9.1&quot;,
+  &quot;engineVersion&quot;: &quot;e922089b7d7502aff4249d5da3420f6fa55fc6ad&quot;,
+  &quot;activeProvider&quot;: &quot;postgresql&quot;,
+  &quot;inlineSchema&quot;: &quot;generator client {\n  provider     &#x3D; \&quot;prisma-client\&quot;\n  output       &#x3D; \&quot;../generated/prisma\&quot;\n  moduleFormat &#x3D; \&quot;cjs\&quot;\n}\n\ndatasource db {\n  provider &#x3D; \&quot;postgresql\&quot;\n}\n\nenum Role {\n  MANAGER\n  CLIENT\n}\n\nenum Status {\n  DRAFT\n  SCHEDULED\n  ACTIVE\n  FINISHED\n  CANCELLED\n}\n\nmodel User {\n  id                String             @id @default(uuid()) @db.Uuid\n  authUserId        String             @unique @db.Uuid\n  name              String\n  email             String             @unique\n  role              Role\n  createdAt         DateTime           @default(now()) @map(\&quot;created_at\&quot;)\n  updatedAt         DateTime           @updatedAt @map(\&quot;updated_at\&quot;)\n  profiles          Profile[]\n  campaigns         Campaign[]\n  campaignTargets   CampaignTarget[]\n  establishments    Establishment[]\n  purchases         Purchase[]\n  coupons           Coupon[]\n  points            Point[]\n  rewardRedemptions RewardRedemption[]\n\n  @@map(\&quot;users\&quot;)\n}\n\nmodel Profile {\n  id    String @id @default(uuid()) @db.Uuid\n  phone String\n  photo String\n\n  userId String @unique @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  @@map(\&quot;profiles\&quot;)\n}\n\nmodel Campaign {\n  id          String    @id @default(uuid()) @db.Uuid\n  title       String\n  description String\n  status      Status    @default(DRAFT)\n  createdAt   DateTime  @default(now()) @map(\&quot;created_at\&quot;)\n  startDate   DateTime  @default(now()) @map(\&quot;start_date\&quot;)\n  endDate     DateTime  @map(\&quot;end_date\&quot;)\n  updatedAt   DateTime  @updatedAt @map(\&quot;updated_at\&quot;)\n  deletedAt   DateTime? @map(\&quot;deleted_at\&quot;)\n  finishedAt  DateTime? @map(\&quot;finished_at\&quot;)\n\n  managerId       String           @db.Uuid\n  user            User             @relation(fields: [managerId], references: [id], onDelete: Cascade)\n  campaignTargets CampaignTarget[]\n  coupons         Coupon[]\n  notifications   Notification[]\n\n  @@map(\&quot;campaigns\&quot;)\n}\n\nmodel CampaignTarget {\n  id        String   @id @default(uuid()) @db.Uuid\n  createdAt DateTime @default(now()) @map(\&quot;created_at\&quot;)\n\n  userId String @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  campaignId String   @db.Uuid\n  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)\n\n  @@unique([userId, campaignId])\n  @@map(\&quot;campaign_targets\&quot;)\n}\n\nmodel Notification {\n  id          String   @id @default(uuid()) @db.Uuid\n  description String\n  sentAt      DateTime @default(now()) @map(\&quot;sent_at\&quot;)\n\n  campaignId String   @db.Uuid\n  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)\n\n  @@map(\&quot;notifications\&quot;)\n}\n\nmodel Establishment {\n  id   String  @id @default(uuid()) @db.Uuid\n  name String\n  type String\n  logo String?\n  cnpj String  @unique\n\n  userId    String     @db.Uuid\n  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)\n  address   Address?\n  purchases Purchase[]\n  points    Point[]\n  rewards   Reward[]\n\n  @@map(\&quot;establishments\&quot;)\n}\n\nmodel Address {\n  id           String @id @default(uuid()) @db.Uuid\n  street       String\n  number       String\n  neighborhood String\n  city         String\n  state        String\n  zipCode      String\n\n  establishmentId String        @unique @db.Uuid\n  establishment   Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)\n\n  @@map(\&quot;addresses\&quot;)\n}\n\nmodel Purchase {\n  id           String   @id @default(uuid()) @db.Uuid\n  amount       Decimal  @db.Decimal(10, 2)\n  pointsEarned Int      @map(\&quot;points_earned\&quot;)\n  createdAt    DateTime @default(now()) @map(\&quot;created_at\&quot;)\n\n  userId String @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  establishmentId String          @db.Uuid\n  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Cascade)\n  historyPoints   HistoryPoints[]\n\n  @@map(\&quot;purchases\&quot;)\n}\n\nmodel Coupon {\n  id            String    @id @default(uuid()) @db.Uuid\n  code          String    @unique\n  discountValue Decimal   @db.Decimal(10, 2)\n  status        String\n  createdAt     DateTime  @default(now()) @map(\&quot;created_at\&quot;)\n  validUntil    DateTime? @map(\&quot;valid_until\&quot;)\n  usedAt        DateTime? @map(\&quot;used_at\&quot;)\n\n  userId String @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  campaignId String   @db.Uuid\n  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)\n\n  @@map(\&quot;coupons\&quot;)\n}\n\nmodel Point {\n  id        String   @id @default(uuid()) @db.Uuid\n  points    Int\n  createdAt DateTime @default(now()) @map(\&quot;created_at\&quot;)\n\n  userId String @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  establishmentId String          @db.Uuid\n  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Cascade)\n  historyPoints   HistoryPoints[]\n\n  @@unique([userId, establishmentId])\n  @@map(\&quot;points\&quot;)\n}\n\nmodel HistoryPoints {\n  id        String   @id @default(uuid()) @db.Uuid\n  amount    Int\n  type      String\n  createdAt DateTime @default(now()) @map(\&quot;created_at\&quot;)\n\n  pointsId String @db.Uuid\n  points   Point  @relation(fields: [pointsId], references: [id], onDelete: Cascade)\n\n  rewardId String? @db.Uuid\n  reward   Reward? @relation(fields: [rewardId], references: [id], onDelete: SetNull)\n\n  purchaseId String?   @db.Uuid\n  purchase   Purchase? @relation(fields: [purchaseId], references: [id], onDelete: SetNull)\n\n  @@map(\&quot;history_points\&quot;)\n}\n\nmodel Reward {\n  id             String    @id @default(uuid()) @db.Uuid\n  title          String\n  pointsRequired Int\n  createdAt      DateTime  @default(now()) @map(\&quot;created_at\&quot;)\n  validUntil     DateTime?\n\n  establishmentId   String             @db.Uuid\n  establishment     Establishment      @relation(fields: [establishmentId], references: [id], onDelete: Cascade)\n  rewardRedemptions RewardRedemption[]\n  historyPoints     HistoryPoints[]\n\n  @@map(\&quot;rewards\&quot;)\n}\n\nmodel RewardRedemption {\n  id        String    @id @default(uuid()) @db.Uuid\n  code      String    @unique\n  status    String\n  createdAt DateTime  @default(now()) @map(\&quot;created_at\&quot;)\n  usedAt    DateTime? @map(\&quot;used_at\&quot;)\n\n  rewardId String @db.Uuid\n  reward   Reward @relation(fields: [rewardId], references: [id], onDelete: Cascade)\n\n  userId String @db.Uuid\n  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)\n\n  @@map(\&quot;reward_redemptions\&quot;)\n}\n&quot;,
+  &quot;runtimeDataModel&quot;: {
+    &quot;models&quot;: {},
+    &quot;enums&quot;: {},
+    &quot;types&quot;: {}
+  },
+  &quot;parameterizationSchema&quot;: {
+    &quot;strings&quot;: [],
+    &quot;graph&quot;: &quot;&quot;
+  }
+}
+
+config.runtimeDataModel &#x3D; JSON.parse(&quot;{\&quot;models\&quot;:{\&quot;User\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;authUserId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;name\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;email\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;role\&quot;,\&quot;kind\&quot;:\&quot;enum\&quot;,\&quot;type\&quot;:\&quot;Role\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;updatedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;updated_at\&quot;},{\&quot;name\&quot;:\&quot;profiles\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Profile\&quot;,\&quot;relationName\&quot;:\&quot;ProfileToUser\&quot;},{\&quot;name\&quot;:\&quot;campaigns\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Campaign\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToUser\&quot;},{\&quot;name\&quot;:\&quot;campaignTargets\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;CampaignTarget\&quot;,\&quot;relationName\&quot;:\&quot;CampaignTargetToUser\&quot;},{\&quot;name\&quot;:\&quot;establishments\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Establishment\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToUser\&quot;},{\&quot;name\&quot;:\&quot;purchases\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Purchase\&quot;,\&quot;relationName\&quot;:\&quot;PurchaseToUser\&quot;},{\&quot;name\&quot;:\&quot;coupons\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Coupon\&quot;,\&quot;relationName\&quot;:\&quot;CouponToUser\&quot;},{\&quot;name\&quot;:\&quot;points\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Point\&quot;,\&quot;relationName\&quot;:\&quot;PointToUser\&quot;},{\&quot;name\&quot;:\&quot;rewardRedemptions\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;RewardRedemption\&quot;,\&quot;relationName\&quot;:\&quot;RewardRedemptionToUser\&quot;}],\&quot;dbName\&quot;:\&quot;users\&quot;},\&quot;Profile\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;phone\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;photo\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;ProfileToUser\&quot;}],\&quot;dbName\&quot;:\&quot;profiles\&quot;},\&quot;Campaign\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;title\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;description\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;status\&quot;,\&quot;kind\&quot;:\&quot;enum\&quot;,\&quot;type\&quot;:\&quot;Status\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;startDate\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;start_date\&quot;},{\&quot;name\&quot;:\&quot;endDate\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;end_date\&quot;},{\&quot;name\&quot;:\&quot;updatedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;updated_at\&quot;},{\&quot;name\&quot;:\&quot;deletedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;deleted_at\&quot;},{\&quot;name\&quot;:\&quot;finishedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;finished_at\&quot;},{\&quot;name\&quot;:\&quot;managerId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToUser\&quot;},{\&quot;name\&quot;:\&quot;campaignTargets\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;CampaignTarget\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToCampaignTarget\&quot;},{\&quot;name\&quot;:\&quot;coupons\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Coupon\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToCoupon\&quot;},{\&quot;name\&quot;:\&quot;notifications\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Notification\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToNotification\&quot;}],\&quot;dbName\&quot;:\&quot;campaigns\&quot;},\&quot;CampaignTarget\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;CampaignTargetToUser\&quot;},{\&quot;name\&quot;:\&quot;campaignId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;campaign\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Campaign\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToCampaignTarget\&quot;}],\&quot;dbName\&quot;:\&quot;campaign_targets\&quot;},\&quot;Notification\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;description\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;sentAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;sent_at\&quot;},{\&quot;name\&quot;:\&quot;campaignId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;campaign\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Campaign\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToNotification\&quot;}],\&quot;dbName\&quot;:\&quot;notifications\&quot;},\&quot;Establishment\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;name\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;type\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;logo\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;cnpj\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToUser\&quot;},{\&quot;name\&quot;:\&quot;address\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Address\&quot;,\&quot;relationName\&quot;:\&quot;AddressToEstablishment\&quot;},{\&quot;name\&quot;:\&quot;purchases\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Purchase\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToPurchase\&quot;},{\&quot;name\&quot;:\&quot;points\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Point\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToPoint\&quot;},{\&quot;name\&quot;:\&quot;rewards\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Reward\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToReward\&quot;}],\&quot;dbName\&quot;:\&quot;establishments\&quot;},\&quot;Address\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;street\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;number\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;neighborhood\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;city\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;state\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;zipCode\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;establishmentId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;establishment\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Establishment\&quot;,\&quot;relationName\&quot;:\&quot;AddressToEstablishment\&quot;}],\&quot;dbName\&quot;:\&quot;addresses\&quot;},\&quot;Purchase\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;amount\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Decimal\&quot;},{\&quot;name\&quot;:\&quot;pointsEarned\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Int\&quot;,\&quot;dbName\&quot;:\&quot;points_earned\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;PurchaseToUser\&quot;},{\&quot;name\&quot;:\&quot;establishmentId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;establishment\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Establishment\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToPurchase\&quot;},{\&quot;name\&quot;:\&quot;historyPoints\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;HistoryPoints\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToPurchase\&quot;}],\&quot;dbName\&quot;:\&quot;purchases\&quot;},\&quot;Coupon\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;code\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;discountValue\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Decimal\&quot;},{\&quot;name\&quot;:\&quot;status\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;validUntil\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;valid_until\&quot;},{\&quot;name\&quot;:\&quot;usedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;used_at\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;CouponToUser\&quot;},{\&quot;name\&quot;:\&quot;campaignId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;campaign\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Campaign\&quot;,\&quot;relationName\&quot;:\&quot;CampaignToCoupon\&quot;}],\&quot;dbName\&quot;:\&quot;coupons\&quot;},\&quot;Point\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;points\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Int\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;PointToUser\&quot;},{\&quot;name\&quot;:\&quot;establishmentId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;establishment\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Establishment\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToPoint\&quot;},{\&quot;name\&quot;:\&quot;historyPoints\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;HistoryPoints\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToPoint\&quot;}],\&quot;dbName\&quot;:\&quot;points\&quot;},\&quot;HistoryPoints\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;amount\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Int\&quot;},{\&quot;name\&quot;:\&quot;type\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;pointsId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;points\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Point\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToPoint\&quot;},{\&quot;name\&quot;:\&quot;rewardId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;reward\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Reward\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToReward\&quot;},{\&quot;name\&quot;:\&quot;purchaseId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;purchase\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Purchase\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToPurchase\&quot;}],\&quot;dbName\&quot;:\&quot;history_points\&quot;},\&quot;Reward\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;title\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;pointsRequired\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;Int\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;validUntil\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;},{\&quot;name\&quot;:\&quot;establishmentId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;establishment\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Establishment\&quot;,\&quot;relationName\&quot;:\&quot;EstablishmentToReward\&quot;},{\&quot;name\&quot;:\&quot;rewardRedemptions\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;RewardRedemption\&quot;,\&quot;relationName\&quot;:\&quot;RewardToRewardRedemption\&quot;},{\&quot;name\&quot;:\&quot;historyPoints\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;HistoryPoints\&quot;,\&quot;relationName\&quot;:\&quot;HistoryPointsToReward\&quot;}],\&quot;dbName\&quot;:\&quot;rewards\&quot;},\&quot;RewardRedemption\&quot;:{\&quot;fields\&quot;:[{\&quot;name\&quot;:\&quot;id\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;code\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;status\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;createdAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;created_at\&quot;},{\&quot;name\&quot;:\&quot;usedAt\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;DateTime\&quot;,\&quot;dbName\&quot;:\&quot;used_at\&quot;},{\&quot;name\&quot;:\&quot;rewardId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;reward\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;Reward\&quot;,\&quot;relationName\&quot;:\&quot;RewardToRewardRedemption\&quot;},{\&quot;name\&quot;:\&quot;userId\&quot;,\&quot;kind\&quot;:\&quot;scalar\&quot;,\&quot;type\&quot;:\&quot;String\&quot;},{\&quot;name\&quot;:\&quot;user\&quot;,\&quot;kind\&quot;:\&quot;object\&quot;,\&quot;type\&quot;:\&quot;User\&quot;,\&quot;relationName\&quot;:\&quot;RewardRedemptionToUser\&quot;}],\&quot;dbName\&quot;:\&quot;reward_redemptions\&quot;}},\&quot;enums\&quot;:{},\&quot;types\&quot;:{}}&quot;)
+config.parameterizationSchema &#x3D; {
+  strings: JSON.parse(&quot;[\&quot;where\&quot;,\&quot;orderBy\&quot;,\&quot;cursor\&quot;,\&quot;user\&quot;,\&quot;profiles\&quot;,\&quot;campaign\&quot;,\&quot;campaignTargets\&quot;,\&quot;coupons\&quot;,\&quot;notifications\&quot;,\&quot;_count\&quot;,\&quot;campaigns\&quot;,\&quot;establishment\&quot;,\&quot;address\&quot;,\&quot;historyPoints\&quot;,\&quot;points\&quot;,\&quot;reward\&quot;,\&quot;rewardRedemptions\&quot;,\&quot;purchase\&quot;,\&quot;purchases\&quot;,\&quot;rewards\&quot;,\&quot;establishments\&quot;,\&quot;User.findUnique\&quot;,\&quot;User.findUniqueOrThrow\&quot;,\&quot;User.findFirst\&quot;,\&quot;User.findFirstOrThrow\&quot;,\&quot;User.findMany\&quot;,\&quot;data\&quot;,\&quot;User.createOne\&quot;,\&quot;User.createMany\&quot;,\&quot;User.createManyAndReturn\&quot;,\&quot;User.updateOne\&quot;,\&quot;User.updateMany\&quot;,\&quot;User.updateManyAndReturn\&quot;,\&quot;create\&quot;,\&quot;update\&quot;,\&quot;User.upsertOne\&quot;,\&quot;User.deleteOne\&quot;,\&quot;User.deleteMany\&quot;,\&quot;having\&quot;,\&quot;_min\&quot;,\&quot;_max\&quot;,\&quot;User.groupBy\&quot;,\&quot;User.aggregate\&quot;,\&quot;Profile.findUnique\&quot;,\&quot;Profile.findUniqueOrThrow\&quot;,\&quot;Profile.findFirst\&quot;,\&quot;Profile.findFirstOrThrow\&quot;,\&quot;Profile.findMany\&quot;,\&quot;Profile.createOne\&quot;,\&quot;Profile.createMany\&quot;,\&quot;Profile.createManyAndReturn\&quot;,\&quot;Profile.updateOne\&quot;,\&quot;Profile.updateMany\&quot;,\&quot;Profile.updateManyAndReturn\&quot;,\&quot;Profile.upsertOne\&quot;,\&quot;Profile.deleteOne\&quot;,\&quot;Profile.deleteMany\&quot;,\&quot;Profile.groupBy\&quot;,\&quot;Profile.aggregate\&quot;,\&quot;Campaign.findUnique\&quot;,\&quot;Campaign.findUniqueOrThrow\&quot;,\&quot;Campaign.findFirst\&quot;,\&quot;Campaign.findFirstOrThrow\&quot;,\&quot;Campaign.findMany\&quot;,\&quot;Campaign.createOne\&quot;,\&quot;Campaign.createMany\&quot;,\&quot;Campaign.createManyAndReturn\&quot;,\&quot;Campaign.updateOne\&quot;,\&quot;Campaign.updateMany\&quot;,\&quot;Campaign.updateManyAndReturn\&quot;,\&quot;Campaign.upsertOne\&quot;,\&quot;Campaign.deleteOne\&quot;,\&quot;Campaign.deleteMany\&quot;,\&quot;Campaign.groupBy\&quot;,\&quot;Campaign.aggregate\&quot;,\&quot;CampaignTarget.findUnique\&quot;,\&quot;CampaignTarget.findUniqueOrThrow\&quot;,\&quot;CampaignTarget.findFirst\&quot;,\&quot;CampaignTarget.findFirstOrThrow\&quot;,\&quot;CampaignTarget.findMany\&quot;,\&quot;CampaignTarget.createOne\&quot;,\&quot;CampaignTarget.createMany\&quot;,\&quot;CampaignTarget.createManyAndReturn\&quot;,\&quot;CampaignTarget.updateOne\&quot;,\&quot;CampaignTarget.updateMany\&quot;,\&quot;CampaignTarget.updateManyAndReturn\&quot;,\&quot;CampaignTarget.upsertOne\&quot;,\&quot;CampaignTarget.deleteOne\&quot;,\&quot;CampaignTarget.deleteMany\&quot;,\&quot;CampaignTarget.groupBy\&quot;,\&quot;CampaignTarget.aggregate\&quot;,\&quot;Notification.findUnique\&quot;,\&quot;Notification.findUniqueOrThrow\&quot;,\&quot;Notification.findFirst\&quot;,\&quot;Notification.findFirstOrThrow\&quot;,\&quot;Notification.findMany\&quot;,\&quot;Notification.createOne\&quot;,\&quot;Notification.createMany\&quot;,\&quot;Notification.createManyAndReturn\&quot;,\&quot;Notification.updateOne\&quot;,\&quot;Notification.updateMany\&quot;,\&quot;Notification.updateManyAndReturn\&quot;,\&quot;Notification.upsertOne\&quot;,\&quot;Notification.deleteOne\&quot;,\&quot;Notification.deleteMany\&quot;,\&quot;Notification.groupBy\&quot;,\&quot;Notification.aggregate\&quot;,\&quot;Establishment.findUnique\&quot;,\&quot;Establishment.findUniqueOrThrow\&quot;,\&quot;Establishment.findFirst\&quot;,\&quot;Establishment.findFirstOrThrow\&quot;,\&quot;Establishment.findMany\&quot;,\&quot;Establishment.createOne\&quot;,\&quot;Establishment.createMany\&quot;,\&quot;Establishment.createManyAndReturn\&quot;,\&quot;Establishment.updateOne\&quot;,\&quot;Establishment.updateMany\&quot;,\&quot;Establishment.updateManyAndReturn\&quot;,\&quot;Establishment.upsertOne\&quot;,\&quot;Establishment.deleteOne\&quot;,\&quot;Establishment.deleteMany\&quot;,\&quot;Establishment.groupBy\&quot;,\&quot;Establishment.aggregate\&quot;,\&quot;Address.findUnique\&quot;,\&quot;Address.findUniqueOrThrow\&quot;,\&quot;Address.findFirst\&quot;,\&quot;Address.findFirstOrThrow\&quot;,\&quot;Address.findMany\&quot;,\&quot;Address.createOne\&quot;,\&quot;Address.createMany\&quot;,\&quot;Address.createManyAndReturn\&quot;,\&quot;Address.updateOne\&quot;,\&quot;Address.updateMany\&quot;,\&quot;Address.updateManyAndReturn\&quot;,\&quot;Address.upsertOne\&quot;,\&quot;Address.deleteOne\&quot;,\&quot;Address.deleteMany\&quot;,\&quot;Address.groupBy\&quot;,\&quot;Address.aggregate\&quot;,\&quot;Purchase.findUnique\&quot;,\&quot;Purchase.findUniqueOrThrow\&quot;,\&quot;Purchase.findFirst\&quot;,\&quot;Purchase.findFirstOrThrow\&quot;,\&quot;Purchase.findMany\&quot;,\&quot;Purchase.createOne\&quot;,\&quot;Purchase.createMany\&quot;,\&quot;Purchase.createManyAndReturn\&quot;,\&quot;Purchase.updateOne\&quot;,\&quot;Purchase.updateMany\&quot;,\&quot;Purchase.updateManyAndReturn\&quot;,\&quot;Purchase.upsertOne\&quot;,\&quot;Purchase.deleteOne\&quot;,\&quot;Purchase.deleteMany\&quot;,\&quot;_avg\&quot;,\&quot;_sum\&quot;,\&quot;Purchase.groupBy\&quot;,\&quot;Purchase.aggregate\&quot;,\&quot;Coupon.findUnique\&quot;,\&quot;Coupon.findUniqueOrThrow\&quot;,\&quot;Coupon.findFirst\&quot;,\&quot;Coupon.findFirstOrThrow\&quot;,\&quot;Coupon.findMany\&quot;,\&quot;Coupon.createOne\&quot;,\&quot;Coupon.createMany\&quot;,\&quot;Coupon.createManyAndReturn\&quot;,\&quot;Coupon.updateOne\&quot;,\&quot;Coupon.updateMany\&quot;,\&quot;Coupon.updateManyAndReturn\&quot;,\&quot;Coupon.upsertOne\&quot;,\&quot;Coupon.deleteOne\&quot;,\&quot;Coupon.deleteMany\&quot;,\&quot;Coupon.groupBy\&quot;,\&quot;Coupon.aggregate\&quot;,\&quot;Point.findUnique\&quot;,\&quot;Point.findUniqueOrThrow\&quot;,\&quot;Point.findFirst\&quot;,\&quot;Point.findFirstOrThrow\&quot;,\&quot;Point.findMany\&quot;,\&quot;Point.createOne\&quot;,\&quot;Point.createMany\&quot;,\&quot;Point.createManyAndReturn\&quot;,\&quot;Point.updateOne\&quot;,\&quot;Point.updateMany\&quot;,\&quot;Point.updateManyAndReturn\&quot;,\&quot;Point.upsertOne\&quot;,\&quot;Point.deleteOne\&quot;,\&quot;Point.deleteMany\&quot;,\&quot;Point.groupBy\&quot;,\&quot;Point.aggregate\&quot;,\&quot;HistoryPoints.findUnique\&quot;,\&quot;HistoryPoints.findUniqueOrThrow\&quot;,\&quot;HistoryPoints.findFirst\&quot;,\&quot;HistoryPoints.findFirstOrThrow\&quot;,\&quot;HistoryPoints.findMany\&quot;,\&quot;HistoryPoints.createOne\&quot;,\&quot;HistoryPoints.createMany\&quot;,\&quot;HistoryPoints.createManyAndReturn\&quot;,\&quot;HistoryPoints.updateOne\&quot;,\&quot;HistoryPoints.updateMany\&quot;,\&quot;HistoryPoints.updateManyAndReturn\&quot;,\&quot;HistoryPoints.upsertOne\&quot;,\&quot;HistoryPoints.deleteOne\&quot;,\&quot;HistoryPoints.deleteMany\&quot;,\&quot;HistoryPoints.groupBy\&quot;,\&quot;HistoryPoints.aggregate\&quot;,\&quot;Reward.findUnique\&quot;,\&quot;Reward.findUniqueOrThrow\&quot;,\&quot;Reward.findFirst\&quot;,\&quot;Reward.findFirstOrThrow\&quot;,\&quot;Reward.findMany\&quot;,\&quot;Reward.createOne\&quot;,\&quot;Reward.createMany\&quot;,\&quot;Reward.createManyAndReturn\&quot;,\&quot;Reward.updateOne\&quot;,\&quot;Reward.updateMany\&quot;,\&quot;Reward.updateManyAndReturn\&quot;,\&quot;Reward.upsertOne\&quot;,\&quot;Reward.deleteOne\&quot;,\&quot;Reward.deleteMany\&quot;,\&quot;Reward.groupBy\&quot;,\&quot;Reward.aggregate\&quot;,\&quot;RewardRedemption.findUnique\&quot;,\&quot;RewardRedemption.findUniqueOrThrow\&quot;,\&quot;RewardRedemption.findFirst\&quot;,\&quot;RewardRedemption.findFirstOrThrow\&quot;,\&quot;RewardRedemption.findMany\&quot;,\&quot;RewardRedemption.createOne\&quot;,\&quot;RewardRedemption.createMany\&quot;,\&quot;RewardRedemption.createManyAndReturn\&quot;,\&quot;RewardRedemption.updateOne\&quot;,\&quot;RewardRedemption.updateMany\&quot;,\&quot;RewardRedemption.updateManyAndReturn\&quot;,\&quot;RewardRedemption.upsertOne\&quot;,\&quot;RewardRedemption.deleteOne\&quot;,\&quot;RewardRedemption.deleteMany\&quot;,\&quot;RewardRedemption.groupBy\&quot;,\&quot;RewardRedemption.aggregate\&quot;,\&quot;AND\&quot;,\&quot;OR\&quot;,\&quot;NOT\&quot;,\&quot;id\&quot;,\&quot;code\&quot;,\&quot;status\&quot;,\&quot;createdAt\&quot;,\&quot;usedAt\&quot;,\&quot;rewardId\&quot;,\&quot;userId\&quot;,\&quot;equals\&quot;,\&quot;in\&quot;,\&quot;notIn\&quot;,\&quot;lt\&quot;,\&quot;lte\&quot;,\&quot;gt\&quot;,\&quot;gte\&quot;,\&quot;not\&quot;,\&quot;contains\&quot;,\&quot;startsWith\&quot;,\&quot;endsWith\&quot;,\&quot;title\&quot;,\&quot;pointsRequired\&quot;,\&quot;validUntil\&quot;,\&quot;establishmentId\&quot;,\&quot;amount\&quot;,\&quot;type\&quot;,\&quot;pointsId\&quot;,\&quot;purchaseId\&quot;,\&quot;discountValue\&quot;,\&quot;campaignId\&quot;,\&quot;pointsEarned\&quot;,\&quot;street\&quot;,\&quot;number\&quot;,\&quot;neighborhood\&quot;,\&quot;city\&quot;,\&quot;state\&quot;,\&quot;zipCode\&quot;,\&quot;name\&quot;,\&quot;logo\&quot;,\&quot;cnpj\&quot;,\&quot;description\&quot;,\&quot;sentAt\&quot;,\&quot;Status\&quot;,\&quot;startDate\&quot;,\&quot;endDate\&quot;,\&quot;updatedAt\&quot;,\&quot;deletedAt\&quot;,\&quot;finishedAt\&quot;,\&quot;managerId\&quot;,\&quot;phone\&quot;,\&quot;photo\&quot;,\&quot;authUserId\&quot;,\&quot;email\&quot;,\&quot;Role\&quot;,\&quot;role\&quot;,\&quot;every\&quot;,\&quot;some\&quot;,\&quot;none\&quot;,\&quot;userId_establishmentId\&quot;,\&quot;userId_campaignId\&quot;,\&quot;is\&quot;,\&quot;isNot\&quot;,\&quot;connectOrCreate\&quot;,\&quot;upsert\&quot;,\&quot;createMany\&quot;,\&quot;set\&quot;,\&quot;disconnect\&quot;,\&quot;delete\&quot;,\&quot;connect\&quot;,\&quot;updateMany\&quot;,\&quot;deleteMany\&quot;,\&quot;increment\&quot;,\&quot;decrement\&quot;,\&quot;multiply\&quot;,\&quot;divide\&quot;]&quot;),
+  graph: &quot;mgd50AESBAAAowMAIAYAAKUDACAHAACoAwAgCgAApAMAIA4AAKkDACAQAACqAwAgEgAApwMAIBQAAKYDACDtAQAAnwMAMO4BAABNABDvAQAAnwMAMPABAQAAAAHzAUAAogMAIZMCAQCPAwAhmwJAAKIDACGhAgEAAAABogIBAAAAAaQCAAChA6QCIgEAAAABACAIAwAAsgMAIO0BAADJAwAw7gEAAAMAEO8BAADJAwAw8AEBAKADACH2AQEAoAMAIZ8CAQCPAwAhoAIBAI8DACEBAwAAogYAIAgDAACyAwAg7QEAAMkDADDuAQAAAwAQ7wEAAMkDADDwAQEAAAAB9gEBAAAAAZ8CAQCPAwAhoAIBAI8DACEDAAAAAwAgAQAABAAwAgAABQAgEgMAALIDACAGAAClAwAgBwAAqAMAIAgAAMgDACDtAQAAxgMAMO4BAAAHABDvAQAAxgMAMPABAQCgAwAh8gEAAMcDmQIi8wFAAKIDACGCAgEAjwMAIZYCAQCPAwAhmQJAAKIDACGaAkAAogMAIZsCQACiAwAhnAJAAK4DACGdAkAArgMAIZ4CAQCgAwAhBgMAAKIGACAGAACbBgAgBwAAngYAIAgAAKkGACCcAgAAygMAIJ0CAADKAwAgEgMAALIDACAGAAClAwAgBwAAqAMAIAgAAMgDACDtAQAAxgMAMO4BAAAHABDvAQAAxgMAMPABAQAAAAHyAQAAxwOZAiLzAUAAogMAIYICAQCPAwAhlgIBAI8DACGZAkAAogMAIZoCQACiAwAhmwJAAKIDACGcAkAArgMAIZ0CQACuAwAhngIBAKADACEDAAAABwAgAQAACAAwAgAACQAgCQMAALIDACAFAADCAwAg7QEAAMUDADDuAQAACwAQ7wEAAMUDADDwAQEAoAMAIfMBQACiAwAh9gEBAKADACGLAgEAoAMAIQIDAACiBgAgBQAAqAYAIAoDAACyAwAgBQAAwgMAIO0BAADFAwAw7gEAAAsAEO8BAADFAwAw8AEBAAAAAfMBQACiAwAh9gEBAKADACGLAgEAoAMAIakCAADEAwAgAwAAAAsAIAEAAAwAMAIAAA0AIA4DAACyAwAgBQAAwgMAIO0BAADDAwAw7gEAAA8AEO8BAADDAwAw8AEBAKADACHxAQEAjwMAIfIBAQCPAwAh8wFAAKIDACH0AUAArgMAIfYBAQCgAwAhhAJAAK4DACGKAhAAvAMAIYsCAQCgAwAhBAMAAKIGACAFAACoBgAg9AEAAMoDACCEAgAAygMAIA4DAACyAwAgBQAAwgMAIO0BAADDAwAw7gEAAA8AEO8BAADDAwAw8AEBAAAAAfEBAQAAAAHyAQEAjwMAIfMBQACiAwAh9AFAAK4DACH2AQEAoAMAIYQCQACuAwAhigIQALwDACGLAgEAoAMAIQMAAAAPACABAAAQADACAAARACAIBQAAwgMAIO0BAADBAwAw7gEAABMAEO8BAADBAwAw8AEBAKADACGLAgEAoAMAIZYCAQCPAwAhlwJAAKIDACEBBQAAqAYAIAgFAADCAwAg7QEAAMEDADDuAQAAEwAQ7wEAAMEDADDwAQEAAAABiwIBAKADACGWAgEAjwMAIZcCQACiAwAhAwAAABMAIAEAABQAMAIAABUAIAEAAAALACABAAAADwAgAQAAABMAIAMAAAALACABAAAMADACAAANACAOAwAAsgMAIAwAAL8DACAOAACpAwAgEgAApwMAIBMAAMADACDtAQAAvQMAMO4BAAAbABDvAQAAvQMAMPABAQCgAwAh9gEBAKADACGHAgEAjwMAIZMCAQCPAwAhlAIBAL4DACGVAgEAjwMAIQYDAACiBgAgDAAApgYAIA4AAJ8GACASAACdBgAgEwAApwYAIJQCAADKAwAgDgMAALIDACAMAAC_AwAgDgAAqQMAIBIAAKcDACATAADAAwAg7QEAAL0DADDuAQAAGwAQ7wEAAL0DADDwAQEAAAAB9gEBAKADACGHAgEAjwMAIZMCAQCPAwAhlAIBAL4DACGVAgEAAAABAwAAABsAIAEAABwAMAIAAB0AIAwLAACQAwAg7QEAAI4DADDuAQAAHwAQ7wEAAI4DADDwAQEAoAMAIYUCAQCgAwAhjQIBAI8DACGOAgEAjwMAIY8CAQCPAwAhkAIBAI8DACGRAgEAjwMAIZICAQCPAwAhAQAAAB8AIAwDAACyAwAgCwAAkAMAIA0AAK8DACDtAQAAuwMAMO4BAAAhABDvAQAAuwMAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhhgIQALwDACGMAgIArQMAIQMDAACiBgAgCwAAvAQAIA0AAKEGACAMAwAAsgMAIAsAAJADACANAACvAwAg7QEAALsDADDuAQAAIQAQ7wEAALsDADDwAQEAAAAB8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhhgIQALwDACGMAgIArQMAIQMAAAAhACABAAAiADACAAAjACANDgAAtwMAIA8AALgDACARAAC5AwAg7QEAALUDADDuAQAAJQAQ7wEAALUDADDwAQEAoAMAIfMBQACiAwAh9QEBALYDACGGAgIArQMAIYcCAQCPAwAhiAIBAKADACGJAgEAtgMAIQUOAACkBgAgDwAAowYAIBEAAKUGACD1AQAAygMAIIkCAADKAwAgDQ4AALcDACAPAAC4AwAgEQAAuQMAIO0BAAC1AwAw7gEAACUAEO8BAAC1AwAw8AEBAAAAAfMBQACiAwAh9QEBALYDACGGAgIArQMAIYcCAQCPAwAhiAIBAKADACGJAgEAtgMAIQMAAAAlACABAAAmADACAAAnACADAAAAJQAgAQAAJgAwAgAAJwAgAQAAACUAIAwLAACQAwAgDQAArwMAIBAAAKoDACDtAQAArAMAMO4BAAArABDvAQAArAMAMPABAQCgAwAh8wFAAKIDACGCAgEAjwMAIYMCAgCtAwAhhAJAAK4DACGFAgEAoAMAIQEAAAArACAMAwAAsgMAIA8AALQDACDtAQAAswMAMO4BAAAtABDvAQAAswMAMPABAQCgAwAh8QEBAI8DACHyAQEAjwMAIfMBQACiAwAh9AFAAK4DACH1AQEAoAMAIfYBAQCgAwAhAwMAAKIGACAPAACjBgAg9AEAAMoDACAMAwAAsgMAIA8AALQDACDtAQAAswMAMO4BAAAtABDvAQAAswMAMPABAQAAAAHxAQEAAAAB8gEBAI8DACHzAUAAogMAIfQBQACuAwAh9QEBAKADACH2AQEAoAMAIQMAAAAtACABAAAuADACAAAvACADAAAAJQAgAQAAJgAwAgAAJwAgAQAAAC0AIAEAAAAlACABAAAAIQAgAQAAACUAIAsDAACyAwAgCwAAkAMAIA0AAK8DACAOAgCtAwAh7QEAALEDADDuAQAANgAQ7wEAALEDADDwAQEAoAMAIfMBQACiAwAh9gEBAKADACGFAgEAoAMAIQMDAACiBgAgCwAAvAQAIA0AAKEGACAMAwAAsgMAIAsAAJADACANAACvAwAgDgIArQMAIe0BAACxAwAw7gEAADYAEO8BAACxAwAw8AEBAAAAAfMBQACiAwAh9gEBAKADACGFAgEAoAMAIagCAACwAwAgAwAAADYAIAEAADcAMAIAADgAIAQLAAC8BAAgDQAAoQYAIBAAAKAGACCEAgAAygMAIAwLAACQAwAgDQAArwMAIBAAAKoDACDtAQAArAMAMO4BAAArABDvAQAArAMAMPABAQAAAAHzAUAAogMAIYICAQCPAwAhgwICAK0DACGEAkAArgMAIYUCAQCgAwAhAwAAACsAIAEAADoAMAIAADsAIAEAAAAhACABAAAANgAgAQAAACsAIAMAAAAhACABAAAiADACAAAjACADAAAADwAgAQAAEAAwAgAAEQAgAwAAADYAIAEAADcAMAIAADgAIAMAAAAtACABAAAuADACAAAvACABAAAAAwAgAQAAAAcAIAEAAAALACABAAAAGwAgAQAAACEAIAEAAAAPACABAAAANgAgAQAAAC0AIAEAAAABACASBAAAowMAIAYAAKUDACAHAACoAwAgCgAApAMAIA4AAKkDACAQAACqAwAgEgAApwMAIBQAAKYDACDtAQAAnwMAMO4BAABNABDvAQAAnwMAMPABAQCgAwAh8wFAAKIDACGTAgEAjwMAIZsCQACiAwAhoQIBAKADACGiAgEAjwMAIaQCAAChA6QCIggEAACZBgAgBgAAmwYAIAcAAJ4GACAKAACaBgAgDgAAnwYAIBAAAKAGACASAACdBgAgFAAAnAYAIAMAAABNACABAABOADACAAABACADAAAATQAgAQAATgAwAgAAAQAgAwAAAE0AIAEAAE4AMAIAAAEAIA8EAACRBgAgBgAAkwYAIAcAAJYGACAKAACSBgAgDgAAlwYAIBAAAJgGACASAACVBgAgFAAAlAYAIPABAQAAAAHzAUAAAAABkwIBAAAAAZsCQAAAAAGhAgEAAAABogIBAAAAAaQCAAAApAICARoAAFIAIAfwAQEAAAAB8wFAAAAAAZMCAQAAAAGbAkAAAAABoQIBAAAAAaICAQAAAAGkAgAAAKQCAgEaAABUADABGgAAVAAwDwQAALgFACAGAAC6BQAgBwAAvQUAIAoAALkFACAOAAC-BQAgEAAAvwUAIBIAALwFACAUAAC7BQAg8AEBAM4DACHzAUAAzwMAIZMCAQDOAwAhmwJAAM8DACGhAgEAzgMAIaICAQDOAwAhpAIAALcFpAIiAgAAAAEAIBoAAFcAIAfwAQEAzgMAIfMBQADPAwAhkwIBAM4DACGbAkAAzwMAIaECAQDOAwAhogIBAM4DACGkAgAAtwWkAiICAAAATQAgGgAAWQAgAgAAAE0AIBoAAFkAIAMAAAABACAhAABSACAiAABXACABAAAAAQAgAQAAAE0AIAMJAAC0BQAgJwAAtgUAICgAALUFACAK7QEAAJsDADDuAQAAYAAQ7wEAAJsDADDwAQEA8gIAIfMBQAD0AgAhkwIBAPMCACGbAkAA9AIAIaECAQDyAgAhogIBAPMCACGkAgAAnAOkAiIDAAAATQAgAQAAXwAwJgAAYAAgAwAAAE0AIAEAAE4AMAIAAAEAIAEAAAAFACABAAAABQAgAwAAAAMAIAEAAAQAMAIAAAUAIAMAAAADACABAAAEADACAAAFACADAAAAAwAgAQAABAAwAgAABQAgBQMAALMFACDwAQEAAAAB9gEBAAAAAZ8CAQAAAAGgAgEAAAABARoAAGgAIATwAQEAAAAB9gEBAAAAAZ8CAQAAAAGgAgEAAAABARoAAGoAMAEaAABqADAFAwAAsgUAIPABAQDOAwAh9gEBAM4DACGfAgEAzgMAIaACAQDOAwAhAgAAAAUAIBoAAG0AIATwAQEAzgMAIfYBAQDOAwAhnwIBAM4DACGgAgEAzgMAIQIAAAADACAaAABvACACAAAAAwAgGgAAbwAgAwAAAAUAICEAAGgAICIAAG0AIAEAAAAFACABAAAAAwAgAwkAAK8FACAnAACxBQAgKAAAsAUAIAftAQAAmgMAMO4BAAB2ABDvAQAAmgMAMPABAQDyAgAh9gEBAPICACGfAgEA8wIAIaACAQDzAgAhAwAAAAMAIAEAAHUAMCYAAHYAIAMAAAADACABAAAEADACAAAFACABAAAACQAgAQAAAAkAIAMAAAAHACABAAAIADACAAAJACADAAAABwAgAQAACAAwAgAACQAgAwAAAAcAIAEAAAgAMAIAAAkAIA8DAACrBQAgBgAArAUAIAcAAK0FACAIAACuBQAg8AEBAAAAAfIBAAAAmQIC8wFAAAAAAYICAQAAAAGWAgEAAAABmQJAAAAAAZoCQAAAAAGbAkAAAAABnAJAAAAAAZ0CQAAAAAGeAgEAAAABARoAAH4AIAvwAQEAAAAB8gEAAACZAgLzAUAAAAABggIBAAAAAZYCAQAAAAGZAkAAAAABmgJAAAAAAZsCQAAAAAGcAkAAAAABnQJAAAAAAZ4CAQAAAAEBGgAAgAEAMAEaAACAAQAwDwMAAIMFACAGAACEBQAgBwAAhQUAIAgAAIYFACDwAQEAzgMAIfIBAACCBZkCIvMBQADPAwAhggIBAM4DACGWAgEAzgMAIZkCQADPAwAhmgJAAM8DACGbAkAAzwMAIZwCQADQAwAhnQJAANADACGeAgEAzgMAIQIAAAAJACAaAACDAQAgC_ABAQDOAwAh8gEAAIIFmQIi8wFAAM8DACGCAgEAzgMAIZYCAQDOAwAhmQJAAM8DACGaAkAAzwMAIZsCQADPAwAhnAJAANADACGdAkAA0AMAIZ4CAQDOAwAhAgAAAAcAIBoAAIUBACACAAAABwAgGgAAhQEAIAMAAAAJACAhAAB-ACAiAACDAQAgAQAAAAkAIAEAAAAHACAFCQAA_wQAICcAAIEFACAoAACABQAgnAIAAMoDACCdAgAAygMAIA7tAQAAlgMAMO4BAACMAQAQ7wEAAJYDADDwAQEA8gIAIfIBAACXA5kCIvMBQAD0AgAhggIBAPMCACGWAgEA8wIAIZkCQAD0AgAhmgJAAPQCACGbAkAA9AIAIZwCQAD1AgAhnQJAAPUCACGeAgEA8gIAIQMAAAAHACABAACLAQAwJgAAjAEAIAMAAAAHACABAAAIADACAAAJACABAAAADQAgAQAAAA0AIAMAAAALACABAAAMADACAAANACADAAAACwAgAQAADAAwAgAADQAgAwAAAAsAIAEAAAwAMAIAAA0AIAYDAAD9BAAgBQAA_gQAIPABAQAAAAHzAUAAAAAB9gEBAAAAAYsCAQAAAAEBGgAAlAEAIATwAQEAAAAB8wFAAAAAAfYBAQAAAAGLAgEAAAABARoAAJYBADABGgAAlgEAMAYDAAD7BAAgBQAA_AQAIPABAQDOAwAh8wFAAM8DACH2AQEAzgMAIYsCAQDOAwAhAgAAAA0AIBoAAJkBACAE8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhiwIBAM4DACECAAAACwAgGgAAmwEAIAIAAAALACAaAACbAQAgAwAAAA0AICEAAJQBACAiAACZAQAgAQAAAA0AIAEAAAALACADCQAA-AQAICcAAPoEACAoAAD5BAAgB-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_AEAIAMAAAAhACABAAAiADACAAAjACABAAAAEQAgAQAAABEAIAMAAAAPACABAAAQADACAAARACADAAAADwAgAQAAEAAwAgAAEQAgAwAAAA8AIAEAABAAMAIAABEAIAsDAAChBAAgBQAAogQAIPABAQAAAAHxAQEAAAAB8gEBAAAAAfMBQAAAAAH0AUAAAAAB9gEBAAAAAYQCQAAAAAGKAhAAAAABiwIBAAAAAQEaAACEAgAgCfABAQAAAAHxAQEAAAAB8gEBAAAAAfMBQAAAAAH0AUAAAAAB9gEBAAAAAYQCQAAAAAGKAhAAAAABiwIBAAAAAQEaAACGAgAwARoAAIYCADALAwAAnwQAIAUAAKAEACDwAQEAzgMAIfEBAQDOAwAh8gEBAM4DACHzAUAAzwMAIfQBQADQAwAh9gEBAM4DACGEAkAA0AMAIYoCEACeBAAhiwIBAM4DACECAAAAEQAgGgAAiQIAIAnwAQEAzgMAIfEBAQDOAwAh8gEBAM4DACHzAUAAzwMAIfQBQADQAwAh9gEBAM4DACGEAkAA0AMAIYoCEACeBAAhiwIBAM4DACECAAAADwAgGgAAiwIAIAIAAAAPACAaAACLAgAgAwAAABEAICEAAIQCACAiAACJAgAgAQAAABEAIAEAAAAPACAHCQAAmQQAICcAAJwEACAoAACbBAAgmQEAAJoEACCaAQAAnQQAIPQBAADKAwAghAIAAMoDACAM7QEAAIgDADDuAQAAkgIAEO8BAACIAwAw8AEBAPICACHxAQEA8wIAIfIBAQDzAgAh8wFAAPQCACH0AUAA9QIAIfYBAQDyAgAhhAJAAPUCACGKAhAAiQMAIYsCAQDyAgAhAwAAAA8AIAEAAJECADAmAACSAgAgAwAAAA8AIAEAABAAMAIAABEAIAEAAAA4ACABAAAAOAAgAwAAADYAIAEAADcAMAIAADgAIAMAAAA2ACABAAA3ADACAAA4ACADAAAANgAgAQAANwAwAgAAOAAgCAMAAJYEACALAACXBAAgDQAAmAQAIA4CAAAAAfABAQAAAAHzAUAAAAAB9gEBAAAAAYUCAQAAAAEBGgAAmgIAIAUOAgAAAAHwAQEAAAAB8wFAAAAAAfYBAQAAAAGFAgEAAAABARoAAJwCADABGgAAnAIAMAgDAACKBAAgCwAAiwQAIA0AAIwEACAOAgDaAwAh8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhhQIBAM4DACECAAAAOAAgGgAAnwIAIAUOAgDaAwAh8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhhQIBAM4DACECAAAANgAgGgAAoQIAIAIAAAA2ACAaAAChAgAgAwAAADgAICEAAJoCACAiAACfAgAgAQAAADgAIAEAAAA2ACAFCQAAhQQAICcAAIgEACAoAACHBAAgmQEAAIYEACCaAQAAiQQAIAgOAgCAAwAh7QEAAIcDADDuAQAAqAIAEO8BAACHAwAw8AEBAPICACHzAUAA9AIAIfYBAQDyAgAhhQIBAPICACEDAAAANgAgAQAApwIAMCYAAKgCACADAAAANgAgAQAANwAwAgAAOAAgAQAAACcAIAEAAAAnACADAAAAJQAgAQAAJgAwAgAAJwAgAwAAACUAIAEAACYAMAIAACcAIAMAAAAlACABAAAmADACAAAnACAKDgAA7QMAIA8AAIQEACARAADuAwAg8AEBAAAAAfMBQAAAAAH1AQEAAAABhgICAAAAAYcCAQAAAAGIAgEAAAABiQIBAAAAAQEaAACwAgAgB_ABAQAAAAHzAUAAAAAB9QEBAAAAAYYCAgAAAAGHAgEAAAABiAIBAAAAAYkCAQAAAAEBGgAAsgIAMAEaAACyAgAwAQAAACsAIAEAAAAhACAKDgAA6gMAIA8AAIMEACARAADrAwAg8AEBAM4DACHzAUAAzwMAIfUBAQDoAwAhhgICANoDACGHAgEAzgMAIYgCAQDOAwAhiQIBAOgDACECAAAAJwAgGgAAtwIAIAfwAQEAzgMAIfMBQADPAwAh9QEBAOgDACGGAgIA2gMAIYcCAQDOAwAhiAIBAM4DACGJAgEA6AMAIQIAAAAlACAaAAC5AgAgAgAAACUAIBoAALkCACABAAAAKwAgAQAAACEAIAMAAAAnACAhAACwAgAgIgAAtwIAIAEAAAAnACABAAAAJQAgBwkAAP4DACAnAACBBAAgKAAAgAQAIJkBAAD_AwAgmgEAAIIEACD1AQAAygMAIIkCAADKAwAgCu0BAACDAwAw7gEAAMICABDvAQAAgwMAMPABAQDyAgAh8wFAAPQCACH1AQEAhAMAIYYCAgCAAwAhhwIBAPMCACGIAgEA8gIAIYkCAQCEAwAhAwAAACUAIAEAAMECADAmAADCAgAgAwAAACUAIAEAACYAMAIAACcAIAEAAAA7ACABAAAAOwAgAwAAACsAIAEAADoAMAIAADsAIAMAAAArACABAAA6ADACAAA7ACADAAAAKwAgAQAAOgAwAgAAOwAgCQsAAPsDACANAAD9AwAgEAAA_AMAIPABAQAAAAHzAUAAAAABggIBAAAAAYMCAgAAAAGEAkAAAAABhQIBAAAAAQEaAADKAgAgBvABAQAAAAHzAUAAAAABggIBAAAAAYMCAgAAAAGEAkAAAAABhQIBAAAAAQEaAADMAgAwARoAAMwCADAJCwAA2wMAIA0AAN0DACAQAADcAwAg8AEBAM4DACHzAUAAzwMAIYICAQDOAwAhgwICANoDACGEAkAA0AMAIYUCAQDOAwAhAgAAADsAIBoAAM8CACAG8AEBAM4DACHzAUAAzwMAIYICAQDOAwAhgwICANoDACGEAkAA0AMAIYUCAQDOAwAhAgAAACsAIBoAANECACACAAAAKwAgGgAA0QIAIAMAAAA7ACAhAADKAgAgIgAAzwIAIAEAAAA7ACABAAAAKwAgBgkAANUDACAnAADYAwAgKAAA1wMAIJkBAADWAwAgmgEAANkDACCEAgAAygMAIAntAQAA_wIAMO4BAADYAgAQ7wEAAP8CADDwAQEA8gIAIfMBQAD0AgAhggIBAPMCACGDAgIAgAMAIYQCQAD1AgAhhQIBAPICACEDAAAAKwAgAQAA1wIAMCYAANgCACADAAAAKwAgAQAAOgAwAgAAOwAgAQAAAC8AIAEAAAAvACADAAAALQAgAQAALgAwAgAALwAgAwAAAC0AIAEAAC4AMAIAAC8AIAMAAAAtACABAAAuADACAAAvACAJAwAA1AMAIA8AANMDACDwAQEAAAAB8QEBAAAAAfIBAQAAAAHzAUAAAAAB9AFAAAAAAfUBAQAAAAH2AQEAAAABARoAAOACACAH8AEBAAAAAfEBAQAAAAHyAQEAAAAB8wFAAAAAAfQBQAAAAAH1AQEAAAAB9gEBAAAAAQEaAADiAgAwARoAAOICADAJAwAA0gMAIA8AANEDACDwAQEAzgMAIfEBAQDOAwAh8gEBAM4DACHzAUAAzwMAIfQBQADQAwAh9QEBAM4DACH2AQEAzgMAIQIAAAAvACAaAADlAgAgB_ABAQDOAwAh8QEBAM4DACHyAQEAzgMAIfMBQADPAwAh9AFAANADACH1AQEAzgMAIfYBAQDOAwAhAgAAAC0AIBoAAOcCACACAAAALQAgGgAA5wIAIAMAAAAvACAhAADgAgAgIgAA5QIAIAEAAAAvACABAAAALQAgBAkAAMsDACAnAADNAwAgKAAAzAMAIPQBAADKAwAgCu0BAADxAgAw7gEAAO4CABDvAQAA8QIAMPABAQDyAgAh8QEBAPMCACHyAQEA8wIAIfMBQAD0AgAh9AFAAPUCACH1AQEA8gIAIfYBAQDyAgAhAwAAAC0AIAEAAO0CADAmAADuAgAgAwAAAC0AIAEAAC4AMAIAAC8AIArtAQAA8QIAMO4BAADuAgAQ7wEAAPECADDwAQEA8gIAIfEBAQDzAgAh8gEBAPMCACHzAUAA9AIAIfQBQAD1AgAh9QEBAPICACH2AQEA8gIAIQsJAAD6AgAgJwAA_QIAICgAAP0CACD3AQEAAAAB-AEBAAAABPkBAQAAAAT6AQEAAAAB-wEBAAAAAfwBAQAAAAH9AQEAAAAB_gEBAP4CACEOCQAA-gIAICcAAP0CACAoAAD9AgAg9wEBAAAAAfgBAQAAAAT5AQEAAAAE-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQD8AgAh_wEBAAAAAYACAQAAAAGBAgEAAAABCwkAAPoCACAnAAD7AgAgKAAA-wIAIPcBQAAAAAH4AUAAAAAE-QFAAAAABPoBQAAAAAH7AUAAAAAB_AFAAAAAAf0BQAAAAAH-AUAA-QIAIQsJAAD3AgAgJwAA-AIAICgAAPgCACD3AUAAAAAB-AFAAAAABfkBQAAAAAX6AUAAAAAB-wFAAAAAAfwBQAAAAAH9AUAAAAAB_gFAAPYCACELCQAA9wIAICcAAPgCACAoAAD4AgAg9wFAAAAAAfgBQAAAAAX5AUAAAAAF-gFAAAAAAfsBQAAAAAH8AUAAAAAB_QFAAAAAAf4BQAD2AgAhCPcBAgAAAAH4AQIAAAAF-QECAAAABfoBAgAAAAH7AQIAAAAB_AECAAAAAf0BAgAAAAH-AQIA9wIAIQj3AUAAAAAB-AFAAAAABfkBQAAAAAX6AUAAAAAB-wFAAAAAAfwBQAAAAAH9AUAAAAAB_gFAAPgCACELCQAA-gIAICcAAPsCACAoAAD7AgAg9wFAAAAAAfgBQAAAAAT5AUAAAAAE-gFAAAAAAfsBQAAAAAH8AUAAAAAB_QFAAAAAAf4BQAD5AgAhCPcBAgAAAAH4AQIAAAAE-QECAAAABPoBAgAAAAH7AQIAAAAB_AECAAAAAf0BAgAAAAH-AQIA-gIAIQj3AUAAAAAB-AFAAAAABPkBQAAAAAT6AUAAAAAB-wFAAAAAAfwBQAAAAAH9AUAAAAAB_gFAAPsCACEOCQAA-gIAICcAAP0CACAoAAD9AgAg9wEBAAAAAfgBAQAAAAT5AQEAAAAE-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQD8AgAh_wEBAAAAAYACAQAAAAGBAgEAAAABC_cBAQAAAAH4AQEAAAAE-QEBAAAABPoBAQAAAAH7AQEAAAAB_AEBAAAAAf0BAQAAAAH-AQEA_QIAIf8BAQAAAAGAAgEAAAABgQIBAAAAAQsJAAD6AgAgJwAA_QIAICgAAP0CACD3AQEAAAAB-AEBAAAABPkBAQAAAAT6AQEAAAAB-wEBAAAAAfwBAQAAAAH9AQEAAAAB_gEBAP4CACEJ7QEAAP8CADDuAQAA2AIAEO8BAAD_AgAw8AEBAPICACHzAUAA9AIAIYICAQDzAgAhgwICAIADACGEAkAA9QIAIYUCAQDyAgAhDQkAAPoCACAnAAD6AgAgKAAA-gIAIJkBAACCAwAgmgEAAPoCACD3AQIAAAAB-AECAAAABPkBAgAAAAT6AQIAAAAB-wECAAAAAfwBAgAAAAH9AQIAAAAB_gECAIEDACENCQAA-gIAICcAAPoCACAoAAD6AgAgmQEAAIIDACCaAQAA-gIAIPcBAgAAAAH4AQIAAAAE-QECAAAABPoBAgAAAAH7AQIAAAAB_AECAAAAAf0BAgAAAAH-AQIAgQMAIQj3AQgAAAAB-AEIAAAABPkBCAAAAAT6AQgAAAAB-wEIAAAAAfwBCAAAAAH9AQgAAAAB_gEIAIIDACEK7QEAAIMDADDuAQAAwgIAEO8BAACDAwAw8AEBAPICACHzAUAA9AIAIfUBAQCEAwAhhgICAIADACGHAgEA8wIAIYgCAQDyAgAhiQIBAIQDACELCQAA9wIAICcAAIYDACAoAACGAwAg9wEBAAAAAfgBAQAAAAX5AQEAAAAF-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQCFAwAhCwkAAPcCACAnAACGAwAgKAAAhgMAIPcBAQAAAAH4AQEAAAAF-QEBAAAABfoBAQAAAAH7AQEAAAAB_AEBAAAAAf0BAQAAAAH-AQEAhQMAIQv3AQEAAAAB-AEBAAAABfkBAQAAAAX6AQEAAAAB-wEBAAAAAfwBAQAAAAH9AQEAAAAB_gEBAIYDACH_AQEAAAABgAIBAAAAAYECAQAAAAEIDgIAgAMAIe0BAACHAwAw7gEAAKgCABDvAQAAhwMAMPABAQDyAgAh8wFAAPQCACH2AQEA8gIAIYUCAQDyAgAhDO0BAACIAwAw7gEAAJICABDvAQAAiAMAMPABAQDyAgAh8QEBAPMCACHyAQEA8wIAIfMBQAD0AgAh9AFAAPUCACH2AQEA8gIAIYQCQAD1AgAhigIQAIkDACGLAgEA8gIAIQ0JAAD6AgAgJwAAiwMAICgAAIsDACCZAQAAiwMAIJoBAACLAwAg9wEQAAAAAfgBEAAAAAT5ARAAAAAE-gEQAAAAAfsBEAAAAAH8ARAAAAAB_QEQAAAAAf4BEACKAwAhDQkAAPoCACAnAACLAwAgKAAAiwMAIJkBAACLAwAgmgEAAIsDACD3ARAAAAAB-AEQAAAABPkBEAAAAAT6ARAAAAAB-wEQAAAAAfwBEAAAAAH9ARAAAAAB_gEQAIoDACEI9wEQAAAAAfgBEAAAAAT5ARAAAAAE-gEQAAAAAfsBEAAAAAH8ARAAAAAB_QEQAAAAAf4BEACLAwAhCe0BAACMAwAw7gEAAPwBABDvAQAAjAMAMPABAQDyAgAh8wFAAPQCACH2AQEA8gIAIYUCAQDyAgAhhgIQAIkDACGMAgIAgAMAIQvtAQAAjQMAMO4BAADmAQAQ7wEAAI0DADDwAQEA8gIAIYUCAQDyAgAhjQIBAPMCACGOAgEA8wIAIY8CAQDzAgAhkAIBAPMCACGRAgEA8wIAIZICAQDzAgAhDAsAAJADACDtAQAAjgMAMO4BAAAfABDvAQAAjgMAMPABAQCgAwAhhQIBAKADACGNAgEAjwMAIY4CAQCPAwAhjwIBAI8DACGQAgEAjwMAIZECAQCPAwAhkgIBAI8DACEL9wEBAAAAAfgBAQAAAAT5AQEAAAAE-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQD9AgAh_wEBAAAAAYACAQAAAAGBAgEAAAABEAMAALIDACAMAAC_AwAgDgAAqQMAIBIAAKcDACATAADAAwAg7QEAAL0DADDuAQAAGwAQ7wEAAL0DADDwAQEAoAMAIfYBAQCgAwAhhwIBAI8DACGTAgEAjwMAIZQCAQC-AwAhlQIBAI8DACGqAgAAGwAgqwIAABsAIAntAQAAkQMAMO4BAADOAQAQ7wEAAJEDADDwAQEA8gIAIfYBAQDyAgAhhwIBAPMCACGTAgEA8wIAIZQCAQCSAwAhlQIBAPMCACEOCQAA9wIAICcAAIYDACAoAACGAwAg9wEBAAAAAfgBAQAAAAX5AQEAAAAF-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQCTAwAh_wEBAAAAAYACAQAAAAGBAgEAAAABDgkAAPcCACAnAACGAwAgKAAAhgMAIPcBAQAAAAH4AQEAAAAF-QEBAAAABfoBAQAAAAH7AQEAAAAB_AEBAAAAAf0BAQAAAAH-AQEAkwMAIf8BAQAAAAGAAgEAAAABgQIBAAAAAQftAQAAlAMAMO4BAAC4AQAQ7wEAAJQDADDwAQEA8gIAIYsCAQDyAgAhlgIBAPMCACGXAkAA9AIAIQftAQAAlQMAMO4BAACiAQAQ7wEAAJUDADDwAQEA8gIAIfMBQAD0AgAh9gEBAPICACGLAgEA8gIAIQ7tAQAAlgMAMO4BAACMAQAQ7wEAAJYDADDwAQEA8gIAIfIBAACXA5kCIvMBQAD0AgAhggIBAPMCACGWAgEA8wIAIZkCQAD0AgAhmgJAAPQCACGbAkAA9AIAIZwCQAD1AgAhnQJAAPUCACGeAgEA8gIAIQcJAAD6AgAgJwAAmQMAICgAAJkDACD3AQAAAJkCAvgBAAAAmQII-QEAAACZAgj-AQAAmAOZAiIHCQAA-gIAICcAAJkDACAoAACZAwAg9wEAAACZAgL4AQAAAJkCCPkBAAAAmQII_gEAAJgDmQIiBPcBAAAAmQIC-AEAAACZAgj5AQAAAJkCCP4BAACZA5kCIgftAQAAmgMAMO4BAAB2ABDvAQAAmgMAMPABAQDyAgAh9gEBAPICACGfAgEA8wIAIaACAQDzAgAhCu0BAACbAwAw7gEAAGAAEO8BAACbAwAw8AEBAPICACHzAUAA9AIAIZMCAQDzAgAhmwJAAPQCACGhAgEA8gIAIaICAQDzAgAhpAIAAJwDpAIiBwkAAPoCACAnAACeAwAgKAAAngMAIPcBAAAApAIC-AEAAACkAgj5AQAAAKQCCP4BAACdA6QCIgcJAAD6AgAgJwAAngMAICgAAJ4DACD3AQAAAKQCAvgBAAAApAII-QEAAACkAgj-AQAAnQOkAiIE9wEAAACkAgL4AQAAAKQCCPkBAAAApAII_gEAAJ4DpAIiEgQAAKMDACAGAAClAwAgBwAAqAMAIAoAAKQDACAOAACpAwAgEAAAqgMAIBIAAKcDACAUAACmAwAg7QEAAJ8DADDuAQAATQAQ7wEAAJ8DADDwAQEAoAMAIfMBQACiAwAhkwIBAI8DACGbAkAAogMAIaECAQCgAwAhogIBAI8DACGkAgAAoQOkAiII9wEBAAAAAfgBAQAAAAT5AQEAAAAE-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQCrAwAhBPcBAAAApAIC-AEAAACkAgj5AQAAAKQCCP4BAACeA6QCIgj3AUAAAAAB-AFAAAAABPkBQAAAAAT6AUAAAAAB-wFAAAAAAfwBQAAAAAH9AUAAAAAB_gFAAPsCACEDpQIAAAMAIKYCAAADACCnAgAAAwAgA6UCAAAHACCmAgAABwAgpwIAAAcAIAOlAgAACwAgpgIAAAsAIKcCAAALACADpQIAABsAIKYCAAAbACCnAgAAGwAgA6UCAAAhACCmAgAAIQAgpwIAACEAIAOlAgAADwAgpgIAAA8AIKcCAAAPACADpQIAADYAIKYCAAA2ACCnAgAANgAgA6UCAAAtACCmAgAALQAgpwIAAC0AIAj3AQEAAAAB-AEBAAAABPkBAQAAAAT6AQEAAAAB-wEBAAAAAfwBAQAAAAH9AQEAAAAB_gEBAKsDACEMCwAAkAMAIA0AAK8DACAQAACqAwAg7QEAAKwDADDuAQAAKwAQ7wEAAKwDADDwAQEAoAMAIfMBQACiAwAhggIBAI8DACGDAgIArQMAIYQCQACuAwAhhQIBAKADACEI9wECAAAAAfgBAgAAAAT5AQIAAAAE-gECAAAAAfsBAgAAAAH8AQIAAAAB_QECAAAAAf4BAgD6AgAhCPcBQAAAAAH4AUAAAAAF-QFAAAAABfoBQAAAAAH7AUAAAAAB_AFAAAAAAf0BQAAAAAH-AUAA-AIAIQOlAgAAJQAgpgIAACUAIKcCAAAlACAC9gEBAAAAAYUCAQAAAAELAwAAsgMAIAsAAJADACANAACvAwAgDgIArQMAIe0BAACxAwAw7gEAADYAEO8BAACxAwAw8AEBAKADACHzAUAAogMAIfYBAQCgAwAhhQIBAKADACEUBAAAowMAIAYAAKUDACAHAACoAwAgCgAApAMAIA4AAKkDACAQAACqAwAgEgAApwMAIBQAAKYDACDtAQAAnwMAMO4BAABNABDvAQAAnwMAMPABAQCgAwAh8wFAAKIDACGTAgEAjwMAIZsCQACiAwAhoQIBAKADACGiAgEAjwMAIaQCAAChA6QCIqoCAABNACCrAgAATQAgDAMAALIDACAPAAC0AwAg7QEAALMDADDuAQAALQAQ7wEAALMDADDwAQEAoAMAIfEBAQCPAwAh8gEBAI8DACHzAUAAogMAIfQBQACuAwAh9QEBAKADACH2AQEAoAMAIQ4LAACQAwAgDQAArwMAIBAAAKoDACDtAQAArAMAMO4BAAArABDvAQAArAMAMPABAQCgAwAh8wFAAKIDACGCAgEAjwMAIYMCAgCtAwAhhAJAAK4DACGFAgEAoAMAIaoCAAArACCrAgAAKwAgDQ4AALcDACAPAAC4AwAgEQAAuQMAIO0BAAC1AwAw7gEAACUAEO8BAAC1AwAw8AEBAKADACHzAUAAogMAIfUBAQC2AwAhhgICAK0DACGHAgEAjwMAIYgCAQCgAwAhiQIBALYDACEI9wEBAAAAAfgBAQAAAAX5AQEAAAAF-gEBAAAAAfsBAQAAAAH8AQEAAAAB_QEBAAAAAf4BAQC6AwAhDQMAALIDACALAACQAwAgDQAArwMAIA4CAK0DACHtAQAAsQMAMO4BAAA2ABDvAQAAsQMAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhqgIAADYAIKsCAAA2ACAOCwAAkAMAIA0AAK8DACAQAACqAwAg7QEAAKwDADDuAQAAKwAQ7wEAAKwDADDwAQEAoAMAIfMBQACiAwAhggIBAI8DACGDAgIArQMAIYQCQACuAwAhhQIBAKADACGqAgAAKwAgqwIAACsAIA4DAACyAwAgCwAAkAMAIA0AAK8DACDtAQAAuwMAMO4BAAAhABDvAQAAuwMAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhhgIQALwDACGMAgIArQMAIaoCAAAhACCrAgAAIQAgCPcBAQAAAAH4AQEAAAAF-QEBAAAABfoBAQAAAAH7AQEAAAAB_AEBAAAAAf0BAQAAAAH-AQEAugMAIQwDAACyAwAgCwAAkAMAIA0AAK8DACDtAQAAuwMAMO4BAAAhABDvAQAAuwMAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhhgIQALwDACGMAgIArQMAIQj3ARAAAAAB-AEQAAAABPkBEAAAAAT6ARAAAAAB-wEQAAAAAfwBEAAAAAH9ARAAAAAB_gEQAIsDACEOAwAAsgMAIAwAAL8DACAOAACpAwAgEgAApwMAIBMAAMADACDtAQAAvQMAMO4BAAAbABDvAQAAvQMAMPABAQCgAwAh9gEBAKADACGHAgEAjwMAIZMCAQCPAwAhlAIBAL4DACGVAgEAjwMAIQv3AQEAAAAB-AEBAAAABfkBAQAAAAX6AQEAAAAB-wEBAAAAAfwBAQAAAAH9AQEAAAAB_gEBAIYDACH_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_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_QMAIBAAAPwDACDwAQEAAAAB8wFAAAAAAYICAQAAAAGDAgIAAAABhAJAAAAAAQIAAAA7ACAhAADQBAAgAwAAADsAICEAANAEACAiAADPBAAgARoAANIGADAMCwAAkAMAIA0AAK8DACAQAACqAwAg7QEAAKwDADDuAQAAKwAQ7wEAAKwDADDwAQEAAAAB8wFAAKIDACGCAgEAjwMAIYMCAgCtAwAhhAJAAK4DACGFAgEAoAMAIQIAAAA7ACAaAADPBAAgAgAAAM0EACAaAADOBAAgCe0BAADMBAAw7gEAAM0EABDvAQAAzAQAMPABAQCgAwAh8wFAAKIDACGCAgEAjwMAIYMCAgCtAwAhhAJAAK4DACGFAgEAoAMAIQntAQAAzAQAMO4BAADNBAAQ7wEAAMwEADDwAQEAoAMAIfMBQACiAwAhggIBAI8DACGDAgIArQMAIYQCQACuAwAhhQIBAKADACEF8AEBAM4DACHzAUAAzwMAIYICAQDOAwAhgwICANoDACGEAkAA0AMAIQcNAADdAwAgEAAA3AMAIPABAQDOAwAh8wFAAM8DACGCAgEAzgMAIYMCAgDaAwAhhAJAANADACEHDQAA_QMAIBAAAPwDACDwAQEAAAAB8wFAAAAAAYICAQAAAAGDAgIAAAABhAJAAAAAAQYDAACWBAAgDQAAmAQAIA4CAAAAAfABAQAAAAHzAUAAAAAB9gEBAAAAAQIAAAA4ACAhAADcBAAgAwAAADgAICEAANwEACAiAADbBAAgARoAANEGADAMAwAAsgMAIAsAAJADACANAACvAwAgDgIArQMAIe0BAACxAwAw7gEAADYAEO8BAACxAwAw8AEBAAAAAfMBQACiAwAh9gEBAKADACGFAgEAoAMAIagCAACwAwAgAgAAADgAIBoAANsEACACAAAA2QQAIBoAANoEACAIDgIArQMAIe0BAADYBAAw7gEAANkEABDvAQAA2AQAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhCA4CAK0DACHtAQAA2AQAMO4BAADZBAAQ7wEAANgEADDwAQEAoAMAIfMBQACiAwAh9gEBAKADACGFAgEAoAMAIQQOAgDaAwAh8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhBgMAAIoEACANAACMBAAgDgIA2gMAIfABAQDOAwAh8wFAAM8DACH2AQEAzgMAIQYDAACWBAAgDQAAmAQAIA4CAAAAAfABAQAAAAHzAUAAAAAB9gEBAAAAAQcDAAC0BAAgDQAAtgQAIPABAQAAAAHzAUAAAAAB9gEBAAAAAYYCEAAAAAGMAgIAAAABAgAAACMAICEAAOgEACADAAAAIwAgIQAA6AQAICIAAOcEACABGgAA0AYAMAwDAACyAwAgCwAAkAMAIA0AAK8DACDtAQAAuwMAMO4BAAAhABDvAQAAuwMAMPABAQAAAAHzAUAAogMAIfYBAQCgAwAhhQIBAKADACGGAhAAvAMAIYwCAgCtAwAhAgAAACMAIBoAAOcEACACAAAA5QQAIBoAAOYEACAJ7QEAAOQEADDuAQAA5QQAEO8BAADkBAAw8AEBAKADACHzAUAAogMAIfYBAQCgAwAhhQIBAKADACGGAhAAvAMAIYwCAgCtAwAhCe0BAADkBAAw7gEAAOUEABDvAQAA5AQAMPABAQCgAwAh8wFAAKIDACH2AQEAoAMAIYUCAQCgAwAhhgIQALwDACGMAgIArQMAIQXwAQEAzgMAIfMBQADPAwAh9gEBAM4DACGGAhAAngQAIYwCAgDaAwAhBwMAAKgEACANAACqBAAg8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhhgIQAJ4EACGMAgIA2gMAIQcDAAC0BAAgDQAAtgQAIPABAQAAAAHzAUAAAAAB9gEBAAAAAYYCEAAAAAGMAgIAAAABB_ABAQAAAAGNAgEAAAABjgIBAAAAAY8CAQAAAAGQAgEAAAABkQIBAAAAAZICAQAAAAECAAAA0QEAICEAAOkEACADAAAAHwAgIQAA6QQAICIAAO0EACAJAAAAHwAgGgAA7QQAIPABAQDOAwAhjQIBAM4DACGOAgEAzgMAIY8CAQDOAwAhkAIBAM4DACGRAgEAzgMAIZICAQDOAwAhB_ABAQDOAwAhjQIBAM4DACGOAgEAzgMAIY8CAQDOAwAhkAIBAM4DACGRAgEAzgMAIZICAQDOAwAhAyEAAM4GACCsAgAAzwYAILICAAABACADIQAA6QQAIKwCAADqBAAgsgIAANEBACAEIQAA3QQAMKwCAADeBAAwrgIAAOAEACCyAgAA4QQAMAQhAADRBAAwrAIAANIEADCuAgAA1AQAILICAADVBAAwBCEAAMUEADCsAgAAxgQAMK4CAADIBAAgsgIAAMkEADAAAAAFIQAAyQYAICIAAMwGACCsAgAAygYAIK0CAADLBgAgsgIAAAkAIAMhAADJBgAgrAIAAMoGACCyAgAACQAgAAAABSEAAMEGACAiAADHBgAgrAIAAMIGACCtAgAAxgYAILICAAABACAFIQAAvwYAICIAAMQGACCsAgAAwAYAIK0CAADDBgAgsgIAAAkAIAMhAADBBgAgrAIAAMIGACCyAgAAAQAgAyEAAL8GACCsAgAAwAYAILICAAAJACAAAAABrwIAAACZAgIFIQAAtwYAICIAAL0GACCsAgAAuAYAIK0CAAC8BgAgsgIAAAEAIAshAACfBQAwIgAApAUAMKwCAACgBQAwrQIAAKEFADCuAgAAogUAIK8CAACjBQAwsAIAAKMFADCxAgAAowUAMLICAACjBQAwswIAAKUFADC0AgAApgUAMAshAACTBQAwIgAAmAUAMKwCAACUBQAwrQIAAJUFADCuAgAAlgUAIK8CAACXBQAwsAIAAJcFADCxAgAAlwUAMLICAACXBQAwswIAAJkFADC0AgAAmgUAMAshAACHBQAwIgAAjAUAMKwCAACIBQAwrQIAAIkFADCuAgAAigUAIK8CAACLBQAwsAIAAIsFADCxAgAAiwUAMLICAACLBQAwswIAAI0FADC0AgAAjgUAMAPwAQEAAAABlgIBAAAAAZcCQAAAAAECAAAAFQAgIQAAkgUAIAMAAAAVACAhAACSBQAgIgAAkQUAIAEaAAC7BgAwCAUAAMIDACDtAQAAwQMAMO4BAAATABDvAQAAwQMAMPABAQAAAAGLAgEAoAMAIZYCAQCPAwAhlwJAAKIDACECAAAAFQAgGgAAkQUAIAIAAACPBQAgGgAAkAUAIAftAQAAjgUAMO4BAACPBQAQ7wEAAI4FADDwAQEAoAMAIYsCAQCgAwAhlgIBAI8DACGXAkAAogMAIQftAQAAjgUAMO4BAACPBQAQ7wEAAI4FADDwAQEAoAMAIYsCAQCgAwAhlgIBAI8DACGXAkAAogMAIQPwAQEAzgMAIZYCAQDOAwAhlwJAAM8DACED8AEBAM4DACGWAgEAzgMAIZcCQADPAwAhA_ABAQAAAAGWAgEAAAABlwJAAAAAAQkDAAChBAAg8AEBAAAAAfEBAQAAAAHyAQEAAAAB8wFAAAAAAfQBQAAAAAH2AQEAAAABhAJAAAAAAYoCEAAAAAECAAAAEQAgIQAAngUAIAMAAAARACAhAACeBQAgIgAAnQUAIAEaAAC6BgAwDgMAALIDACAFAADCAwAg7QEAAMMDADDuAQAADwAQ7wEAAMMDADDwAQEAAAAB8QEBAAAAAfIBAQCPAwAh8wFAAKIDACH0AUAArgMAIfYBAQCgAwAhhAJAAK4DACGKAhAAvAMAIYsCAQCgAwAhAgAAABEAIBoAAJ0FACACAAAAmwUAIBoAAJwFACAM7QEAAJoFADDuAQAAmwUAEO8BAACaBQAw8AEBAKADACHxAQEAjwMAIfIBAQCPAwAh8wFAAKIDACH0AUAArgMAIfYBAQCgAwAhhAJAAK4DACGKAhAAvAMAIYsCAQCgAwAhDO0BAACaBQAw7gEAAJsFABDvAQAAmgUAMPABAQCgAwAh8QEBAI8DACHyAQEAjwMAIfMBQACiAwAh9AFAAK4DACH2AQEAoAMAIYQCQACuAwAhigIQALwDACGLAgEAoAMAIQjwAQEAzgMAIfEBAQDOAwAh8gEBAM4DACHzAUAAzwMAIfQBQADQAwAh9gEBAM4DACGEAkAA0AMAIYoCEACeBAAhCQMAAJ8EACDwAQEAzgMAIfEBAQDOAwAh8gEBAM4DACHzAUAAzwMAIfQBQADQAwAh9gEBAM4DACGEAkAA0AMAIYoCEACeBAAhCQMAAKEEACDwAQEAAAAB8QEBAAAAAfIBAQAAAAHzAUAAAAAB9AFAAAAAAfYBAQAAAAGEAkAAAAABigIQAAAAAQQDAAD9BAAg8AEBAAAAAfMBQAAAAAH2AQEAAAABAgAAAA0AICEAAKoFACADAAAADQAgIQAAqgUAICIAAKkFACABGgAAuQYAMAoDAACyAwAgBQAAwgMAIO0BAADFAwAw7gEAAAsAEO8BAADFAwAw8AEBAAAAAfMBQACiAwAh9gEBAKADACGLAgEAoAMAIakCAADEAwAgAgAAAA0AIBoAAKkFACACAAAApwUAIBoAAKgFACAH7QEAAKYFADDuAQAApwUAEO8BAACmBQAw8AEBAKADACHzAUAAogMAIfYBAQCgAwAhiwIBAKADACEH7QEAAKYFADDuAQAApwUAEO8BAACmBQAw8AEBAKADACHzAUAAogMAIfYBAQCgAwAhiwIBAKADACED8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhBAMAAPsEACDwAQEAzgMAIfMBQADPAwAh9gEBAM4DACEEAwAA_QQAIPABAQAAAAHzAUAAAAAB9gEBAAAAAQMhAAC3BgAgrAIAALgGACCyAgAAAQAgBCEAAJ8FADCsAgAAoAUAMK4CAACiBQAgsgIAAKMFADAEIQAAkwUAMKwCAACUBQAwrgIAAJYFACCyAgAAlwUAMAQhAACHBQAwrAIAAIgFADCuAgAAigUAILICAACLBQAwAAAABSEAALIGACAiAAC1BgAgrAIAALMGACCtAgAAtAYAILICAAABACADIQAAsgYAIKwCAACzBgAgsgIAAAEAIAAAAAGvAgAAAKQCAgshAACFBgAwIgAAigYAMKwCAACGBgAwrQIAAIcGADCuAgAAiAYAIK8CAACJBgAwsAIAAIkGADCxAgAAiQYAMLICAACJBgAwswIAAIsGADC0AgAAjAYAMAshAAD5BQAwIgAA_gUAMKwCAAD6BQAwrQIAAPsFADCuAgAA_AUAIK8CAAD9BQAwsAIAAP0FADCxAgAA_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_AwAgDgAAqQMAIBIAAKcDACATAADAAwAg7QEAAL0DADDuAQAAGwAQ7wEAAL0DADDwAQEAAAAB9gEBAKADACGHAgEAjwMAIZMCAQCPAwAhlAIBAL4DACGVAgEAAAABAgAAAB0AIBoAAO4FACACAAAA7AUAIBoAAO0FACAJ7QEAAOsFADDuAQAA7AUAEO8BAADrBQAw8AEBAKADACH2AQEAoAMAIYcCAQCPAwAhkwIBAI8DACGUAgEAvgMAIZUCAQCPAwAhCe0BAADrBQAw7gEAAOwFABDvAQAA6wUAMPABAQCgAwAh9gEBAKADACGHAgEAjwMAIZMCAQCPAwAhlAIBAL4DACGVAgEAjwMAIQXwAQEAzgMAIYcCAQDOAwAhkwIBAM4DACGUAgEA6AMAIZUCAQDOAwAhCQwAAMEEACAOAADDBAAgEgAAwgQAIBMAAMQEACDwAQEAzgMAIYcCAQDOAwAhkwIBAM4DACGUAgEA6AMAIZUCAQDOAwAhCQwAAO8EACAOAADxBAAgEgAA8AQAIBMAAPIEACDwAQEAAAABhwIBAAAAAZMCAQAAAAGUAgEAAAABlQIBAAAAAQQFAAD-BAAg8AEBAAAAAfMBQAAAAAGLAgEAAAABAgAAAA0AICEAAPgFACADAAAADQAgIQAA-AUAICIAAPcFACABGgAArAYAMAIAAAANACAaAAD3BQAgAgAAAKcFACAaAAD2BQAgA_ABAQDOAwAh8wFAAM8DACGLAgEAzgMAIQQFAAD8BAAg8AEBAM4DACHzAUAAzwMAIYsCAQDOAwAhBAUAAP4EACDwAQEAAAAB8wFAAAAAAYsCAQAAAAENBgAArAUAIAcAAK0FACAIAACuBQAg8AEBAAAAAfIBAAAAmQIC8wFAAAAAAYICAQAAAAGWAgEAAAABmQJAAAAAAZoCQAAAAAGbAkAAAAABnAJAAAAAAZ0CQAAAAAECAAAACQAgIQAAhAYAIAMAAAAJACAhAACEBgAgIgAAgwYAIAEaAACrBgAwEgMAALIDACAGAAClAwAgBwAAqAMAIAgAAMgDACDtAQAAxgMAMO4BAAAHABDvAQAAxgMAMPABAQAAAAHyAQAAxwOZAiLzAUAAogMAIYICAQCPAwAhlgIBAI8DACGZAkAAogMAIZoCQACiAwAhmwJAAKIDACGcAkAArgMAIZ0CQACuAwAhngIBAKADACECAAAACQAgGgAAgwYAIAIAAACBBgAgGgAAggYAIA7tAQAAgAYAMO4BAACBBgAQ7wEAAIAGADDwAQEAoAMAIfIBAADHA5kCIvMBQACiAwAhggIBAI8DACGWAgEAjwMAIZkCQACiAwAhmgJAAKIDACGbAkAAogMAIZwCQACuAwAhnQJAAK4DACGeAgEAoAMAIQ7tAQAAgAYAMO4BAACBBgAQ7wEAAIAGADDwAQEAoAMAIfIBAADHA5kCIvMBQACiAwAhggIBAI8DACGWAgEAjwMAIZkCQACiAwAhmgJAAKIDACGbAkAAogMAIZwCQACuAwAhnQJAAK4DACGeAgEAoAMAIQrwAQEAzgMAIfIBAACCBZkCIvMBQADPAwAhggIBAM4DACGWAgEAzgMAIZkCQADPAwAhmgJAAM8DACGbAkAAzwMAIZwCQADQAwAhnQJAANADACENBgAAhAUAIAcAAIUFACAIAACGBQAg8AEBAM4DACHyAQAAggWZAiLzAUAAzwMAIYICAQDOAwAhlgIBAM4DACGZAkAAzwMAIZoCQADPAwAhmwJAAM8DACGcAkAA0AMAIZ0CQADQAwAhDQYAAKwFACAHAACtBQAgCAAArgUAIPABAQAAAAHyAQAAAJkCAvMBQAAAAAGCAgEAAAABlgIBAAAAAZkCQAAAAAGaAkAAAAABmwJAAAAAAZwCQAAAAAGdAkAAAAABA_ABAQAAAAGfAgEAAAABoAIBAAAAAQIAAAAFACAhAACQBgAgAwAAAAUAICEAAJAGACAiAACPBgAgARoAAKoGADAIAwAAsgMAIO0BAADJAwAw7gEAAAMAEO8BAADJAwAw8AEBAAAAAfYBAQAAAAGfAgEAjwMAIaACAQCPAwAhAgAAAAUAIBoAAI8GACACAAAAjQYAIBoAAI4GACAH7QEAAIwGADDuAQAAjQYAEO8BAACMBgAw8AEBAKADACH2AQEAoAMAIZ8CAQCPAwAhoAIBAI8DACEH7QEAAIwGADDuAQAAjQYAEO8BAACMBgAw8AEBAKADACH2AQEAoAMAIZ8CAQCPAwAhoAIBAI8DACED8AEBAM4DACGfAgEAzgMAIaACAQDOAwAhA_ABAQDOAwAhnwIBAM4DACGgAgEAzgMAIQPwAQEAAAABnwIBAAAAAaACAQAAAAEEIQAAhQYAMKwCAACGBgAwrgIAAIgGACCyAgAAiQYAMAQhAAD5BQAwrAIAAPoFADCuAgAA_AUAILICAAD9BQAwBCEAAPAFADCsAgAA8QUAMK4CAADzBQAgsgIAAKMFADAEIQAA5AUAMKwCAADlBQAwrgIAAOcFACCyAgAA6AUAMAQhAADbBQAwrAIAANwFADCuAgAA3gUAILICAADhBAAwBCEAANIFADCsAgAA0wUAMK4CAADVBQAgsgIAAJcFADAEIQAAyQUAMKwCAADKBQAwrgIAAMwFACCyAgAA1QQAMAQhAADABQAwrAIAAMEFADCuAgAAwwUAILICAADzAwAwAAAAAAAAAAAACAQAAJkGACAGAACbBgAgBwAAngYAIAoAAJoGACAOAACfBgAgEAAAoAYAIBIAAJ0GACAUAACcBgAgBAsAALwEACANAAChBgAgEAAAoAYAIIQCAADKAwAgAwMAAKIGACALAAC8BAAgDQAAoQYAIAMDAACiBgAgCwAAvAQAIA0AAKEGACABCwAAvAQAIAAGAwAAogYAIAYAAJsGACAHAACeBgAgCAAAqQYAIJwCAADKAwAgnQIAAMoDACAAA_ABAQAAAAGfAgEAAAABoAIBAAAAAQrwAQEAAAAB8gEAAACZAgLzAUAAAAABggIBAAAAAZYCAQAAAAGZAkAAAAABmgJAAAAAAZsCQAAAAAGcAkAAAAABnQJAAAAAAQPwAQEAAAAB8wFAAAAAAYsCAQAAAAEF8AEBAAAAAYcCAQAAAAGTAgEAAAABlAIBAAAAAZUCAQAAAAEF8AEBAAAAAfMBQAAAAAGFAgEAAAABhgIQAAAAAYwCAgAAAAEI8AEBAAAAAfEBAQAAAAHyAQEAAAAB8wFAAAAAAfQBQAAAAAGEAkAAAAABigIQAAAAAYsCAQAAAAEEDgIAAAAB8AEBAAAAAfMBQAAAAAGFAgEAAAABBvABAQAAAAHxAQEAAAAB8gEBAAAAAfMBQAAAAAH0AUAAAAAB9QEBAAAAAQ4GAACTBgAgBwAAlgYAIAoAAJIGACAOAACXBgAgEAAAmAYAIBIAAJUGACAUAACUBgAg8AEBAAAAAfMBQAAAAAGTAgEAAAABmwJAAAAAAaECAQAAAAGiAgEAAAABpAIAAACkAgICAAAAAQAgIQAAsgYAIAMAAABNACAhAACyBgAgIgAAtgYAIBAAAABNACAGAAC6BQAgBwAAvQUAIAoAALkFACAOAAC-BQAgEAAAvwUAIBIAALwFACAUAAC7BQAgGgAAtgYAIPABAQDOAwAh8wFAAM8DACGTAgEAzgMAIZsCQADPAwAhoQIBAM4DACGiAgEAzgMAIaQCAAC3BaQCIg4GAAC6BQAgBwAAvQUAIAoAALkFACAOAAC-BQAgEAAAvwUAIBIAALwFACAUAAC7BQAg8AEBAM4DACHzAUAAzwMAIZMCAQDOAwAhmwJAAM8DACGhAgEAzgMAIaICAQDOAwAhpAIAALcFpAIiDgQAAJEGACAGAACTBgAgBwAAlgYAIA4AAJcGACAQAACYBgAgEgAAlQYAIBQAAJQGACDwAQEAAAAB8wFAAAAAAZMCAQAAAAGbAkAAAAABoQIBAAAAAaICAQAAAAGkAgAAAKQCAgIAAAABACAhAAC3BgAgA_ABAQAAAAHzAUAAAAAB9gEBAAAAAQjwAQEAAAAB8QEBAAAAAfIBAQAAAAHzAUAAAAAB9AFAAAAAAfYBAQAAAAGEAkAAAAABigIQAAAAAQPwAQEAAAABlgIBAAAAAZcCQAAAAAEDAAAATQAgIQAAtwYAICIAAL4GACAQAAAATQAgBAAAuAUAIAYAALoFACAHAAC9BQAgDgAAvgUAIBAAAL8FACASAAC8BQAgFAAAuwUAIBoAAL4GACDwAQEAzgMAIfMBQADPAwAhkwIBAM4DACGbAkAAzwMAIaECAQDOAwAhogIBAM4DACGkAgAAtwWkAiIOBAAAuAUAIAYAALoFACAHAAC9BQAgDgAAvgUAIBAAAL8FACASAAC8BQAgFAAAuwUAIPABAQDOAwAh8wFAAM8DACGTAgEAzgMAIZsCQADPAwAhoQIBAM4DACGiAgEAzgMAIaQCAAC3BaQCIg4DAACrBQAgBwAArQUAIAgAAK4FACDwAQEAAAAB8gEAAACZAgLzAUAAAAABggIBAAAAAZYCAQAAAAGZAkAAAAABmgJAAAAAAZsCQAAAAAGcAkAAAAABnQJAAAAAAZ4CAQAAAAECAAAACQAgIQAAvwYAIA4EAACRBgAgBwAAlgYAIAoAAJIGACAOAACXBgAgEAAAmAYAIBIAAJUGACAUAACUBgAg8AEBAAAAAfMBQAAAAAGTAgEAAAABmwJAAAAAAaECAQAAAAGiAgEAAAABpAIAAACkAgICAAAAAQAgIQAAwQYAIAMAAAAHACAhAAC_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_BQAgEgAAvAUAIBQAALsFACAaAADvBgAg8AEBAM4DACHzAUAAzwMAIZMCAQDOAwAhmwJAAM8DACGhAgEAzgMAIaICAQDOAwAhpAIAALcFpAIiDgQAALgFACAGAAC6BQAgCgAAuQUAIA4AAL4FACAQAAC_BQAgEgAAvAUAIBQAALsFACDwAQEAzgMAIfMBQADPAwAhkwIBAM4DACGbAkAAzwMAIaECAQDOAwAhogIBAM4DACGkAgAAtwWkAiIKAwAA7gQAIAwAAO8EACASAADwBAAgEwAA8gQAIPABAQAAAAH2AQEAAAABhwIBAAAAAZMCAQAAAAGUAgEAAAABlQIBAAAAAQIAAAAdACAhAADwBgAgDgQAAJEGACAGAACTBgAgBwAAlgYAIAoAAJIGACAQAACYBgAgEgAAlQYAIBQAAJQGACDwAQEAAAAB8wFAAAAAAZMCAQAAAAGbAkAAAAABoQIBAAAAAaICAQAAAAGkAgAAAKQCAgIAAAABACAhAADyBgAgBvABAQAAAAHzAUAAAAAB9QEBAAAAAYYCAgAAAAGHAgEAAAABiQIBAAAAAQMAAAAbACAhAADwBgAgIgAA9wYAIAwAAAAbACADAADABAAgDAAAwQQAIBIAAMIEACATAADEBAAgGgAA9wYAIPABAQDOAwAh9gEBAM4DACGHAgEAzgMAIZMCAQDOAwAhlAIBAOgDACGVAgEAzgMAIQoDAADABAAgDAAAwQQAIBIAAMIEACATAADEBAAg8AEBAM4DACH2AQEAzgMAIYcCAQDOAwAhkwIBAM4DACGUAgEA6AMAIZUCAQDOAwAhAwAAAE0AICEAAPIGACAiAAD6BgAgEAAAAE0AIAQAALgFACAGAAC6BQAgBwAAvQUAIAoAALkFACAQAAC_BQAgEgAAvAUAIBQAALsFACAaAAD6BgAg8AEBAM4DACHzAUAAzwMAIZMCAQDOAwAhmwJAAM8DACGhAgEAzgMAIaICAQDOAwAhpAIAALcFpAIiDgQAALgFACAGAAC6BQAgBwAAvQUAIAoAALkFACAQAAC_BQAgEgAAvAUAIBQAALsFACDwAQEAzgMAIfMBQADPAwAhkwIBAM4DACGbAkAAzwMAIaECAQDOAwAhogIBAM4DACGkAgAAtwWkAiIICwAA-wMAIBAAAPwDACDwAQEAAAAB8wFAAAAAAYICAQAAAAGDAgIAAAABhAJAAAAAAYUCAQAAAAECAAAAOwAgIQAA-wYAIAMAAAArACAhAAD7BgAgIgAA_wYAIAoAAAArACALAADbAwAgEAAA3AMAIBoAAP8GACDwAQEAzgMAIfMBQADPAwAhggIBAM4DACGDAgIA2gMAIYQCQADQAwAhhQIBAM4DACEICwAA2wMAIBAAANwDACDwAQEAzgMAIfMBQADPAwAhggIBAM4DACGDAgIA2gMAIYQCQADQAwAhhQIBAM4DACEKAwAA7gQAIAwAAO8EACAOAADxBAAgEgAA8AQAIPABAQAAAAH2AQEAAAABhwIBAAAAAZMCAQAAAAGUAgEAAAABlQIBAAAAAQIAAAAdACAhAACABwAgBvABAQAAAAHxAQEAAAAB8gEBAAAAAfMBQAAAAAH0AUAAAAAB9gEBAAAAAQgDAAC0BAAgCwAAtQQAIPABAQAAAAHzAUAAAAAB9gEBAAAAAYUCAQAAAAGGAhAAAAABjAICAAAAAQIAAAAjACAhAACDBwAgBwMAAJYEACALAACXBAAgDgIAAAAB8AEBAAAAAfMBQAAAAAH2AQEAAAABhQIBAAAAAQIAAAA4ACAhAACFBwAgAwAAACEAICEAAIMHACAiAACJBwAgCgAAACEAIAMAAKgEACALAACpBAAgGgAAiQcAIPABAQDOAwAh8wFAAM8DACH2AQEAzgMAIYUCAQDOAwAhhgIQAJ4EACGMAgIA2gMAIQgDAACoBAAgCwAAqQQAIPABAQDOAwAh8wFAAM8DACH2AQEAzgMAIYUCAQDOAwAhhgIQAJ4EACGMAgIA2gMAIQMAAAA2ACAhAACFBwAgIgAAjAcAIAkAAAA2ACADAACKBAAgCwAAiwQAIA4CANoDACEaAACMBwAg8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhhQIBAM4DACEHAwAAigQAIAsAAIsEACAOAgDaAwAh8AEBAM4DACHzAUAAzwMAIfYBAQDOAwAhhQIBAM4DACEG8AEBAAAAAfMBQAAAAAGGAgIAAAABhwIBAAAAAYgCAQAAAAGJAgEAAAABAwAAABsAICEAAIAHACAiAACQBwAgDAAAABsAIAMAAMAEACAMAADBBAAgDgAAwwQAIBIAAMIEACAaAACQBwAg8AEBAM4DACH2AQEAzgMAIYcCAQDOAwAhkwIBAM4DACGUAgEA6AMAIZUCAQDOAwAhCgMAAMAEACAMAADBBAAgDgAAwwQAIBIAAMIEACDwAQEAzgMAIfYBAQDOAwAhhwIBAM4DACGTAgEAzgMAIZQCAQDoAwAhlQIBAM4DACEOBAAAkQYAIAYAAJMGACAHAACWBgAgCgAAkgYAIA4AAJcGACASAACVBgAgFAAAlAYAIPABAQAAAAHzAUAAAAABkwIBAAAAAZsCQAAAAAGhAgEAAAABogIBAAAAAaQCAAAApAICAgAAAAEAICEAAJEHACAICwAA-wMAIA0AAP0DACDwAQEAAAAB8wFAAAAAAYICAQAAAAGDAgIAAAABhAJAAAAAAYUCAQAAAAECAAAAOwAgIQAAkwcAIAMAAABNACAhAACRBwAgIgAAlwcAIBAAAABNACAEAAC4BQAgBgAAugUAIAcAAL0FACAKAAC5BQAgDgAAvgUAIBIAALwFACAUAAC7BQAgGgAAlwcAIPABAQDOAwAh8wFAAM8DACGTAgEAzgMAIZsCQADPAwAhoQIBAM4DACGiAgEAzgMAIaQCAAC3BaQCIg4EAAC4BQAgBgAAugUAIAcAAL0FACAKAAC5BQAgDgAAvgUAIBIAALwFACAUAAC7BQAg8AEBAM4DACHzAUAAzwMAIZMCAQDOAwAhmwJAAM8DACGhAgEAzgMAIaICAQDOAwAhpAIAALcFpAIiAwAAACsAICEAAJMHACAiAACaBwAgCgAAACsAIAsAANsDACANAADdAwAgGgAAmgcAIPABAQDOAwAh8wFAAM8DACGCAgEAzgMAIYMCAgDaAwAhhAJAANADACGFAgEAzgMAIQgLAADbAwAgDQAA3QMAIPABAQDOAwAh8wFAAM8DACGCAgEAzgMAIYMCAgDaAwAhhAJAANADACGFAgEAzgMAIQkEBgIGGgQHQQUJABMKCgMOQgwQQw8SQAoUHggBAwABBQMAAQYOBAcSBQgWBgkABwIDAAEFAAMCAwABBQADAQUAAwMGFwAHGAAIGQAGAwABCQASDCAJDjkMEiQKEzwOAQsACAQDAAEJABELAAgNKAsDDgAMDywOETQKBAMAAQkADQsACA0pCwENKgAECQAQCwAIDTELEDAPAgMAAQ8ADgINMwAQMgABDTUAAw4-ABI9ABM_AAgERAAGRgAHSQAKRQAOSgAQSwASSAAURwAAAAADCQAYJwAZKAAaAAAAAwkAGCcAGSgAGgEDAAEBAwABAwkAHycAICgAIQAAAAMJAB8nACAoACEBAwABAQMAAQMJACYnACcoACgAAAADCQAmJwAnKAAoAgMAAQUAAwIDAAEFAAMDCQAtJwAuKAAvAAAAAwkALScALigALwEFAAMBBQADAwkANCcANSgANgAAAAMJADQnADUoADYBAwABAQMAAQMJADsnADwoAD0AAAADCQA7JwA8KAA9AQsACAELAAgDCQBCJwBDKABEAAAAAwkAQicAQygARAIDAAELAAgCAwABCwAIBQkASScATCgATZkBAEqaAQBLAAAAAAAFCQBJJwBMKABNmQEASpoBAEsCAwABBQADAgMAAQUAAwUJAFInAFUoAFaZAQBTmgEAVAAAAAAABQkAUicAVSgAVpkBAFOaAQBUAgMAAQsACAIDAAELAAgFCQBbJwBeKABfmQEAXJoBAF0AAAAAAAUJAFsnAF4oAF-ZAQBcmgEAXQMOAAwPtQIOEbYCCgMOAAwPvAIOEb0CCgUJAGQnAGcoAGiZAQBlmgEAZgAAAAAABQkAZCcAZygAaJkBAGWaAQBmAQsACAELAAgFCQBtJwBwKABxmQEAbpoBAG8AAAAAAAUJAG0nAHAoAHGZAQBumgEAbwIDAAEPAA4CAwABDwAOAwkAdicAdygAeAAAAAMJAHYnAHcoAHgVAgEWTAEXTwEYUAEZUQEbUwEcVRQdVhUeWAEfWhQgWxYjXAEkXQElXhQpYRcqYhsrYwIsZAItZQIuZgIvZwIwaQIxaxQybBwzbgI0cBQ1cR02cgI3cwI4dBQ5dx46eCI7eQM8egM9ewM-fAM_fQNAfwNBgQEUQoIBI0OEAQNEhgEURYcBJEaIAQNHiQEDSIoBFEmNASVKjgEpS48BBEyQAQRNkQEETpIBBE-TAQRQlQEEUZcBFFKYASpTmgEEVJwBFFWdAStWngEEV58BBFigARRZowEsWqQBMFulAQZcpgEGXacBBl6oAQZfqQEGYKsBBmGtARRirgExY7ABBmSyARRlswEyZrQBBme1AQZotgEUabkBM2q6ATdruwEIbLwBCG29AQhuvgEIb78BCHDBAQhxwwEUcsQBOHPGAQh0yAEUdckBOXbKAQh3ywEIeMwBFHnPATp60AE-e9IBCXzTAQl91QEJftYBCX_XAQmAAdkBCYEB2wEUggHcAT-DAd4BCYQB4AEUhQHhAUCGAeIBCYcB4wEJiAHkARSJAecBQYoB6AFFiwHpAQqMAeoBCo0B6wEKjgHsAQqPAe0BCpAB7wEKkQHxARSSAfIBRpMB9AEKlAH2ARSVAfcBR5YB-AEKlwH5AQqYAfoBFJsB_QFInAH-AU6dAf8BBZ4BgAIFnwGBAgWgAYICBaEBgwIFogGFAgWjAYcCFKQBiAJPpQGKAgWmAYwCFKcBjQJQqAGOAgWpAY8CBaoBkAIUqwGTAlGsAZQCV60BlQIMrgGWAgyvAZcCDLABmAIMsQGZAgyyAZsCDLMBnQIUtAGeAli1AaACDLYBogIUtwGjAlm4AaQCDLkBpQIMugGmAhS7AakCWrwBqgJgvQGrAgu-AawCC78BrQILwAGuAgvBAa8CC8IBsQILwwGzAhTEAbQCYcUBuAILxgG6AhTHAbsCYsgBvgILyQG_AgvKAcACFMsBwwJjzAHEAmnNAcUCDs4BxgIOzwHHAg7QAcgCDtEByQIO0gHLAg7TAc0CFNQBzgJq1QHQAg7WAdICFNcB0wJr2AHUAg7ZAdUCDtoB1gIU2wHZAmzcAdoCct0B2wIP3gHcAg_fAd0CD-AB3gIP4QHfAg_iAeECD-MB4wIU5AHkAnPlAeYCD-YB6AIU5wHpAnToAeoCD-kB6wIP6gHsAhTrAe8CdewB8AJ5&quot;
+}
+
+async function decodeBase64AsWasm(wasmBase64: string): Promise&lt;WebAssembly.Module&gt; {
+  const { Buffer } &#x3D; await import(&#x27;node:buffer&#x27;)
+  const wasmArray &#x3D; Buffer.from(wasmBase64, &#x27;base64&#x27;)
+  return new WebAssembly.Module(wasmArray)
+}
+
+config.compilerWasm &#x3D; {
+  getRuntime: async () &#x3D;&gt; await import(&quot;@prisma/client/runtime/query_compiler_fast_bg.postgresql.js&quot;),
+
+  getQueryCompilerWasmModule: async () &#x3D;&gt; {
+    const { wasm } &#x3D; await import(&quot;@prisma/client/runtime/query_compiler_fast_bg.postgresql.wasm-base64.js&quot;)
+    return await decodeBase64AsWasm(wasm)
+  },
+
+  importName: &quot;./query_compiler_fast_bg.js&quot;
+}
+
+
+
+export type LogOptions&lt;ClientOptions extends Prisma.PrismaClientOptions&gt; &#x3D;
+  &#x27;log&#x27; extends keyof ClientOptions ? ClientOptions[&#x27;log&#x27;] extends Array&lt;Prisma.LogLevel | Prisma.LogDefinition&gt; ? Prisma.GetEvents&lt;ClientOptions[&#x27;log&#x27;]&gt; : never : never
+
+export interface PrismaClientConstructor {
+    /**
+   * ## Prisma Client
+   * 
+   * Type-safe database client for TypeScript
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const prisma &#x3D; new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
+   * // Fetch zero or more Users
+   * const users &#x3D; await prisma.user.findMany()
+   * &#x60;&#x60;&#x60;
+   * 
+   * Read more in our [docs](https://pris.ly/d/client).
+   */
+
+  new &lt;
+    Options extends Prisma.PrismaClientOptions &#x3D; Prisma.PrismaClientOptions,
+    LogOpts extends LogOptions&lt;Options&gt; &#x3D; LogOptions&lt;Options&gt;,
+    OmitOpts extends Prisma.PrismaClientOptions[&#x27;omit&#x27;] &#x3D; Options extends { omit: infer U } ? U : Prisma.PrismaClientOptions[&#x27;omit&#x27;],
+    ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs
+  &gt;(options: Prisma.PrismaClientConstructorArgs&lt;Options&gt;): PrismaClient&lt;LogOpts, OmitOpts, ExtArgs&gt;
+}
+
+/**
+ * ## Prisma Client
+ * 
+ * Type-safe database client for TypeScript
+ * @example
+ * &#x60;&#x60;&#x60;
+ * const prisma &#x3D; new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
+ * // Fetch zero or more Users
+ * const users &#x3D; await prisma.user.findMany()
+ * &#x60;&#x60;&#x60;
+ * 
+ * Read more in our [docs](https://pris.ly/d/client).
+ */
+
+export interface PrismaClient&lt;
+  in LogOpts extends Prisma.LogLevel &#x3D; never,
+  in out OmitOpts extends Prisma.PrismaClientOptions[&#x27;omit&#x27;] &#x3D; Prisma.PrismaClientOptions[&#x27;omit&#x27;],
+  in out ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs
+&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;other&#x27;] }
+
+  $on&lt;V extends LogOpts&gt;(eventType: V, callback: (event: V extends &#x27;query&#x27; ? Prisma.QueryEvent : Prisma.LogEvent) &#x3D;&gt; void): PrismaClient;
+
+  /**
+   * Connect with the database
+   */
+  $connect(): runtime.Types.Utils.JsPromise&lt;void&gt;;
+
+  /**
+   * Disconnect from the database
+   */
+  $disconnect(): runtime.Types.Utils.JsPromise&lt;void&gt;;
+
+/**
+   * Executes a prepared raw query and returns the number of affected rows.
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const result &#x3D; await prisma.$executeRaw&#x60;UPDATE User SET cool &#x3D; ${true} WHERE email &#x3D; ${&#x27;user@email.com&#x27;};&#x60;
+   * &#x60;&#x60;&#x60;
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
+   */
+  $executeRaw&lt;T &#x3D; unknown&gt;(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise&lt;number&gt;;
+
+  /**
+   * Executes a raw query and returns the number of affected rows.
+   * Susceptible to SQL injections, see documentation.
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const result &#x3D; await prisma.$executeRawUnsafe(&#x27;UPDATE User SET cool &#x3D; $1 WHERE email &#x3D; $2 ;&#x27;, true, &#x27;user@email.com&#x27;)
+   * &#x60;&#x60;&#x60;
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
+   */
+  $executeRawUnsafe&lt;T &#x3D; unknown&gt;(query: string, ...values: any[]): Prisma.PrismaPromise&lt;number&gt;;
+
+  /**
+   * Performs a prepared raw query and returns the &#x60;SELECT&#x60; data.
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const result &#x3D; await prisma.$queryRaw&#x60;SELECT * FROM User WHERE id &#x3D; ${1} OR email &#x3D; ${&#x27;user@email.com&#x27;};&#x60;
+   * &#x60;&#x60;&#x60;
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
+   */
+  $queryRaw&lt;T &#x3D; unknown&gt;(query: TemplateStringsArray | Prisma.Sql, ...values: any[]): Prisma.PrismaPromise&lt;T&gt;;
+
+  /**
+   * Performs a raw query and returns the &#x60;SELECT&#x60; data.
+   * Susceptible to SQL injections, see documentation.
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const result &#x3D; await prisma.$queryRawUnsafe(&#x27;SELECT * FROM User WHERE id &#x3D; $1 OR email &#x3D; $2;&#x27;, 1, &#x27;user@email.com&#x27;)
+   * &#x60;&#x60;&#x60;
+   *
+   * Read more in our [docs](https://pris.ly/d/raw-queries).
+   */
+  $queryRawUnsafe&lt;T &#x3D; unknown&gt;(query: string, ...values: any[]): Prisma.PrismaPromise&lt;T&gt;;
+
+
+  /**
+   * Allows the running of a sequence of read/write operations that are guaranteed to either succeed or fail as a whole.
+   * @example
+   * &#x60;&#x60;&#x60;
+   * const [george, bob, alice] &#x3D; await prisma.$transaction([
+   *   prisma.user.create({ data: { name: &#x27;George&#x27; } }),
+   *   prisma.user.create({ data: { name: &#x27;Bob&#x27; } }),
+   *   prisma.user.create({ data: { name: &#x27;Alice&#x27; } }),
+   * ])
+   * &#x60;&#x60;&#x60;
+   * 
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
+   */
+  $transaction&lt;P extends Prisma.PrismaPromise&lt;any&gt;[]&gt;(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise&lt;runtime.Types.Utils.UnwrapTuple&lt;P&gt;&gt;
+
+  $transaction&lt;R&gt;(fn: (prisma: Omit&lt;PrismaClient, runtime.ITXClientDenyList&gt;) &#x3D;&gt; runtime.Types.Utils.JsPromise&lt;R&gt;, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise&lt;R&gt;
+
+  $extends: runtime.Types.Extensions.ExtendsHook&lt;&quot;extends&quot;, Prisma.TypeMapCb&lt;OmitOpts&gt;, ExtArgs, runtime.Types.Utils.Call&lt;Prisma.TypeMapCb&lt;OmitOpts&gt;, {
+    extArgs: ExtArgs
+  }&gt;&gt;
+
+      /**
+   * &#x60;prisma.user&#x60;: Exposes CRUD operations for the **User** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Users
+    * const users &#x3D; await prisma.user.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get user(): Prisma.UserDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.profile&#x60;: Exposes CRUD operations for the **Profile** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Profiles
+    * const profiles &#x3D; await prisma.profile.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get profile(): Prisma.ProfileDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.campaign&#x60;: Exposes CRUD operations for the **Campaign** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Campaigns
+    * const campaigns &#x3D; await prisma.campaign.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get campaign(): Prisma.CampaignDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.campaignTarget&#x60;: Exposes CRUD operations for the **CampaignTarget** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more CampaignTargets
+    * const campaignTargets &#x3D; await prisma.campaignTarget.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get campaignTarget(): Prisma.CampaignTargetDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.notification&#x60;: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Notifications
+    * const notifications &#x3D; await prisma.notification.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get notification(): Prisma.NotificationDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.establishment&#x60;: Exposes CRUD operations for the **Establishment** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Establishments
+    * const establishments &#x3D; await prisma.establishment.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get establishment(): Prisma.EstablishmentDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.address&#x60;: Exposes CRUD operations for the **Address** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Addresses
+    * const addresses &#x3D; await prisma.address.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get address(): Prisma.AddressDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.purchase&#x60;: Exposes CRUD operations for the **Purchase** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Purchases
+    * const purchases &#x3D; await prisma.purchase.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get purchase(): Prisma.PurchaseDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.coupon&#x60;: Exposes CRUD operations for the **Coupon** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Coupons
+    * const coupons &#x3D; await prisma.coupon.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get coupon(): Prisma.CouponDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.point&#x60;: Exposes CRUD operations for the **Point** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Points
+    * const points &#x3D; await prisma.point.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get point(): Prisma.PointDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.historyPoints&#x60;: Exposes CRUD operations for the **HistoryPoints** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more HistoryPoints
+    * const historyPoints &#x3D; await prisma.historyPoints.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get historyPoints(): Prisma.HistoryPointsDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.reward&#x60;: Exposes CRUD operations for the **Reward** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more Rewards
+    * const rewards &#x3D; await prisma.reward.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get reward(): Prisma.RewardDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+
+  /**
+   * &#x60;prisma.rewardRedemption&#x60;: Exposes CRUD operations for the **RewardRedemption** model.
+    * Example usage:
+    * &#x60;&#x60;&#x60;ts
+    * // Fetch zero or more RewardRedemptions
+    * const rewardRedemptions &#x3D; await prisma.rewardRedemption.findMany()
+    * &#x60;&#x60;&#x60;
+    */
+  get rewardRedemption(): Prisma.RewardRedemptionDelegate&lt;ExtArgs, { omit: OmitOpts }&gt;;
+}
+
+export function getPrismaClientClass(): PrismaClientConstructor {
+  return runtime.getPrismaClient(config) as unknown as PrismaClientConstructor
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'PrismaClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

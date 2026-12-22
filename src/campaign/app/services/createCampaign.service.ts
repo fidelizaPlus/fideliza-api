@@ -14,6 +14,7 @@ import { InvalidCampaignDate } from '../Error/invalid-campaign-date';
 import { InvalidDate } from '../Error/invalid-date';
 import { CampaignStartDateInPast } from '../Error/startDate-past';
 
+/** Valida o gestor e as datas antes de criar campanhas sempre em rascunho. */
 @Injectable()
 export class CreateCampaignService {
   constructor(
@@ -24,6 +25,7 @@ export class CreateCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Cria uma campanha para um gestor, desde que o início não esteja no passado e o fim seja posterior ao início. */
   async campaignCreate(data: Omit<CreateCampaignData, 'status'>) {
     const manager = await this.userRepository.findUserById(data.managerId);
 

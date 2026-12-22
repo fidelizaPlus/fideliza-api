@@ -11,6 +11,7 @@ import { USER_REPOSITORY } from '@/users/domain/interface/user.interface';
 import type { IUserRepository } from '@/users/domain/interface/user.interface';
 import type { AuthenticatedRequest } from '../../interfaces/authenticatedRequest.interface';
 
+/** Valida o token do Supabase e carrega o usuário local, sem verificar seu perfil. */
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
@@ -21,6 +22,7 @@ export class AuthGuard implements CanActivate {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Valida o Bearer token e adiciona o usuário encontrado no banco a request.user. */
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 

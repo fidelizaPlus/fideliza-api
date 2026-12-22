@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "generated",
+    "generated/**",
+    "documentation",
+    "documentation/**",
+    "**/*.spec.ts",
+    "**/*.e2e-spec.ts",
+    "**/test/**",
+    "**/tests/**"
+  ]
+}

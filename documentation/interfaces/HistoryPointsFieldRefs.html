@@ -1,0 +1,2352 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  HistoryPointsFieldRefs</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/HistoryPoints.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the HistoryPoints model</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#amount" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">amount</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#createdAt" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">createdAt</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#pointsId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">pointsId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#purchaseId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">purchaseId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#rewardId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">rewardId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#type" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">type</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="amount"></a>
+                                <span class="name "><b>amount</b>
+                                    <a href="#amount">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>amount:     <code>Prisma.FieldRef&lt;HistoryPoints | Int&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | Int&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1301" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1301</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="createdAt"></a>
+                                <span class="name "><b>createdAt</b>
+                                    <a href="#createdAt">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>createdAt:     <code>Prisma.FieldRef&lt;HistoryPoints | DateTime&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | DateTime&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1303" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1303</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:     <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1300" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1300</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="pointsId"></a>
+                                <span class="name "><b>pointsId</b>
+                                    <a href="#pointsId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>pointsId:     <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1304" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1304</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="purchaseId"></a>
+                                <span class="name "><b>purchaseId</b>
+                                    <a href="#purchaseId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>purchaseId:     <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1306" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1306</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="rewardId"></a>
+                                <span class="name "><b>rewardId</b>
+                                    <a href="#rewardId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>rewardId:     <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1305" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1305</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="type"></a>
+                                <span class="name "><b>type</b>
+                                    <a href="#type">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>type:     <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>    <code>Prisma.FieldRef&lt;HistoryPoints | String&gt;</code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1302" class="link-to-prism">generated/prisma/models/HistoryPoints.ts:1302</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model HistoryPoints
+ * 
+ */
+export type HistoryPointsModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$HistoryPointsPayload&gt;
+
+export type AggregateHistoryPoints &#x3D; {
+  _count: HistoryPointsCountAggregateOutputType | null
+  _avg: HistoryPointsAvgAggregateOutputType | null
+  _sum: HistoryPointsSumAggregateOutputType | null
+  _min: HistoryPointsMinAggregateOutputType | null
+  _max: HistoryPointsMaxAggregateOutputType | null
+}
+
+export type HistoryPointsAvgAggregateOutputType &#x3D; {
+  amount: number | null
+}
+
+export type HistoryPointsSumAggregateOutputType &#x3D; {
+  amount: number | null
+}
+
+export type HistoryPointsMinAggregateOutputType &#x3D; {
+  id: string | null
+  amount: number | null
+  type: string | null
+  createdAt: Date | null
+  pointsId: string | null
+  rewardId: string | null
+  purchaseId: string | null
+}
+
+export type HistoryPointsMaxAggregateOutputType &#x3D; {
+  id: string | null
+  amount: number | null
+  type: string | null
+  createdAt: Date | null
+  pointsId: string | null
+  rewardId: string | null
+  purchaseId: string | null
+}
+
+export type HistoryPointsCountAggregateOutputType &#x3D; {
+  id: number
+  amount: number
+  type: number
+  createdAt: number
+  pointsId: number
+  rewardId: number
+  purchaseId: number
+  _all: number
+}
+
+
+export type HistoryPointsAvgAggregateInputType &#x3D; {
+  amount?: true
+}
+
+export type HistoryPointsSumAggregateInputType &#x3D; {
+  amount?: true
+}
+
+export type HistoryPointsMinAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  type?: true
+  createdAt?: true
+  pointsId?: true
+  rewardId?: true
+  purchaseId?: true
+}
+
+export type HistoryPointsMaxAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  type?: true
+  createdAt?: true
+  pointsId?: true
+  rewardId?: true
+  purchaseId?: true
+}
+
+export type HistoryPointsCountAggregateInputType &#x3D; {
+  id?: true
+  amount?: true
+  type?: true
+  createdAt?: true
+  pointsId?: true
+  rewardId?: true
+  purchaseId?: true
+  _all?: true
+}
+
+export type HistoryPointsAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which HistoryPoints to aggregate.
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of HistoryPoints to fetch.
+   */
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; HistoryPoints from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; HistoryPoints.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned HistoryPoints
+  **/
+  _count?: true | HistoryPointsCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to average
+  **/
+  _avg?: HistoryPointsAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: HistoryPointsSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: HistoryPointsMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: HistoryPointsMaxAggregateInputType
+}
+
+export type GetHistoryPointsAggregateType&lt;T extends HistoryPointsAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateHistoryPoints]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateHistoryPoints[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateHistoryPoints[P]&gt;
+}
+
+
+
+
+export type HistoryPointsGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.HistoryPointsWhereInput
+  orderBy?: Prisma.HistoryPointsOrderByWithAggregationInput | Prisma.HistoryPointsOrderByWithAggregationInput[]
+  by: Prisma.HistoryPointsScalarFieldEnum[] | Prisma.HistoryPointsScalarFieldEnum
+  having?: Prisma.HistoryPointsScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: HistoryPointsCountAggregateInputType | true
+  _avg?: HistoryPointsAvgAggregateInputType
+  _sum?: HistoryPointsSumAggregateInputType
+  _min?: HistoryPointsMinAggregateInputType
+  _max?: HistoryPointsMaxAggregateInputType
+}
+
+export type HistoryPointsGroupByOutputType &#x3D; {
+  id: string
+  amount: number
+  type: string
+  createdAt: Date
+  pointsId: string
+  rewardId: string | null
+  purchaseId: string | null
+  _count: HistoryPointsCountAggregateOutputType | null
+  _avg: HistoryPointsAvgAggregateOutputType | null
+  _sum: HistoryPointsSumAggregateOutputType | null
+  _min: HistoryPointsMinAggregateOutputType | null
+  _max: HistoryPointsMaxAggregateOutputType | null
+}
+
+export type GetHistoryPointsGroupByPayload&lt;T extends HistoryPointsGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;HistoryPointsGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof HistoryPointsGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], HistoryPointsGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], HistoryPointsGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type HistoryPointsWhereInput &#x3D; {
+  AND?: Prisma.HistoryPointsWhereInput | Prisma.HistoryPointsWhereInput[]
+  OR?: Prisma.HistoryPointsWhereInput[]
+  NOT?: Prisma.HistoryPointsWhereInput | Prisma.HistoryPointsWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  amount?: Prisma.IntFilter&lt;&quot;HistoryPoints&quot;&gt; | number
+  type?: Prisma.StringFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;HistoryPoints&quot;&gt; | Date | string
+  pointsId?: Prisma.UuidFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  rewardId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  purchaseId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  points?: Prisma.XOR&lt;Prisma.PointScalarRelationFilter, Prisma.PointWhereInput&gt;
+  reward?: Prisma.XOR&lt;Prisma.RewardNullableScalarRelationFilter, Prisma.RewardWhereInput&gt; | null
+  purchase?: Prisma.XOR&lt;Prisma.PurchaseNullableScalarRelationFilter, Prisma.PurchaseWhereInput&gt; | null
+}
+
+export type HistoryPointsOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  pointsId?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchaseId?: Prisma.SortOrderInput | Prisma.SortOrder
+  points?: Prisma.PointOrderByWithRelationInput
+  reward?: Prisma.RewardOrderByWithRelationInput
+  purchase?: Prisma.PurchaseOrderByWithRelationInput
+}
+
+export type HistoryPointsWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  AND?: Prisma.HistoryPointsWhereInput | Prisma.HistoryPointsWhereInput[]
+  OR?: Prisma.HistoryPointsWhereInput[]
+  NOT?: Prisma.HistoryPointsWhereInput | Prisma.HistoryPointsWhereInput[]
+  amount?: Prisma.IntFilter&lt;&quot;HistoryPoints&quot;&gt; | number
+  type?: Prisma.StringFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;HistoryPoints&quot;&gt; | Date | string
+  pointsId?: Prisma.UuidFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  rewardId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  purchaseId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  points?: Prisma.XOR&lt;Prisma.PointScalarRelationFilter, Prisma.PointWhereInput&gt;
+  reward?: Prisma.XOR&lt;Prisma.RewardNullableScalarRelationFilter, Prisma.RewardWhereInput&gt; | null
+  purchase?: Prisma.XOR&lt;Prisma.PurchaseNullableScalarRelationFilter, Prisma.PurchaseWhereInput&gt; | null
+}, &quot;id&quot;&gt;
+
+export type HistoryPointsOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  pointsId?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  purchaseId?: Prisma.SortOrderInput | Prisma.SortOrder
+  _count?: Prisma.HistoryPointsCountOrderByAggregateInput
+  _avg?: Prisma.HistoryPointsAvgOrderByAggregateInput
+  _max?: Prisma.HistoryPointsMaxOrderByAggregateInput
+  _min?: Prisma.HistoryPointsMinOrderByAggregateInput
+  _sum?: Prisma.HistoryPointsSumOrderByAggregateInput
+}
+
+export type HistoryPointsScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.HistoryPointsScalarWhereWithAggregatesInput | Prisma.HistoryPointsScalarWhereWithAggregatesInput[]
+  OR?: Prisma.HistoryPointsScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.HistoryPointsScalarWhereWithAggregatesInput | Prisma.HistoryPointsScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  amount?: Prisma.IntWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | number
+  type?: Prisma.StringWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | Date | string
+  pointsId?: Prisma.UuidWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  rewardId?: Prisma.UuidNullableWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  purchaseId?: Prisma.UuidNullableWithAggregatesFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+}
+
+export type HistoryPointsCreateInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  points: Prisma.PointCreateNestedOneWithoutHistoryPointsInput
+  reward?: Prisma.RewardCreateNestedOneWithoutHistoryPointsInput
+  purchase?: Prisma.PurchaseCreateNestedOneWithoutHistoryPointsInput
+}
+
+export type HistoryPointsUncheckedCreateInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  rewardId?: string | null
+  purchaseId?: string | null
+}
+
+export type HistoryPointsUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  points?: Prisma.PointUpdateOneRequiredWithoutHistoryPointsNestedInput
+  reward?: Prisma.RewardUpdateOneWithoutHistoryPointsNestedInput
+  purchase?: Prisma.PurchaseUpdateOneWithoutHistoryPointsNestedInput
+}
+
+export type HistoryPointsUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsCreateManyInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  rewardId?: string | null
+  purchaseId?: string | null
+}
+
+export type HistoryPointsUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type HistoryPointsUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsListRelationFilter &#x3D; {
+  every?: Prisma.HistoryPointsWhereInput
+  some?: Prisma.HistoryPointsWhereInput
+  none?: Prisma.HistoryPointsWhereInput
+}
+
+export type HistoryPointsOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type HistoryPointsCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  pointsId?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  purchaseId?: Prisma.SortOrder
+}
+
+export type HistoryPointsAvgOrderByAggregateInput &#x3D; {
+  amount?: Prisma.SortOrder
+}
+
+export type HistoryPointsMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  pointsId?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  purchaseId?: Prisma.SortOrder
+}
+
+export type HistoryPointsMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  amount?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  pointsId?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  purchaseId?: Prisma.SortOrder
+}
+
+export type HistoryPointsSumOrderByAggregateInput &#x3D; {
+  amount?: Prisma.SortOrder
+}
+
+export type HistoryPointsCreateNestedManyWithoutPurchaseInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt; | Prisma.HistoryPointsCreateWithoutPurchaseInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput | Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPurchaseInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUncheckedCreateNestedManyWithoutPurchaseInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt; | Prisma.HistoryPointsCreateWithoutPurchaseInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput | Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPurchaseInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUpdateManyWithoutPurchaseNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt; | Prisma.HistoryPointsCreateWithoutPurchaseInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput | Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPurchaseInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPurchaseInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPurchaseInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPurchaseInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPurchaseInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutPurchaseInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutPurchaseInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutPurchaseNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt; | Prisma.HistoryPointsCreateWithoutPurchaseInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput | Prisma.HistoryPointsCreateOrConnectWithoutPurchaseInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPurchaseInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPurchaseInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPurchaseInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPurchaseInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPurchaseInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutPurchaseInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutPurchaseInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsCreateNestedManyWithoutPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt; | Prisma.HistoryPointsCreateWithoutPointsInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPointsInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPointsInput | Prisma.HistoryPointsCreateOrConnectWithoutPointsInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPointsInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUncheckedCreateNestedManyWithoutPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt; | Prisma.HistoryPointsCreateWithoutPointsInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPointsInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPointsInput | Prisma.HistoryPointsCreateOrConnectWithoutPointsInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPointsInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUpdateManyWithoutPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt; | Prisma.HistoryPointsCreateWithoutPointsInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPointsInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPointsInput | Prisma.HistoryPointsCreateOrConnectWithoutPointsInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPointsInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPointsInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPointsInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPointsInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPointsInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutPointsInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutPointsInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt; | Prisma.HistoryPointsCreateWithoutPointsInput[] | Prisma.HistoryPointsUncheckedCreateWithoutPointsInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutPointsInput | Prisma.HistoryPointsCreateOrConnectWithoutPointsInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPointsInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutPointsInput[]
+  createMany?: Prisma.HistoryPointsCreateManyPointsInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPointsInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutPointsInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutPointsInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutPointsInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsCreateNestedManyWithoutRewardInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt; | Prisma.HistoryPointsCreateWithoutRewardInput[] | Prisma.HistoryPointsUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutRewardInput | Prisma.HistoryPointsCreateOrConnectWithoutRewardInput[]
+  createMany?: Prisma.HistoryPointsCreateManyRewardInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUncheckedCreateNestedManyWithoutRewardInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt; | Prisma.HistoryPointsCreateWithoutRewardInput[] | Prisma.HistoryPointsUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutRewardInput | Prisma.HistoryPointsCreateOrConnectWithoutRewardInput[]
+  createMany?: Prisma.HistoryPointsCreateManyRewardInputEnvelope
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+}
+
+export type HistoryPointsUpdateManyWithoutRewardNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt; | Prisma.HistoryPointsCreateWithoutRewardInput[] | Prisma.HistoryPointsUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutRewardInput | Prisma.HistoryPointsCreateOrConnectWithoutRewardInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutRewardInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutRewardInput[]
+  createMany?: Prisma.HistoryPointsCreateManyRewardInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutRewardInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutRewardInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutRewardInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutRewardInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutRewardNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt; | Prisma.HistoryPointsCreateWithoutRewardInput[] | Prisma.HistoryPointsUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.HistoryPointsCreateOrConnectWithoutRewardInput | Prisma.HistoryPointsCreateOrConnectWithoutRewardInput[]
+  upsert?: Prisma.HistoryPointsUpsertWithWhereUniqueWithoutRewardInput | Prisma.HistoryPointsUpsertWithWhereUniqueWithoutRewardInput[]
+  createMany?: Prisma.HistoryPointsCreateManyRewardInputEnvelope
+  set?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  disconnect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  delete?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  connect?: Prisma.HistoryPointsWhereUniqueInput | Prisma.HistoryPointsWhereUniqueInput[]
+  update?: Prisma.HistoryPointsUpdateWithWhereUniqueWithoutRewardInput | Prisma.HistoryPointsUpdateWithWhereUniqueWithoutRewardInput[]
+  updateMany?: Prisma.HistoryPointsUpdateManyWithWhereWithoutRewardInput | Prisma.HistoryPointsUpdateManyWithWhereWithoutRewardInput[]
+  deleteMany?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+}
+
+export type HistoryPointsCreateWithoutPurchaseInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  points: Prisma.PointCreateNestedOneWithoutHistoryPointsInput
+  reward?: Prisma.RewardCreateNestedOneWithoutHistoryPointsInput
+}
+
+export type HistoryPointsUncheckedCreateWithoutPurchaseInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  rewardId?: string | null
+}
+
+export type HistoryPointsCreateOrConnectWithoutPurchaseInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt;
+}
+
+export type HistoryPointsCreateManyPurchaseInputEnvelope &#x3D; {
+  data: Prisma.HistoryPointsCreateManyPurchaseInput | Prisma.HistoryPointsCreateManyPurchaseInput[]
+  skipDuplicates?: boolean
+}
+
+export type HistoryPointsUpsertWithWhereUniqueWithoutPurchaseInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedUpdateWithoutPurchaseInput&gt;
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedCreateWithoutPurchaseInput&gt;
+}
+
+export type HistoryPointsUpdateWithWhereUniqueWithoutPurchaseInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutPurchaseInput, Prisma.HistoryPointsUncheckedUpdateWithoutPurchaseInput&gt;
+}
+
+export type HistoryPointsUpdateManyWithWhereWithoutPurchaseInput &#x3D; {
+  where: Prisma.HistoryPointsScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateManyMutationInput, Prisma.HistoryPointsUncheckedUpdateManyWithoutPurchaseInput&gt;
+}
+
+export type HistoryPointsScalarWhereInput &#x3D; {
+  AND?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+  OR?: Prisma.HistoryPointsScalarWhereInput[]
+  NOT?: Prisma.HistoryPointsScalarWhereInput | Prisma.HistoryPointsScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  amount?: Prisma.IntFilter&lt;&quot;HistoryPoints&quot;&gt; | number
+  type?: Prisma.StringFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;HistoryPoints&quot;&gt; | Date | string
+  pointsId?: Prisma.UuidFilter&lt;&quot;HistoryPoints&quot;&gt; | string
+  rewardId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+  purchaseId?: Prisma.UuidNullableFilter&lt;&quot;HistoryPoints&quot;&gt; | string | null
+}
+
+export type HistoryPointsCreateWithoutPointsInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  reward?: Prisma.RewardCreateNestedOneWithoutHistoryPointsInput
+  purchase?: Prisma.PurchaseCreateNestedOneWithoutHistoryPointsInput
+}
+
+export type HistoryPointsUncheckedCreateWithoutPointsInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  rewardId?: string | null
+  purchaseId?: string | null
+}
+
+export type HistoryPointsCreateOrConnectWithoutPointsInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt;
+}
+
+export type HistoryPointsCreateManyPointsInputEnvelope &#x3D; {
+  data: Prisma.HistoryPointsCreateManyPointsInput | Prisma.HistoryPointsCreateManyPointsInput[]
+  skipDuplicates?: boolean
+}
+
+export type HistoryPointsUpsertWithWhereUniqueWithoutPointsInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutPointsInput, Prisma.HistoryPointsUncheckedUpdateWithoutPointsInput&gt;
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutPointsInput, Prisma.HistoryPointsUncheckedCreateWithoutPointsInput&gt;
+}
+
+export type HistoryPointsUpdateWithWhereUniqueWithoutPointsInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutPointsInput, Prisma.HistoryPointsUncheckedUpdateWithoutPointsInput&gt;
+}
+
+export type HistoryPointsUpdateManyWithWhereWithoutPointsInput &#x3D; {
+  where: Prisma.HistoryPointsScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateManyMutationInput, Prisma.HistoryPointsUncheckedUpdateManyWithoutPointsInput&gt;
+}
+
+export type HistoryPointsCreateWithoutRewardInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  points: Prisma.PointCreateNestedOneWithoutHistoryPointsInput
+  purchase?: Prisma.PurchaseCreateNestedOneWithoutHistoryPointsInput
+}
+
+export type HistoryPointsUncheckedCreateWithoutRewardInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  purchaseId?: string | null
+}
+
+export type HistoryPointsCreateOrConnectWithoutRewardInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt;
+}
+
+export type HistoryPointsCreateManyRewardInputEnvelope &#x3D; {
+  data: Prisma.HistoryPointsCreateManyRewardInput | Prisma.HistoryPointsCreateManyRewardInput[]
+  skipDuplicates?: boolean
+}
+
+export type HistoryPointsUpsertWithWhereUniqueWithoutRewardInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutRewardInput, Prisma.HistoryPointsUncheckedUpdateWithoutRewardInput&gt;
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateWithoutRewardInput, Prisma.HistoryPointsUncheckedCreateWithoutRewardInput&gt;
+}
+
+export type HistoryPointsUpdateWithWhereUniqueWithoutRewardInput &#x3D; {
+  where: Prisma.HistoryPointsWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateWithoutRewardInput, Prisma.HistoryPointsUncheckedUpdateWithoutRewardInput&gt;
+}
+
+export type HistoryPointsUpdateManyWithWhereWithoutRewardInput &#x3D; {
+  where: Prisma.HistoryPointsScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateManyMutationInput, Prisma.HistoryPointsUncheckedUpdateManyWithoutRewardInput&gt;
+}
+
+export type HistoryPointsCreateManyPurchaseInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  rewardId?: string | null
+}
+
+export type HistoryPointsUpdateWithoutPurchaseInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  points?: Prisma.PointUpdateOneRequiredWithoutHistoryPointsNestedInput
+  reward?: Prisma.RewardUpdateOneWithoutHistoryPointsNestedInput
+}
+
+export type HistoryPointsUncheckedUpdateWithoutPurchaseInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutPurchaseInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsCreateManyPointsInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  rewardId?: string | null
+  purchaseId?: string | null
+}
+
+export type HistoryPointsUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reward?: Prisma.RewardUpdateOneWithoutHistoryPointsNestedInput
+  purchase?: Prisma.PurchaseUpdateOneWithoutHistoryPointsNestedInput
+}
+
+export type HistoryPointsUncheckedUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rewardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsCreateManyRewardInput &#x3D; {
+  id?: string
+  amount: number
+  type: string
+  createdAt?: Date | string
+  pointsId: string
+  purchaseId?: string | null
+}
+
+export type HistoryPointsUpdateWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  points?: Prisma.PointUpdateOneRequiredWithoutHistoryPointsNestedInput
+  purchase?: Prisma.PurchaseUpdateOneWithoutHistoryPointsNestedInput
+}
+
+export type HistoryPointsUncheckedUpdateWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type HistoryPointsUncheckedUpdateManyWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.IntFieldUpdateOperationsInput | number
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pointsId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchaseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+
+
+export type HistoryPointsSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  type?: boolean
+  createdAt?: boolean
+  pointsId?: boolean
+  rewardId?: boolean
+  purchaseId?: boolean
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;historyPoints&quot;]&gt;
+
+export type HistoryPointsSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  type?: boolean
+  createdAt?: boolean
+  pointsId?: boolean
+  rewardId?: boolean
+  purchaseId?: boolean
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;historyPoints&quot;]&gt;
+
+export type HistoryPointsSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  amount?: boolean
+  type?: boolean
+  createdAt?: boolean
+  pointsId?: boolean
+  rewardId?: boolean
+  purchaseId?: boolean
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;historyPoints&quot;]&gt;
+
+export type HistoryPointsSelectScalar &#x3D; {
+  id?: boolean
+  amount?: boolean
+  type?: boolean
+  createdAt?: boolean
+  pointsId?: boolean
+  rewardId?: boolean
+  purchaseId?: boolean
+}
+
+export type HistoryPointsOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;amount&quot; | &quot;type&quot; | &quot;createdAt&quot; | &quot;pointsId&quot; | &quot;rewardId&quot; | &quot;purchaseId&quot;, ExtArgs[&quot;result&quot;][&quot;historyPoints&quot;]&gt;
+export type HistoryPointsInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}
+export type HistoryPointsIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}
+export type HistoryPointsIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  points?: boolean | Prisma.PointDefaultArgs&lt;ExtArgs&gt;
+  reward?: boolean | Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;
+  purchase?: boolean | Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;
+}
+
+export type $HistoryPointsPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;HistoryPoints&quot;
+  objects: {
+    points: Prisma.$PointPayload&lt;ExtArgs&gt;
+    reward: Prisma.$RewardPayload&lt;ExtArgs&gt; | null
+    purchase: Prisma.$PurchasePayload&lt;ExtArgs&gt; | null
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    amount: number
+    type: string
+    createdAt: Date
+    pointsId: string
+    rewardId: string | null
+    purchaseId: string | null
+  }, ExtArgs[&quot;result&quot;][&quot;historyPoints&quot;]&gt;
+  composites: {}
+}
+
+export type HistoryPointsGetPayload&lt;S extends boolean | null | undefined | HistoryPointsDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload, S&gt;
+
+export type HistoryPointsCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;HistoryPointsFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: HistoryPointsCountAggregateInputType | true
+  }
+
+export interface HistoryPointsDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;HistoryPoints&#x27;], meta: { name: &#x27;HistoryPoints&#x27; } }
+  /**
+   * Find zero or one HistoryPoints that matches the filter.
+   * @param {HistoryPointsFindUniqueArgs} args - Arguments to find a HistoryPoints
+   * @example
+   * // Get one HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends HistoryPointsFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one HistoryPoints that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {HistoryPointsFindUniqueOrThrowArgs} args - Arguments to find a HistoryPoints
+   * @example
+   * // Get one HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends HistoryPointsFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first HistoryPoints that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsFindFirstArgs} args - Arguments to find a HistoryPoints
+   * @example
+   * // Get one HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends HistoryPointsFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first HistoryPoints that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsFindFirstOrThrowArgs} args - Arguments to find a HistoryPoints
+   * @example
+   * // Get one HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends HistoryPointsFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more HistoryPoints that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findMany()
+   * 
+   * // Get first 10 HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const historyPointsWithIdOnly &#x3D; await prisma.historyPoints.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends HistoryPointsFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a HistoryPoints.
+   * @param {HistoryPointsCreateArgs} args - Arguments to create a HistoryPoints.
+   * @example
+   * // Create one HistoryPoints
+   * const HistoryPoints &#x3D; await prisma.historyPoints.create({
+   *   data: {
+   *     // ... data to create a HistoryPoints
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends HistoryPointsCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many HistoryPoints.
+   * @param {HistoryPointsCreateManyArgs} args - Arguments to create many HistoryPoints.
+   * @example
+   * // Create many HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends HistoryPointsCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many HistoryPoints and returns the data saved in the database.
+   * @param {HistoryPointsCreateManyAndReturnArgs} args - Arguments to create many HistoryPoints.
+   * @example
+   * // Create many HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many HistoryPoints and only return the &#x60;id&#x60;
+   * const historyPointsWithIdOnly &#x3D; await prisma.historyPoints.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends HistoryPointsCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a HistoryPoints.
+   * @param {HistoryPointsDeleteArgs} args - Arguments to delete one HistoryPoints.
+   * @example
+   * // Delete one HistoryPoints
+   * const HistoryPoints &#x3D; await prisma.historyPoints.delete({
+   *   where: {
+   *     // ... filter to delete one HistoryPoints
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends HistoryPointsDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one HistoryPoints.
+   * @param {HistoryPointsUpdateArgs} args - Arguments to update one HistoryPoints.
+   * @example
+   * // Update one HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends HistoryPointsUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more HistoryPoints.
+   * @param {HistoryPointsDeleteManyArgs} args - Arguments to filter HistoryPoints to delete.
+   * @example
+   * // Delete a few HistoryPoints
+   * const { count } &#x3D; await prisma.historyPoints.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends HistoryPointsDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, HistoryPointsDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more HistoryPoints.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends HistoryPointsUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more HistoryPoints and returns the data updated in the database.
+   * @param {HistoryPointsUpdateManyAndReturnArgs} args - Arguments to update many HistoryPoints.
+   * @example
+   * // Update many HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more HistoryPoints and only return the &#x60;id&#x60;
+   * const historyPointsWithIdOnly &#x3D; await prisma.historyPoints.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends HistoryPointsUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one HistoryPoints.
+   * @param {HistoryPointsUpsertArgs} args - Arguments to update or create a HistoryPoints.
+   * @example
+   * // Update or create a HistoryPoints
+   * const historyPoints &#x3D; await prisma.historyPoints.upsert({
+   *   create: {
+   *     // ... data to create a HistoryPoints
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the HistoryPoints we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends HistoryPointsUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, HistoryPointsUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__HistoryPointsClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$HistoryPointsPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of HistoryPoints.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsCountArgs} args - Arguments to filter HistoryPoints to count.
+   * @example
+   * // Count the number of HistoryPoints
+   * const count &#x3D; await prisma.historyPoints.count({
+   *   where: {
+   *     // ... the filter for the HistoryPoints we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends HistoryPointsCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, HistoryPointsCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], HistoryPointsCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a HistoryPoints.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends HistoryPointsAggregateArgs&gt;(args: Prisma.Subset&lt;T, HistoryPointsAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetHistoryPointsAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by HistoryPoints.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {HistoryPointsGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends HistoryPointsGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: HistoryPointsGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: HistoryPointsGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, HistoryPointsGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetHistoryPointsGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the HistoryPoints model
+ */
+readonly fields: HistoryPointsFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for HistoryPoints.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__HistoryPointsClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  points&lt;T extends Prisma.PointDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.PointDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PointClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  reward&lt;T extends Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.HistoryPoints$rewardArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+  purchase&lt;T extends Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.HistoryPoints$purchaseArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__PurchaseClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the HistoryPoints model
+ */
+export interface HistoryPointsFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;String&#x27;&gt;
+  readonly amount: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;Int&#x27;&gt;
+  readonly type: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;String&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;DateTime&#x27;&gt;
+  readonly pointsId: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;String&#x27;&gt;
+  readonly rewardId: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;String&#x27;&gt;
+  readonly purchaseId: Prisma.FieldRef&lt;&quot;HistoryPoints&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * HistoryPoints findUnique
+ */
+export type HistoryPointsFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which HistoryPoints to fetch.
+   */
+  where: Prisma.HistoryPointsWhereUniqueInput
+}
+
+/**
+ * HistoryPoints findUniqueOrThrow
+ */
+export type HistoryPointsFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which HistoryPoints to fetch.
+   */
+  where: Prisma.HistoryPointsWhereUniqueInput
+}
+
+/**
+ * HistoryPoints findFirst
+ */
+export type HistoryPointsFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which HistoryPoints to fetch.
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of HistoryPoints to fetch.
+   */
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for HistoryPoints.
+   */
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; HistoryPoints from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; HistoryPoints.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of HistoryPoints.
+   */
+  distinct?: Prisma.HistoryPointsScalarFieldEnum | Prisma.HistoryPointsScalarFieldEnum[]
+}
+
+/**
+ * HistoryPoints findFirstOrThrow
+ */
+export type HistoryPointsFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which HistoryPoints to fetch.
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of HistoryPoints to fetch.
+   */
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for HistoryPoints.
+   */
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; HistoryPoints from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; HistoryPoints.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of HistoryPoints.
+   */
+  distinct?: Prisma.HistoryPointsScalarFieldEnum | Prisma.HistoryPointsScalarFieldEnum[]
+}
+
+/**
+ * HistoryPoints findMany
+ */
+export type HistoryPointsFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which HistoryPoints to fetch.
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of HistoryPoints to fetch.
+   */
+  orderBy?: Prisma.HistoryPointsOrderByWithRelationInput | Prisma.HistoryPointsOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing HistoryPoints.
+   */
+  cursor?: Prisma.HistoryPointsWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; HistoryPoints from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; HistoryPoints.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of HistoryPoints.
+   */
+  distinct?: Prisma.HistoryPointsScalarFieldEnum | Prisma.HistoryPointsScalarFieldEnum[]
+}
+
+/**
+ * HistoryPoints create
+ */
+export type HistoryPointsCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a HistoryPoints.
+   */
+  data: Prisma.XOR&lt;Prisma.HistoryPointsCreateInput, Prisma.HistoryPointsUncheckedCreateInput&gt;
+}
+
+/**
+ * HistoryPoints createMany
+ */
+export type HistoryPointsCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many HistoryPoints.
+   */
+  data: Prisma.HistoryPointsCreateManyInput | Prisma.HistoryPointsCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * HistoryPoints createManyAndReturn
+ */
+export type HistoryPointsCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many HistoryPoints.
+   */
+  data: Prisma.HistoryPointsCreateManyInput | Prisma.HistoryPointsCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * HistoryPoints update
+ */
+export type HistoryPointsUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a HistoryPoints.
+   */
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateInput, Prisma.HistoryPointsUncheckedUpdateInput&gt;
+  /**
+   * Choose, which HistoryPoints to update.
+   */
+  where: Prisma.HistoryPointsWhereUniqueInput
+}
+
+/**
+ * HistoryPoints updateMany
+ */
+export type HistoryPointsUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update HistoryPoints.
+   */
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateManyMutationInput, Prisma.HistoryPointsUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which HistoryPoints to update
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * Limit how many HistoryPoints to update.
+   */
+  limit?: number
+}
+
+/**
+ * HistoryPoints updateManyAndReturn
+ */
+export type HistoryPointsUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update HistoryPoints.
+   */
+  data: Prisma.XOR&lt;Prisma.HistoryPointsUpdateManyMutationInput, Prisma.HistoryPointsUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which HistoryPoints to update
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * Limit how many HistoryPoints to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * HistoryPoints upsert
+ */
+export type HistoryPointsUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the HistoryPoints to update in case it exists.
+   */
+  where: Prisma.HistoryPointsWhereUniqueInput
+  /**
+   * In case the HistoryPoints found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new HistoryPoints with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.HistoryPointsCreateInput, Prisma.HistoryPointsUncheckedCreateInput&gt;
+  /**
+   * In case the HistoryPoints was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.HistoryPointsUpdateInput, Prisma.HistoryPointsUncheckedUpdateInput&gt;
+}
+
+/**
+ * HistoryPoints delete
+ */
+export type HistoryPointsDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which HistoryPoints to delete.
+   */
+  where: Prisma.HistoryPointsWhereUniqueInput
+}
+
+/**
+ * HistoryPoints deleteMany
+ */
+export type HistoryPointsDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which HistoryPoints to delete
+   */
+  where?: Prisma.HistoryPointsWhereInput
+  /**
+   * Limit how many HistoryPoints to delete.
+   */
+  limit?: number
+}
+
+/**
+ * HistoryPoints.reward
+ */
+export type HistoryPoints$rewardArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Reward
+   */
+  select?: Prisma.RewardSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Reward
+   */
+  omit?: Prisma.RewardOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RewardWhereInput
+}
+
+/**
+ * HistoryPoints.purchase
+ */
+export type HistoryPoints$purchaseArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PurchaseWhereInput
+}
+
+/**
+ * HistoryPoints without action
+ */
+export type HistoryPointsDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the HistoryPoints
+   */
+  select?: Prisma.HistoryPointsSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the HistoryPoints
+   */
+  omit?: Prisma.HistoryPointsOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HistoryPointsInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'HistoryPointsFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

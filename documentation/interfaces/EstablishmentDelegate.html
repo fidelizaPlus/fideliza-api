@@ -1,0 +1,3938 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  EstablishmentDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Establishment.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#fields" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">fields</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#aggregate" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">aggregate</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#count" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">count</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#create" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">create</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#delete" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">delete</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#deleteMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">deleteMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirst" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirst</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirstOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirstOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUnique" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUnique</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUniqueOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUniqueOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#groupBy" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">groupBy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#update" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">update</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#upsert" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">upsert</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.Subset&lt;T | EstablishmentAggregateArgs&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1262"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1262</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a Establishment.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.Subset&lt;T | EstablishmentAggregateArgs&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/Establishment.html" target="_self" >Prisma.PrismaPromise&lt;GetEstablishmentAggregateType&lt;T&gt;&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.Subset&lt;T | EstablishmentCountArgs&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1228"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1228</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of Establishments.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of Establishments
+const count = await prisma.establishment.count({
+  where: {
+    // ... the filter for the Establishments we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.Subset&lt;T | EstablishmentCountArgs&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Establishments to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentCreateArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1061"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1061</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a Establishment.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one Establishment
+const Establishment = await prisma.establishment.create({
+  data: {
+    // ... data to create a Establishment
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentCreateArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a Establishment.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentCreateManyArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1075"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1075</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Establishments.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Establishments
+const establishment = await prisma.establishment.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentCreateManyArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Establishments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1099"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1099</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Establishments and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Establishments
+const establishment = await prisma.establishment.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many Establishments and only return the <code>id</code>
+const establishmentWithIdOnly = await prisma.establishment.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Establishments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/Establishment.html" target="_self" >Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentDeleteArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1113"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1113</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a Establishment.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one Establishment
+const Establishment = await prisma.establishment.delete({
+  where: {
+    // ... filter to delete one Establishment
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentDeleteArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one Establishment.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentDeleteManyArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1144"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1144</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more Establishments.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few Establishments
+const { count } = await prisma.establishment.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentDeleteManyArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Establishments to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentFindFirstArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1013"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1013</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Establishment that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Establishment
+const establishment = await prisma.establishment.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentFindFirstArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Establishment</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1029"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1029</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Establishment that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Establishment
+const establishment = await prisma.establishment.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Establishment</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentFindManyArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1047"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1047</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more Establishments that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all Establishments
+const establishments = await prisma.establishment.findMany()</code></pre></div><p>// Get first 10 Establishments
+const establishments = await prisma.establishment.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const establishmentWithIdOnly = await prisma.establishment.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentFindManyArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/Establishment.html" target="_self" >Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentFindUniqueArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="984"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:984</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one Establishment that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Establishment
+const establishment = await prisma.establishment.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentFindUniqueArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Establishment</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="998"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:998</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one Establishment that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Establishment
+const establishment = await prisma.establishment.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Establishment</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy&lt;T, HasSelectOrTake, OrderByArg, OrderFields, ByFields, ByValid, HavingFields, HavingValid, ByEmpty, InputErrors&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SubsetIntersection&lt;T &amp; EstablishmentGroupByArgs &amp; OrderByArg&gt; &amp; InputErrors</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1282"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1282</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by Establishment.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SubsetIntersection&lt;T &amp; EstablishmentGroupByArgs &amp; OrderByArg&gt; &amp; InputErrors</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentUpdateArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1130"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1130</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one Establishment.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one Establishment
+const establishment = await prisma.establishment.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentUpdateArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one Establishment.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentUpdateManyArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1163"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1163</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Establishments.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Establishments
+const establishment = await prisma.establishment.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentUpdateManyArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1193"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1193</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Establishments and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Establishments
+const establishment = await prisma.establishment.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more Establishments and only return the <code>id</code>
+const establishmentWithIdOnly = await prisma.establishment.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many Establishments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/Establishment.html" target="_self" >Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert&lt;T&gt;(args: <a href="../classes/Establishment.html" target="_self">Prisma.SelectSubset&lt;T | EstablishmentUpsertArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1212"
+                                    class="link-to-prism">generated/prisma/models/Establishment.ts:1212</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one Establishment.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a Establishment
+const establishment = await prisma.establishment.upsert({
+  create: {
+    // ... data to create a Establishment
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the Establishment we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.SelectSubset&lt;T | EstablishmentUpsertArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a Establishment.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:        <code><a href="../classes/Establishment.html" target="_self" >{ types: Prisma.TypeMap[&#x27;model&#x27;][&#x27;Establishment&#x27;]; meta: { name: Establishment } }</a></code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="971" class="link-to-prism">generated/prisma/models/Establishment.ts:971</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="fields"></a>
+                                <span class="name "><b>fields</b>
+                                    <a href="#fields">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>fields:         <code><a href="../interfaces/EstablishmentFieldRefs.html" target="_self" >EstablishmentFieldRefs</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/EstablishmentFieldRefs.html" target="_self" >EstablishmentFieldRefs</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1343" class="link-to-prism">generated/prisma/models/Establishment.ts:1343</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Fields of the Establishment model</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Establishment
+ * 
+ */
+export type EstablishmentModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$EstablishmentPayload&gt;
+
+export type AggregateEstablishment &#x3D; {
+  _count: EstablishmentCountAggregateOutputType | null
+  _min: EstablishmentMinAggregateOutputType | null
+  _max: EstablishmentMaxAggregateOutputType | null
+}
+
+export type EstablishmentMinAggregateOutputType &#x3D; {
+  id: string | null
+  name: string | null
+  type: string | null
+  logo: string | null
+  cnpj: string | null
+  userId: string | null
+}
+
+export type EstablishmentMaxAggregateOutputType &#x3D; {
+  id: string | null
+  name: string | null
+  type: string | null
+  logo: string | null
+  cnpj: string | null
+  userId: string | null
+}
+
+export type EstablishmentCountAggregateOutputType &#x3D; {
+  id: number
+  name: number
+  type: number
+  logo: number
+  cnpj: number
+  userId: number
+  _all: number
+}
+
+
+export type EstablishmentMinAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  type?: true
+  logo?: true
+  cnpj?: true
+  userId?: true
+}
+
+export type EstablishmentMaxAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  type?: true
+  logo?: true
+  cnpj?: true
+  userId?: true
+}
+
+export type EstablishmentCountAggregateInputType &#x3D; {
+  id?: true
+  name?: true
+  type?: true
+  logo?: true
+  cnpj?: true
+  userId?: true
+  _all?: true
+}
+
+export type EstablishmentAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Establishment to aggregate.
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Establishments to fetch.
+   */
+  orderBy?: Prisma.EstablishmentOrderByWithRelationInput | Prisma.EstablishmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.EstablishmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Establishments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Establishments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Establishments
+  **/
+  _count?: true | EstablishmentCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: EstablishmentMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: EstablishmentMaxAggregateInputType
+}
+
+export type GetEstablishmentAggregateType&lt;T extends EstablishmentAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateEstablishment]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateEstablishment[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateEstablishment[P]&gt;
+}
+
+
+
+
+export type EstablishmentGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+  orderBy?: Prisma.EstablishmentOrderByWithAggregationInput | Prisma.EstablishmentOrderByWithAggregationInput[]
+  by: Prisma.EstablishmentScalarFieldEnum[] | Prisma.EstablishmentScalarFieldEnum
+  having?: Prisma.EstablishmentScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: EstablishmentCountAggregateInputType | true
+  _min?: EstablishmentMinAggregateInputType
+  _max?: EstablishmentMaxAggregateInputType
+}
+
+export type EstablishmentGroupByOutputType &#x3D; {
+  id: string
+  name: string
+  type: string
+  logo: string | null
+  cnpj: string
+  userId: string
+  _count: EstablishmentCountAggregateOutputType | null
+  _min: EstablishmentMinAggregateOutputType | null
+  _max: EstablishmentMaxAggregateOutputType | null
+}
+
+export type GetEstablishmentGroupByPayload&lt;T extends EstablishmentGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;EstablishmentGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof EstablishmentGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], EstablishmentGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], EstablishmentGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type EstablishmentWhereInput &#x3D; {
+  AND?: Prisma.EstablishmentWhereInput | Prisma.EstablishmentWhereInput[]
+  OR?: Prisma.EstablishmentWhereInput[]
+  NOT?: Prisma.EstablishmentWhereInput | Prisma.EstablishmentWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Establishment&quot;&gt; | string
+  name?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  type?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  logo?: Prisma.StringNullableFilter&lt;&quot;Establishment&quot;&gt; | string | null
+  cnpj?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  userId?: Prisma.UuidFilter&lt;&quot;Establishment&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  address?: Prisma.XOR&lt;Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput&gt; | null
+  purchases?: Prisma.PurchaseListRelationFilter
+  points?: Prisma.PointListRelationFilter
+  rewards?: Prisma.RewardListRelationFilter
+}
+
+export type EstablishmentOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
+  cnpj?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  address?: Prisma.AddressOrderByWithRelationInput
+  purchases?: Prisma.PurchaseOrderByRelationAggregateInput
+  points?: Prisma.PointOrderByRelationAggregateInput
+  rewards?: Prisma.RewardOrderByRelationAggregateInput
+}
+
+export type EstablishmentWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  cnpj?: string
+  AND?: Prisma.EstablishmentWhereInput | Prisma.EstablishmentWhereInput[]
+  OR?: Prisma.EstablishmentWhereInput[]
+  NOT?: Prisma.EstablishmentWhereInput | Prisma.EstablishmentWhereInput[]
+  name?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  type?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  logo?: Prisma.StringNullableFilter&lt;&quot;Establishment&quot;&gt; | string | null
+  userId?: Prisma.UuidFilter&lt;&quot;Establishment&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  address?: Prisma.XOR&lt;Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput&gt; | null
+  purchases?: Prisma.PurchaseListRelationFilter
+  points?: Prisma.PointListRelationFilter
+  rewards?: Prisma.RewardListRelationFilter
+}, &quot;id&quot; | &quot;cnpj&quot;&gt;
+
+export type EstablishmentOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  logo?: Prisma.SortOrderInput | Prisma.SortOrder
+  cnpj?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  _count?: Prisma.EstablishmentCountOrderByAggregateInput
+  _max?: Prisma.EstablishmentMaxOrderByAggregateInput
+  _min?: Prisma.EstablishmentMinOrderByAggregateInput
+}
+
+export type EstablishmentScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.EstablishmentScalarWhereWithAggregatesInput | Prisma.EstablishmentScalarWhereWithAggregatesInput[]
+  OR?: Prisma.EstablishmentScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.EstablishmentScalarWhereWithAggregatesInput | Prisma.EstablishmentScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string
+  name?: Prisma.StringWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string
+  type?: Prisma.StringWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string
+  logo?: Prisma.StringNullableWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string | null
+  cnpj?: Prisma.StringWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Establishment&quot;&gt; | string
+}
+
+export type EstablishmentCreateInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  user: Prisma.UserCreateNestedOneWithoutEstablishmentsInput
+  address?: Prisma.AddressCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEstablishmentsNestedInput
+  address?: Prisma.AddressUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentCreateManyInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+}
+
+export type EstablishmentUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type EstablishmentUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type EstablishmentListRelationFilter &#x3D; {
+  every?: Prisma.EstablishmentWhereInput
+  some?: Prisma.EstablishmentWhereInput
+  none?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type EstablishmentCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  cnpj?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type EstablishmentMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  cnpj?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type EstablishmentMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  type?: Prisma.SortOrder
+  logo?: Prisma.SortOrder
+  cnpj?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type EstablishmentScalarRelationFilter &#x3D; {
+  is?: Prisma.EstablishmentWhereInput
+  isNot?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt; | Prisma.EstablishmentCreateWithoutUserInput[] | Prisma.EstablishmentUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutUserInput | Prisma.EstablishmentCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.EstablishmentCreateManyUserInputEnvelope
+  connect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+}
+
+export type EstablishmentUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt; | Prisma.EstablishmentCreateWithoutUserInput[] | Prisma.EstablishmentUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutUserInput | Prisma.EstablishmentCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.EstablishmentCreateManyUserInputEnvelope
+  connect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+}
+
+export type EstablishmentUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt; | Prisma.EstablishmentCreateWithoutUserInput[] | Prisma.EstablishmentUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutUserInput | Prisma.EstablishmentCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.EstablishmentUpsertWithWhereUniqueWithoutUserInput | Prisma.EstablishmentUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.EstablishmentCreateManyUserInputEnvelope
+  set?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  disconnect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  delete?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  connect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  update?: Prisma.EstablishmentUpdateWithWhereUniqueWithoutUserInput | Prisma.EstablishmentUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.EstablishmentUpdateManyWithWhereWithoutUserInput | Prisma.EstablishmentUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.EstablishmentScalarWhereInput | Prisma.EstablishmentScalarWhereInput[]
+}
+
+export type EstablishmentUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt; | Prisma.EstablishmentCreateWithoutUserInput[] | Prisma.EstablishmentUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutUserInput | Prisma.EstablishmentCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.EstablishmentUpsertWithWhereUniqueWithoutUserInput | Prisma.EstablishmentUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.EstablishmentCreateManyUserInputEnvelope
+  set?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  disconnect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  delete?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  connect?: Prisma.EstablishmentWhereUniqueInput | Prisma.EstablishmentWhereUniqueInput[]
+  update?: Prisma.EstablishmentUpdateWithWhereUniqueWithoutUserInput | Prisma.EstablishmentUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.EstablishmentUpdateManyWithWhereWithoutUserInput | Prisma.EstablishmentUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.EstablishmentScalarWhereInput | Prisma.EstablishmentScalarWhereInput[]
+}
+
+export type NullableStringFieldUpdateOperationsInput &#x3D; {
+  set?: string | null
+}
+
+export type EstablishmentCreateNestedOneWithoutAddressInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutAddressInput, Prisma.EstablishmentUncheckedCreateWithoutAddressInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutAddressInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+}
+
+export type EstablishmentUpdateOneRequiredWithoutAddressNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutAddressInput, Prisma.EstablishmentUncheckedCreateWithoutAddressInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutAddressInput
+  upsert?: Prisma.EstablishmentUpsertWithoutAddressInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.EstablishmentUpdateToOneWithWhereWithoutAddressInput, Prisma.EstablishmentUpdateWithoutAddressInput&gt;, Prisma.EstablishmentUncheckedUpdateWithoutAddressInput&gt;
+}
+
+export type EstablishmentCreateNestedOneWithoutPurchasesInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPurchasesInput, Prisma.EstablishmentUncheckedCreateWithoutPurchasesInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutPurchasesInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+}
+
+export type EstablishmentUpdateOneRequiredWithoutPurchasesNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPurchasesInput, Prisma.EstablishmentUncheckedCreateWithoutPurchasesInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutPurchasesInput
+  upsert?: Prisma.EstablishmentUpsertWithoutPurchasesInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.EstablishmentUpdateToOneWithWhereWithoutPurchasesInput, Prisma.EstablishmentUpdateWithoutPurchasesInput&gt;, Prisma.EstablishmentUncheckedUpdateWithoutPurchasesInput&gt;
+}
+
+export type EstablishmentCreateNestedOneWithoutPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPointsInput, Prisma.EstablishmentUncheckedCreateWithoutPointsInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutPointsInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+}
+
+export type EstablishmentUpdateOneRequiredWithoutPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPointsInput, Prisma.EstablishmentUncheckedCreateWithoutPointsInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutPointsInput
+  upsert?: Prisma.EstablishmentUpsertWithoutPointsInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.EstablishmentUpdateToOneWithWhereWithoutPointsInput, Prisma.EstablishmentUpdateWithoutPointsInput&gt;, Prisma.EstablishmentUncheckedUpdateWithoutPointsInput&gt;
+}
+
+export type EstablishmentCreateNestedOneWithoutRewardsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutRewardsInput, Prisma.EstablishmentUncheckedCreateWithoutRewardsInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutRewardsInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+}
+
+export type EstablishmentUpdateOneRequiredWithoutRewardsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutRewardsInput, Prisma.EstablishmentUncheckedCreateWithoutRewardsInput&gt;
+  connectOrCreate?: Prisma.EstablishmentCreateOrConnectWithoutRewardsInput
+  upsert?: Prisma.EstablishmentUpsertWithoutRewardsInput
+  connect?: Prisma.EstablishmentWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.EstablishmentUpdateToOneWithWhereWithoutRewardsInput, Prisma.EstablishmentUpdateWithoutRewardsInput&gt;, Prisma.EstablishmentUncheckedUpdateWithoutRewardsInput&gt;
+}
+
+export type EstablishmentCreateWithoutUserInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  address?: Prisma.AddressCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt;
+}
+
+export type EstablishmentCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.EstablishmentCreateManyUserInput | Prisma.EstablishmentCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type EstablishmentUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutUserInput, Prisma.EstablishmentUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutUserInput, Prisma.EstablishmentUncheckedCreateWithoutUserInput&gt;
+}
+
+export type EstablishmentUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutUserInput, Prisma.EstablishmentUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type EstablishmentUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.EstablishmentScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateManyMutationInput, Prisma.EstablishmentUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type EstablishmentScalarWhereInput &#x3D; {
+  AND?: Prisma.EstablishmentScalarWhereInput | Prisma.EstablishmentScalarWhereInput[]
+  OR?: Prisma.EstablishmentScalarWhereInput[]
+  NOT?: Prisma.EstablishmentScalarWhereInput | Prisma.EstablishmentScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Establishment&quot;&gt; | string
+  name?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  type?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  logo?: Prisma.StringNullableFilter&lt;&quot;Establishment&quot;&gt; | string | null
+  cnpj?: Prisma.StringFilter&lt;&quot;Establishment&quot;&gt; | string
+  userId?: Prisma.UuidFilter&lt;&quot;Establishment&quot;&gt; | string
+}
+
+export type EstablishmentCreateWithoutAddressInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  user: Prisma.UserCreateNestedOneWithoutEstablishmentsInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateWithoutAddressInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentCreateOrConnectWithoutAddressInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutAddressInput, Prisma.EstablishmentUncheckedCreateWithoutAddressInput&gt;
+}
+
+export type EstablishmentUpsertWithoutAddressInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutAddressInput, Prisma.EstablishmentUncheckedUpdateWithoutAddressInput&gt;
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutAddressInput, Prisma.EstablishmentUncheckedCreateWithoutAddressInput&gt;
+  where?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentUpdateToOneWithWhereWithoutAddressInput &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutAddressInput, Prisma.EstablishmentUncheckedUpdateWithoutAddressInput&gt;
+}
+
+export type EstablishmentUpdateWithoutAddressInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEstablishmentsNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateWithoutAddressInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentCreateWithoutPurchasesInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  user: Prisma.UserCreateNestedOneWithoutEstablishmentsInput
+  address?: Prisma.AddressCreateNestedOneWithoutEstablishmentInput
+  points?: Prisma.PointCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateWithoutPurchasesInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutEstablishmentInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentCreateOrConnectWithoutPurchasesInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPurchasesInput, Prisma.EstablishmentUncheckedCreateWithoutPurchasesInput&gt;
+}
+
+export type EstablishmentUpsertWithoutPurchasesInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutPurchasesInput, Prisma.EstablishmentUncheckedUpdateWithoutPurchasesInput&gt;
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPurchasesInput, Prisma.EstablishmentUncheckedCreateWithoutPurchasesInput&gt;
+  where?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentUpdateToOneWithWhereWithoutPurchasesInput &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutPurchasesInput, Prisma.EstablishmentUncheckedUpdateWithoutPurchasesInput&gt;
+}
+
+export type EstablishmentUpdateWithoutPurchasesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEstablishmentsNestedInput
+  address?: Prisma.AddressUpdateOneWithoutEstablishmentNestedInput
+  points?: Prisma.PointUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateWithoutPurchasesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutEstablishmentNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentCreateWithoutPointsInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  user: Prisma.UserCreateNestedOneWithoutEstablishmentsInput
+  address?: Prisma.AddressCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateWithoutPointsInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput
+  rewards?: Prisma.RewardUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentCreateOrConnectWithoutPointsInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPointsInput, Prisma.EstablishmentUncheckedCreateWithoutPointsInput&gt;
+}
+
+export type EstablishmentUpsertWithoutPointsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutPointsInput, Prisma.EstablishmentUncheckedUpdateWithoutPointsInput&gt;
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutPointsInput, Prisma.EstablishmentUncheckedCreateWithoutPointsInput&gt;
+  where?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentUpdateToOneWithWhereWithoutPointsInput &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutPointsInput, Prisma.EstablishmentUncheckedUpdateWithoutPointsInput&gt;
+}
+
+export type EstablishmentUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEstablishmentsNestedInput
+  address?: Prisma.AddressUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentCreateWithoutRewardsInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  user: Prisma.UserCreateNestedOneWithoutEstablishmentsInput
+  address?: Prisma.AddressCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentUncheckedCreateWithoutRewardsInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+  userId: string
+  address?: Prisma.AddressUncheckedCreateNestedOneWithoutEstablishmentInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutEstablishmentInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutEstablishmentInput
+}
+
+export type EstablishmentCreateOrConnectWithoutRewardsInput &#x3D; {
+  where: Prisma.EstablishmentWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutRewardsInput, Prisma.EstablishmentUncheckedCreateWithoutRewardsInput&gt;
+}
+
+export type EstablishmentUpsertWithoutRewardsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutRewardsInput, Prisma.EstablishmentUncheckedUpdateWithoutRewardsInput&gt;
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateWithoutRewardsInput, Prisma.EstablishmentUncheckedCreateWithoutRewardsInput&gt;
+  where?: Prisma.EstablishmentWhereInput
+}
+
+export type EstablishmentUpdateToOneWithWhereWithoutRewardsInput &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateWithoutRewardsInput, Prisma.EstablishmentUncheckedUpdateWithoutRewardsInput&gt;
+}
+
+export type EstablishmentUpdateWithoutRewardsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  user?: Prisma.UserUpdateOneRequiredWithoutEstablishmentsNestedInput
+  address?: Prisma.AddressUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateWithoutRewardsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentCreateManyUserInput &#x3D; {
+  id?: string
+  name: string
+  type: string
+  logo?: string | null
+  cnpj: string
+}
+
+export type EstablishmentUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.AddressUncheckedUpdateOneWithoutEstablishmentNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutEstablishmentNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutEstablishmentNestedInput
+  rewards?: Prisma.RewardUncheckedUpdateManyWithoutEstablishmentNestedInput
+}
+
+export type EstablishmentUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnpj?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+/**
+ * Count Type EstablishmentCountOutputType
+ */
+
+export type EstablishmentCountOutputType &#x3D; {
+  purchases: number
+  points: number
+  rewards: number
+}
+
+export type EstablishmentCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  purchases?: boolean | EstablishmentCountOutputTypeCountPurchasesArgs
+  points?: boolean | EstablishmentCountOutputTypeCountPointsArgs
+  rewards?: boolean | EstablishmentCountOutputTypeCountRewardsArgs
+}
+
+/**
+ * EstablishmentCountOutputType without action
+ */
+export type EstablishmentCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the EstablishmentCountOutputType
+   */
+  select?: Prisma.EstablishmentCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * EstablishmentCountOutputType without action
+ */
+export type EstablishmentCountOutputTypeCountPurchasesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PurchaseWhereInput
+}
+
+/**
+ * EstablishmentCountOutputType without action
+ */
+export type EstablishmentCountOutputTypeCountPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PointWhereInput
+}
+
+/**
+ * EstablishmentCountOutputType without action
+ */
+export type EstablishmentCountOutputTypeCountRewardsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RewardWhereInput
+}
+
+
+export type EstablishmentSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  type?: boolean
+  logo?: boolean
+  cnpj?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  address?: boolean | Prisma.Establishment$addressArgs&lt;ExtArgs&gt;
+  purchases?: boolean | Prisma.Establishment$purchasesArgs&lt;ExtArgs&gt;
+  points?: boolean | Prisma.Establishment$pointsArgs&lt;ExtArgs&gt;
+  rewards?: boolean | Prisma.Establishment$rewardsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.EstablishmentCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;establishment&quot;]&gt;
+
+export type EstablishmentSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  type?: boolean
+  logo?: boolean
+  cnpj?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;establishment&quot;]&gt;
+
+export type EstablishmentSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  name?: boolean
+  type?: boolean
+  logo?: boolean
+  cnpj?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;establishment&quot;]&gt;
+
+export type EstablishmentSelectScalar &#x3D; {
+  id?: boolean
+  name?: boolean
+  type?: boolean
+  logo?: boolean
+  cnpj?: boolean
+  userId?: boolean
+}
+
+export type EstablishmentOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;name&quot; | &quot;type&quot; | &quot;logo&quot; | &quot;cnpj&quot; | &quot;userId&quot;, ExtArgs[&quot;result&quot;][&quot;establishment&quot;]&gt;
+export type EstablishmentInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  address?: boolean | Prisma.Establishment$addressArgs&lt;ExtArgs&gt;
+  purchases?: boolean | Prisma.Establishment$purchasesArgs&lt;ExtArgs&gt;
+  points?: boolean | Prisma.Establishment$pointsArgs&lt;ExtArgs&gt;
+  rewards?: boolean | Prisma.Establishment$rewardsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.EstablishmentCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type EstablishmentIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type EstablishmentIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $EstablishmentPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Establishment&quot;
+  objects: {
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    address: Prisma.$AddressPayload&lt;ExtArgs&gt; | null
+    purchases: Prisma.$PurchasePayload&lt;ExtArgs&gt;[]
+    points: Prisma.$PointPayload&lt;ExtArgs&gt;[]
+    rewards: Prisma.$RewardPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    name: string
+    type: string
+    logo: string | null
+    cnpj: string
+    userId: string
+  }, ExtArgs[&quot;result&quot;][&quot;establishment&quot;]&gt;
+  composites: {}
+}
+
+export type EstablishmentGetPayload&lt;S extends boolean | null | undefined | EstablishmentDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload, S&gt;
+
+export type EstablishmentCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;EstablishmentFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: EstablishmentCountAggregateInputType | true
+  }
+
+export interface EstablishmentDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Establishment&#x27;], meta: { name: &#x27;Establishment&#x27; } }
+  /**
+   * Find zero or one Establishment that matches the filter.
+   * @param {EstablishmentFindUniqueArgs} args - Arguments to find a Establishment
+   * @example
+   * // Get one Establishment
+   * const establishment &#x3D; await prisma.establishment.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends EstablishmentFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Establishment that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {EstablishmentFindUniqueOrThrowArgs} args - Arguments to find a Establishment
+   * @example
+   * // Get one Establishment
+   * const establishment &#x3D; await prisma.establishment.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends EstablishmentFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Establishment that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentFindFirstArgs} args - Arguments to find a Establishment
+   * @example
+   * // Get one Establishment
+   * const establishment &#x3D; await prisma.establishment.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends EstablishmentFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Establishment that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentFindFirstOrThrowArgs} args - Arguments to find a Establishment
+   * @example
+   * // Get one Establishment
+   * const establishment &#x3D; await prisma.establishment.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends EstablishmentFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Establishments that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Establishments
+   * const establishments &#x3D; await prisma.establishment.findMany()
+   * 
+   * // Get first 10 Establishments
+   * const establishments &#x3D; await prisma.establishment.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const establishmentWithIdOnly &#x3D; await prisma.establishment.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends EstablishmentFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Establishment.
+   * @param {EstablishmentCreateArgs} args - Arguments to create a Establishment.
+   * @example
+   * // Create one Establishment
+   * const Establishment &#x3D; await prisma.establishment.create({
+   *   data: {
+   *     // ... data to create a Establishment
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends EstablishmentCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Establishments.
+   * @param {EstablishmentCreateManyArgs} args - Arguments to create many Establishments.
+   * @example
+   * // Create many Establishments
+   * const establishment &#x3D; await prisma.establishment.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends EstablishmentCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Establishments and returns the data saved in the database.
+   * @param {EstablishmentCreateManyAndReturnArgs} args - Arguments to create many Establishments.
+   * @example
+   * // Create many Establishments
+   * const establishment &#x3D; await prisma.establishment.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Establishments and only return the &#x60;id&#x60;
+   * const establishmentWithIdOnly &#x3D; await prisma.establishment.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends EstablishmentCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Establishment.
+   * @param {EstablishmentDeleteArgs} args - Arguments to delete one Establishment.
+   * @example
+   * // Delete one Establishment
+   * const Establishment &#x3D; await prisma.establishment.delete({
+   *   where: {
+   *     // ... filter to delete one Establishment
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends EstablishmentDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Establishment.
+   * @param {EstablishmentUpdateArgs} args - Arguments to update one Establishment.
+   * @example
+   * // Update one Establishment
+   * const establishment &#x3D; await prisma.establishment.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends EstablishmentUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Establishments.
+   * @param {EstablishmentDeleteManyArgs} args - Arguments to filter Establishments to delete.
+   * @example
+   * // Delete a few Establishments
+   * const { count } &#x3D; await prisma.establishment.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends EstablishmentDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, EstablishmentDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Establishments.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Establishments
+   * const establishment &#x3D; await prisma.establishment.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends EstablishmentUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Establishments and returns the data updated in the database.
+   * @param {EstablishmentUpdateManyAndReturnArgs} args - Arguments to update many Establishments.
+   * @example
+   * // Update many Establishments
+   * const establishment &#x3D; await prisma.establishment.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Establishments and only return the &#x60;id&#x60;
+   * const establishmentWithIdOnly &#x3D; await prisma.establishment.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends EstablishmentUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Establishment.
+   * @param {EstablishmentUpsertArgs} args - Arguments to update or create a Establishment.
+   * @example
+   * // Update or create a Establishment
+   * const establishment &#x3D; await prisma.establishment.upsert({
+   *   create: {
+   *     // ... data to create a Establishment
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Establishment we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends EstablishmentUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, EstablishmentUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Establishments.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentCountArgs} args - Arguments to filter Establishments to count.
+   * @example
+   * // Count the number of Establishments
+   * const count &#x3D; await prisma.establishment.count({
+   *   where: {
+   *     // ... the filter for the Establishments we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends EstablishmentCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, EstablishmentCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], EstablishmentCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Establishment.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends EstablishmentAggregateArgs&gt;(args: Prisma.Subset&lt;T, EstablishmentAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetEstablishmentAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Establishment.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {EstablishmentGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends EstablishmentGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: EstablishmentGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: EstablishmentGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, EstablishmentGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetEstablishmentGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Establishment model
+ */
+readonly fields: EstablishmentFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Establishment.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__EstablishmentClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  address&lt;T extends Prisma.Establishment$addressArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Establishment$addressArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+  purchases&lt;T extends Prisma.Establishment$purchasesArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Establishment$purchasesArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  points&lt;T extends Prisma.Establishment$pointsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Establishment$pointsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  rewards&lt;T extends Prisma.Establishment$rewardsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.Establishment$rewardsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Establishment model
+ */
+export interface EstablishmentFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+  readonly type: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+  readonly logo: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+  readonly cnpj: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;Establishment&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Establishment findUnique
+ */
+export type EstablishmentFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Establishment to fetch.
+   */
+  where: Prisma.EstablishmentWhereUniqueInput
+}
+
+/**
+ * Establishment findUniqueOrThrow
+ */
+export type EstablishmentFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Establishment to fetch.
+   */
+  where: Prisma.EstablishmentWhereUniqueInput
+}
+
+/**
+ * Establishment findFirst
+ */
+export type EstablishmentFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Establishment to fetch.
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Establishments to fetch.
+   */
+  orderBy?: Prisma.EstablishmentOrderByWithRelationInput | Prisma.EstablishmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Establishments.
+   */
+  cursor?: Prisma.EstablishmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Establishments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Establishments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Establishments.
+   */
+  distinct?: Prisma.EstablishmentScalarFieldEnum | Prisma.EstablishmentScalarFieldEnum[]
+}
+
+/**
+ * Establishment findFirstOrThrow
+ */
+export type EstablishmentFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Establishment to fetch.
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Establishments to fetch.
+   */
+  orderBy?: Prisma.EstablishmentOrderByWithRelationInput | Prisma.EstablishmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Establishments.
+   */
+  cursor?: Prisma.EstablishmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Establishments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Establishments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Establishments.
+   */
+  distinct?: Prisma.EstablishmentScalarFieldEnum | Prisma.EstablishmentScalarFieldEnum[]
+}
+
+/**
+ * Establishment findMany
+ */
+export type EstablishmentFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Establishments to fetch.
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Establishments to fetch.
+   */
+  orderBy?: Prisma.EstablishmentOrderByWithRelationInput | Prisma.EstablishmentOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Establishments.
+   */
+  cursor?: Prisma.EstablishmentWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Establishments from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Establishments.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Establishments.
+   */
+  distinct?: Prisma.EstablishmentScalarFieldEnum | Prisma.EstablishmentScalarFieldEnum[]
+}
+
+/**
+ * Establishment create
+ */
+export type EstablishmentCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Establishment.
+   */
+  data: Prisma.XOR&lt;Prisma.EstablishmentCreateInput, Prisma.EstablishmentUncheckedCreateInput&gt;
+}
+
+/**
+ * Establishment createMany
+ */
+export type EstablishmentCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Establishments.
+   */
+  data: Prisma.EstablishmentCreateManyInput | Prisma.EstablishmentCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Establishment createManyAndReturn
+ */
+export type EstablishmentCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Establishments.
+   */
+  data: Prisma.EstablishmentCreateManyInput | Prisma.EstablishmentCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Establishment update
+ */
+export type EstablishmentUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Establishment.
+   */
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateInput, Prisma.EstablishmentUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Establishment to update.
+   */
+  where: Prisma.EstablishmentWhereUniqueInput
+}
+
+/**
+ * Establishment updateMany
+ */
+export type EstablishmentUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Establishments.
+   */
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateManyMutationInput, Prisma.EstablishmentUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Establishments to update
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * Limit how many Establishments to update.
+   */
+  limit?: number
+}
+
+/**
+ * Establishment updateManyAndReturn
+ */
+export type EstablishmentUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Establishments.
+   */
+  data: Prisma.XOR&lt;Prisma.EstablishmentUpdateManyMutationInput, Prisma.EstablishmentUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Establishments to update
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * Limit how many Establishments to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Establishment upsert
+ */
+export type EstablishmentUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Establishment to update in case it exists.
+   */
+  where: Prisma.EstablishmentWhereUniqueInput
+  /**
+   * In case the Establishment found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Establishment with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.EstablishmentCreateInput, Prisma.EstablishmentUncheckedCreateInput&gt;
+  /**
+   * In case the Establishment was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.EstablishmentUpdateInput, Prisma.EstablishmentUncheckedUpdateInput&gt;
+}
+
+/**
+ * Establishment delete
+ */
+export type EstablishmentDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Establishment to delete.
+   */
+  where: Prisma.EstablishmentWhereUniqueInput
+}
+
+/**
+ * Establishment deleteMany
+ */
+export type EstablishmentDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Establishments to delete
+   */
+  where?: Prisma.EstablishmentWhereInput
+  /**
+   * Limit how many Establishments to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Establishment.address
+ */
+export type Establishment$addressArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.AddressWhereInput
+}
+
+/**
+ * Establishment.purchases
+ */
+export type Establishment$purchasesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PurchaseWhereInput
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * Establishment.points
+ */
+export type Establishment$pointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PointWhereInput
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  cursor?: Prisma.PointWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PointScalarFieldEnum | Prisma.PointScalarFieldEnum[]
+}
+
+/**
+ * Establishment.rewards
+ */
+export type Establishment$rewardsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Reward
+   */
+  select?: Prisma.RewardSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Reward
+   */
+  omit?: Prisma.RewardOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RewardWhereInput
+  orderBy?: Prisma.RewardOrderByWithRelationInput | Prisma.RewardOrderByWithRelationInput[]
+  cursor?: Prisma.RewardWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RewardScalarFieldEnum | Prisma.RewardScalarFieldEnum[]
+}
+
+/**
+ * Establishment without action
+ */
+export type EstablishmentDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'EstablishmentDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
