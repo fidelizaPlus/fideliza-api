@@ -21,7 +21,7 @@ describe('Delete campaign test', () => {
     sut = new DeleteCampaignService(campaignRepository, userRepository);
   });
 
-  it('should delete a campaign', async () => {
+  it('should hard-delete a campaign if draft', async () => {
     const manager = await userRepository.createUser({
       name: 'John Doe',
       email: 'johndoe@gmail.com',
@@ -40,6 +40,52 @@ describe('Delete campaign test', () => {
 
     await sut.campaignDelete(campaign.id, manager.id);
     expect(campaignRepository.items).toHaveLength(0);
+  });
+
+  it('should soft-delete a campaign if is not draft', async () => {
+    const manager = await userRepository.createUser({
+      name: 'John Doe',
+      email: 'johndoe@gmail.com',
+      authUserId: randomUUID(),
+      role: Role.MANAGER,
+    });
+
+    const campaign = await campaignRepository.createCampaign({
+      managerId: manager.id,
+      title: 'Summer campaign',
+      description: 'Promotional summer campaign',
+      status: Status.ACTIVE,
+      startDate: daysFromNow(1),
+      endDate: daysFromNow(7),
+    });
+
+    await sut.campaignDelete(campaign.id, manager.id);
+    expect(campaignRepository.items).toHaveLength(1);
+    expect(campaignRepository.items[0].deletedAt).toBeInstanceOf(Date);
+  });
+
+  it('should throw CampaignNotFound when deleting an already soft-deleted campaign', async () => {
+    const manager = await userRepository.createUser({
+      name: 'John Doe',
+      email: 'johndoe@gmail.com',
+      authUserId: randomUUID(),
+      role: Role.MANAGER,
+    });
+
+    const campaign = await campaignRepository.createCampaign({
+      managerId: manager.id,
+      title: 'Summer campaign',
+      description: 'Promotional summer campaign',
+      status: Status.ACTIVE,
+      startDate: daysFromNow(1),
+      endDate: daysFromNow(7),
+    });
+
+    await sut.campaignDelete(campaign.id, manager.id);
+
+    await expect(sut.campaignDelete(campaign.id, manager.id)).rejects.toBeInstanceOf(
+      CampaignNotFound,
+    );
   });
 
   it('should not delete a campaign if manager does not exist', async () => {

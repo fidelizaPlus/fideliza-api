@@ -4,6 +4,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { UserNotFound } from '../Error/user-not-found';
 import { AUTH_PROVIDER } from '@/users/domain/interface/authProvider';
 import type { IAuthProvider } from '@/users/domain/interface/authProvider';
+import { EmailAlreadyExists } from '../Error/email-already-exists';
 
 @Injectable()
 export class UpdateUsersService {
@@ -21,10 +22,14 @@ export class UpdateUsersService {
     if (!user) throw new UserNotFound();
 
     const userName = data.name ?? user.name;
-    const userEmail = data.email ?? user.email;
+    const userEmail = data.email?.trim().toLowerCase() ?? user.email;
 
-    if (data.email && data.email !== user.email) {
-      await this.authProvider.changeEmail(user.authUserId, data.email);
+    if (data.email && userEmail !== user.email) {
+      const emailUser = await this.userRepository.findUserByEmail(userEmail);
+
+      if (emailUser) throw new EmailAlreadyExists();
+
+      await this.authProvider.changeEmail(user.authUserId, userEmail);
 
       try {
         return await this.userRepository.updateUser({

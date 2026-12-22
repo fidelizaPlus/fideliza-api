@@ -122,6 +122,7 @@ export class CampaignRepository implements ICampaignRepository {
       where: {
         id,
         status: 'ACTIVE',
+        deletedAt: null,
         endDate: {
           lte: now,
           equals: campaign.endDate,

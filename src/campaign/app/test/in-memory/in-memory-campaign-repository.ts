@@ -57,7 +57,11 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
 
   async findScheduledCampaignsReadyToActivate(now: Date): Promise<Campaign[]> {
     const campaigns = this.items.filter(
-      (item) => item.status === Status.SCHEDULED && item.endDate > now && item.startDate <= now,
+      (item) =>
+        item.status === Status.SCHEDULED &&
+        item.endDate > now &&
+        item.startDate <= now &&
+        !item.deletedAt,
     );
 
     return campaigns;

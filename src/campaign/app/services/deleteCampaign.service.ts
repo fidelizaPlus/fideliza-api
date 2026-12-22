@@ -7,6 +7,7 @@ import { NotManager } from '../Error/not-manager';
 import { Role } from '@/users/domain/enum/user.enum';
 import { CampaignNotFound } from '../Error/campaign-not-found';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
+import { Status } from '@/campaign/domain/enum/status.enum';
 
 @Injectable()
 export class DeleteCampaignService {
@@ -29,6 +30,11 @@ export class DeleteCampaignService {
     if (!campaign) throw new CampaignNotFound();
     if (campaign.managerId !== manager.id) throw new NotCampaignOwner();
 
-    await this.campaignRepository.deleteCampaign(campaign.id);
+    if (campaign.status === Status.DRAFT) {
+      await this.campaignRepository.deleteCampaign(campaign.id);
+      return;
+    }
+
+    await this.campaignRepository.softDeleteCampaign(campaign.id);
   }
 }
