@@ -16,7 +16,10 @@
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "docs:serve": "compodoc -p tsconfig.compodoc.json -s",
+    "docs:build": "compodoc -p tsconfig.compodoc.json",
+    "docs:watch": "compodoc -p tsconfig.compodoc.json -s -w"
   },
   "dependencies": {
     "@nestjs/axios": "^4.0.1",
@@ -24,8 +27,10 @@
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.0.1",
     "@nestjs/platform-express": "^11.0.1",
+    "@nestjs/schedule": "^12.0.1",
     "@nestjs/swagger": "^11.4.7",
     "@nestjs/terminus": "^11.1.1",
+    "@nestjs/throttler": "^6.8.0",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@supabase/supabase-js": "^2.112.3",
@@ -40,6 +45,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@compodoc/compodoc": "^2.0.0",
     "@eslint/eslintrc": "^3.2.0",
     "@eslint/js": "^9.18.0",
     "@nestjs/cli": "^11.0.0",

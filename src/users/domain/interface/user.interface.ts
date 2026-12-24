@@ -1,6 +1,7 @@
 import type { User } from '../entity/user.entity';
 import type { Role } from '../enum/user.enum';
 
+/** Dados necessários para criar um usuário no repositório local. */
 export interface CreateUserData {
   name: string;
   email: string;
@@ -8,6 +9,7 @@ export interface CreateUserData {
   role: Role;
 }
 
+/** Porta de persistência de usuários, injetada via USER_REPOSITORY. */
 export interface IUserRepository {
   createUser(data: CreateUserData): Promise<User>;
   findUserById(id: string): Promise<User | null>;

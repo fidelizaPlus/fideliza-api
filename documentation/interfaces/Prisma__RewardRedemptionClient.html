@@ -1,0 +1,2330 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__RewardRedemptionClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/RewardRedemption.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for RewardRedemption.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#catch" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">catch</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#finally" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">finally</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#reward" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">reward</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#then" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">then</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#user" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">user</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch&lt;TResult&gt;(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1107"
+                                    class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1107</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1114"
+                                    class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1114</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reward"></a>
+                    <span class="name">
+                        <span ><b>reward</b></span>
+                        <a href="#reward"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>reward&lt;T&gt;(args?: Prisma.Subset<T | Prisma.RewardDefaultArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1093"
+                                    class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1093</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__RewardClient.html" target="_self" >Prisma.Prisma__RewardClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then&lt;TResult1, TResult2&gt;(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1101"
+                                    class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1101</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="user"></a>
+                    <span class="name">
+                        <span ><b>user</b></span>
+                        <a href="#user"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>user&lt;T&gt;(args?: <a href="../classes/User.html" target="_self">Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1094"
+                                    class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1094</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/User.html" target="_self" >Prisma.Subset&lt;T | Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__UserClient.html" target="_self" >Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+
+
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1092" class="link-to-prism">generated/prisma/models/RewardRedemption.ts:1092</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model RewardRedemption
+ * 
+ */
+export type RewardRedemptionModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$RewardRedemptionPayload&gt;
+
+export type AggregateRewardRedemption &#x3D; {
+  _count: RewardRedemptionCountAggregateOutputType | null
+  _min: RewardRedemptionMinAggregateOutputType | null
+  _max: RewardRedemptionMaxAggregateOutputType | null
+}
+
+export type RewardRedemptionMinAggregateOutputType &#x3D; {
+  id: string | null
+  code: string | null
+  status: string | null
+  createdAt: Date | null
+  usedAt: Date | null
+  rewardId: string | null
+  userId: string | null
+}
+
+export type RewardRedemptionMaxAggregateOutputType &#x3D; {
+  id: string | null
+  code: string | null
+  status: string | null
+  createdAt: Date | null
+  usedAt: Date | null
+  rewardId: string | null
+  userId: string | null
+}
+
+export type RewardRedemptionCountAggregateOutputType &#x3D; {
+  id: number
+  code: number
+  status: number
+  createdAt: number
+  usedAt: number
+  rewardId: number
+  userId: number
+  _all: number
+}
+
+
+export type RewardRedemptionMinAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  status?: true
+  createdAt?: true
+  usedAt?: true
+  rewardId?: true
+  userId?: true
+}
+
+export type RewardRedemptionMaxAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  status?: true
+  createdAt?: true
+  usedAt?: true
+  rewardId?: true
+  userId?: true
+}
+
+export type RewardRedemptionCountAggregateInputType &#x3D; {
+  id?: true
+  code?: true
+  status?: true
+  createdAt?: true
+  usedAt?: true
+  rewardId?: true
+  userId?: true
+  _all?: true
+}
+
+export type RewardRedemptionAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which RewardRedemption to aggregate.
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RewardRedemptions to fetch.
+   */
+  orderBy?: Prisma.RewardRedemptionOrderByWithRelationInput | Prisma.RewardRedemptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.RewardRedemptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RewardRedemptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RewardRedemptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned RewardRedemptions
+  **/
+  _count?: true | RewardRedemptionCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: RewardRedemptionMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: RewardRedemptionMaxAggregateInputType
+}
+
+export type GetRewardRedemptionAggregateType&lt;T extends RewardRedemptionAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateRewardRedemption]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateRewardRedemption[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateRewardRedemption[P]&gt;
+}
+
+
+
+
+export type RewardRedemptionGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RewardRedemptionWhereInput
+  orderBy?: Prisma.RewardRedemptionOrderByWithAggregationInput | Prisma.RewardRedemptionOrderByWithAggregationInput[]
+  by: Prisma.RewardRedemptionScalarFieldEnum[] | Prisma.RewardRedemptionScalarFieldEnum
+  having?: Prisma.RewardRedemptionScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: RewardRedemptionCountAggregateInputType | true
+  _min?: RewardRedemptionMinAggregateInputType
+  _max?: RewardRedemptionMaxAggregateInputType
+}
+
+export type RewardRedemptionGroupByOutputType &#x3D; {
+  id: string
+  code: string
+  status: string
+  createdAt: Date
+  usedAt: Date | null
+  rewardId: string
+  userId: string
+  _count: RewardRedemptionCountAggregateOutputType | null
+  _min: RewardRedemptionMinAggregateOutputType | null
+  _max: RewardRedemptionMaxAggregateOutputType | null
+}
+
+export type GetRewardRedemptionGroupByPayload&lt;T extends RewardRedemptionGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;RewardRedemptionGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof RewardRedemptionGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], RewardRedemptionGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], RewardRedemptionGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type RewardRedemptionWhereInput &#x3D; {
+  AND?: Prisma.RewardRedemptionWhereInput | Prisma.RewardRedemptionWhereInput[]
+  OR?: Prisma.RewardRedemptionWhereInput[]
+  NOT?: Prisma.RewardRedemptionWhereInput | Prisma.RewardRedemptionWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  code?: Prisma.StringFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  status?: Prisma.StringFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string | null
+  rewardId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  userId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  reward?: Prisma.XOR&lt;Prisma.RewardScalarRelationFilter, Prisma.RewardWhereInput&gt;
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+}
+
+export type RewardRedemptionOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  reward?: Prisma.RewardOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
+}
+
+export type RewardRedemptionWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  code?: string
+  AND?: Prisma.RewardRedemptionWhereInput | Prisma.RewardRedemptionWhereInput[]
+  OR?: Prisma.RewardRedemptionWhereInput[]
+  NOT?: Prisma.RewardRedemptionWhereInput | Prisma.RewardRedemptionWhereInput[]
+  status?: Prisma.StringFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string | null
+  rewardId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  userId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  reward?: Prisma.XOR&lt;Prisma.RewardScalarRelationFilter, Prisma.RewardWhereInput&gt;
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+}, &quot;id&quot; | &quot;code&quot;&gt;
+
+export type RewardRedemptionOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  _count?: Prisma.RewardRedemptionCountOrderByAggregateInput
+  _max?: Prisma.RewardRedemptionMaxOrderByAggregateInput
+  _min?: Prisma.RewardRedemptionMinOrderByAggregateInput
+}
+
+export type RewardRedemptionScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.RewardRedemptionScalarWhereWithAggregatesInput | Prisma.RewardRedemptionScalarWhereWithAggregatesInput[]
+  OR?: Prisma.RewardRedemptionScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.RewardRedemptionScalarWhereWithAggregatesInput | Prisma.RewardRedemptionScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  code?: Prisma.StringWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  status?: Prisma.StringWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string
+  usedAt?: Prisma.DateTimeNullableWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string | null
+  rewardId?: Prisma.UuidWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+}
+
+export type RewardRedemptionCreateInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  reward: Prisma.RewardCreateNestedOneWithoutRewardRedemptionsInput
+  user: Prisma.UserCreateNestedOneWithoutRewardRedemptionsInput
+}
+
+export type RewardRedemptionUncheckedCreateInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  rewardId: string
+  userId: string
+}
+
+export type RewardRedemptionUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reward?: Prisma.RewardUpdateOneRequiredWithoutRewardRedemptionsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutRewardRedemptionsNestedInput
+}
+
+export type RewardRedemptionUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type RewardRedemptionCreateManyInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  rewardId: string
+  userId: string
+}
+
+export type RewardRedemptionUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type RewardRedemptionUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type RewardRedemptionListRelationFilter &#x3D; {
+  every?: Prisma.RewardRedemptionWhereInput
+  some?: Prisma.RewardRedemptionWhereInput
+  none?: Prisma.RewardRedemptionWhereInput
+}
+
+export type RewardRedemptionOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type RewardRedemptionCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type RewardRedemptionMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type RewardRedemptionMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  code?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  usedAt?: Prisma.SortOrder
+  rewardId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+}
+
+export type RewardRedemptionCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt; | Prisma.RewardRedemptionCreateWithoutUserInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutUserInput | Prisma.RewardRedemptionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyUserInputEnvelope
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+}
+
+export type RewardRedemptionUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt; | Prisma.RewardRedemptionCreateWithoutUserInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutUserInput | Prisma.RewardRedemptionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyUserInputEnvelope
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+}
+
+export type RewardRedemptionUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt; | Prisma.RewardRedemptionCreateWithoutUserInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutUserInput | Prisma.RewardRedemptionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutUserInput | Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyUserInputEnvelope
+  set?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  disconnect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  delete?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  update?: Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutUserInput | Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.RewardRedemptionUpdateManyWithWhereWithoutUserInput | Prisma.RewardRedemptionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+}
+
+export type RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt; | Prisma.RewardRedemptionCreateWithoutUserInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutUserInput | Prisma.RewardRedemptionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutUserInput | Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyUserInputEnvelope
+  set?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  disconnect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  delete?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  update?: Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutUserInput | Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.RewardRedemptionUpdateManyWithWhereWithoutUserInput | Prisma.RewardRedemptionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+}
+
+export type RewardRedemptionCreateNestedManyWithoutRewardInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt; | Prisma.RewardRedemptionCreateWithoutRewardInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput | Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyRewardInputEnvelope
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+}
+
+export type RewardRedemptionUncheckedCreateNestedManyWithoutRewardInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt; | Prisma.RewardRedemptionCreateWithoutRewardInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput | Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyRewardInputEnvelope
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+}
+
+export type RewardRedemptionUpdateManyWithoutRewardNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt; | Prisma.RewardRedemptionCreateWithoutRewardInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput | Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput[]
+  upsert?: Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutRewardInput | Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutRewardInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyRewardInputEnvelope
+  set?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  disconnect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  delete?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  update?: Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutRewardInput | Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutRewardInput[]
+  updateMany?: Prisma.RewardRedemptionUpdateManyWithWhereWithoutRewardInput | Prisma.RewardRedemptionUpdateManyWithWhereWithoutRewardInput[]
+  deleteMany?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+}
+
+export type RewardRedemptionUncheckedUpdateManyWithoutRewardNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt; | Prisma.RewardRedemptionCreateWithoutRewardInput[] | Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput[]
+  connectOrCreate?: Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput | Prisma.RewardRedemptionCreateOrConnectWithoutRewardInput[]
+  upsert?: Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutRewardInput | Prisma.RewardRedemptionUpsertWithWhereUniqueWithoutRewardInput[]
+  createMany?: Prisma.RewardRedemptionCreateManyRewardInputEnvelope
+  set?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  disconnect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  delete?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  connect?: Prisma.RewardRedemptionWhereUniqueInput | Prisma.RewardRedemptionWhereUniqueInput[]
+  update?: Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutRewardInput | Prisma.RewardRedemptionUpdateWithWhereUniqueWithoutRewardInput[]
+  updateMany?: Prisma.RewardRedemptionUpdateManyWithWhereWithoutRewardInput | Prisma.RewardRedemptionUpdateManyWithWhereWithoutRewardInput[]
+  deleteMany?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+}
+
+export type RewardRedemptionCreateWithoutUserInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  reward: Prisma.RewardCreateNestedOneWithoutRewardRedemptionsInput
+}
+
+export type RewardRedemptionUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  rewardId: string
+}
+
+export type RewardRedemptionCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt;
+}
+
+export type RewardRedemptionCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.RewardRedemptionCreateManyUserInput | Prisma.RewardRedemptionCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type RewardRedemptionUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateWithoutUserInput, Prisma.RewardRedemptionUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutUserInput, Prisma.RewardRedemptionUncheckedCreateWithoutUserInput&gt;
+}
+
+export type RewardRedemptionUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateWithoutUserInput, Prisma.RewardRedemptionUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type RewardRedemptionUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.RewardRedemptionScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateManyMutationInput, Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type RewardRedemptionScalarWhereInput &#x3D; {
+  AND?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+  OR?: Prisma.RewardRedemptionScalarWhereInput[]
+  NOT?: Prisma.RewardRedemptionScalarWhereInput | Prisma.RewardRedemptionScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  code?: Prisma.StringFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  status?: Prisma.StringFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string
+  usedAt?: Prisma.DateTimeNullableFilter&lt;&quot;RewardRedemption&quot;&gt; | Date | string | null
+  rewardId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+  userId?: Prisma.UuidFilter&lt;&quot;RewardRedemption&quot;&gt; | string
+}
+
+export type RewardRedemptionCreateWithoutRewardInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutRewardRedemptionsInput
+}
+
+export type RewardRedemptionUncheckedCreateWithoutRewardInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  userId: string
+}
+
+export type RewardRedemptionCreateOrConnectWithoutRewardInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt;
+}
+
+export type RewardRedemptionCreateManyRewardInputEnvelope &#x3D; {
+  data: Prisma.RewardRedemptionCreateManyRewardInput | Prisma.RewardRedemptionCreateManyRewardInput[]
+  skipDuplicates?: boolean
+}
+
+export type RewardRedemptionUpsertWithWhereUniqueWithoutRewardInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateWithoutRewardInput, Prisma.RewardRedemptionUncheckedUpdateWithoutRewardInput&gt;
+  create: Prisma.XOR&lt;Prisma.RewardRedemptionCreateWithoutRewardInput, Prisma.RewardRedemptionUncheckedCreateWithoutRewardInput&gt;
+}
+
+export type RewardRedemptionUpdateWithWhereUniqueWithoutRewardInput &#x3D; {
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateWithoutRewardInput, Prisma.RewardRedemptionUncheckedUpdateWithoutRewardInput&gt;
+}
+
+export type RewardRedemptionUpdateManyWithWhereWithoutRewardInput &#x3D; {
+  where: Prisma.RewardRedemptionScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateManyMutationInput, Prisma.RewardRedemptionUncheckedUpdateManyWithoutRewardInput&gt;
+}
+
+export type RewardRedemptionCreateManyUserInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  rewardId: string
+}
+
+export type RewardRedemptionUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reward?: Prisma.RewardUpdateOneRequiredWithoutRewardRedemptionsNestedInput
+}
+
+export type RewardRedemptionUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type RewardRedemptionUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rewardId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type RewardRedemptionCreateManyRewardInput &#x3D; {
+  id?: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  usedAt?: Date | string | null
+  userId: string
+}
+
+export type RewardRedemptionUpdateWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutRewardRedemptionsNestedInput
+}
+
+export type RewardRedemptionUncheckedUpdateWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type RewardRedemptionUncheckedUpdateManyWithoutRewardInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+
+export type RewardRedemptionSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  status?: boolean
+  createdAt?: boolean
+  usedAt?: boolean
+  rewardId?: boolean
+  userId?: boolean
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;rewardRedemption&quot;]&gt;
+
+export type RewardRedemptionSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  status?: boolean
+  createdAt?: boolean
+  usedAt?: boolean
+  rewardId?: boolean
+  userId?: boolean
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;rewardRedemption&quot;]&gt;
+
+export type RewardRedemptionSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  code?: boolean
+  status?: boolean
+  createdAt?: boolean
+  usedAt?: boolean
+  rewardId?: boolean
+  userId?: boolean
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;rewardRedemption&quot;]&gt;
+
+export type RewardRedemptionSelectScalar &#x3D; {
+  id?: boolean
+  code?: boolean
+  status?: boolean
+  createdAt?: boolean
+  usedAt?: boolean
+  rewardId?: boolean
+  userId?: boolean
+}
+
+export type RewardRedemptionOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;code&quot; | &quot;status&quot; | &quot;createdAt&quot; | &quot;usedAt&quot; | &quot;rewardId&quot; | &quot;userId&quot;, ExtArgs[&quot;result&quot;][&quot;rewardRedemption&quot;]&gt;
+export type RewardRedemptionInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type RewardRedemptionIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+export type RewardRedemptionIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  reward?: boolean | Prisma.RewardDefaultArgs&lt;ExtArgs&gt;
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $RewardRedemptionPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;RewardRedemption&quot;
+  objects: {
+    reward: Prisma.$RewardPayload&lt;ExtArgs&gt;
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    code: string
+    status: string
+    createdAt: Date
+    usedAt: Date | null
+    rewardId: string
+    userId: string
+  }, ExtArgs[&quot;result&quot;][&quot;rewardRedemption&quot;]&gt;
+  composites: {}
+}
+
+export type RewardRedemptionGetPayload&lt;S extends boolean | null | undefined | RewardRedemptionDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload, S&gt;
+
+export type RewardRedemptionCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;RewardRedemptionFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: RewardRedemptionCountAggregateInputType | true
+  }
+
+export interface RewardRedemptionDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;RewardRedemption&#x27;], meta: { name: &#x27;RewardRedemption&#x27; } }
+  /**
+   * Find zero or one RewardRedemption that matches the filter.
+   * @param {RewardRedemptionFindUniqueArgs} args - Arguments to find a RewardRedemption
+   * @example
+   * // Get one RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends RewardRedemptionFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one RewardRedemption that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {RewardRedemptionFindUniqueOrThrowArgs} args - Arguments to find a RewardRedemption
+   * @example
+   * // Get one RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends RewardRedemptionFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first RewardRedemption that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionFindFirstArgs} args - Arguments to find a RewardRedemption
+   * @example
+   * // Get one RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends RewardRedemptionFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first RewardRedemption that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionFindFirstOrThrowArgs} args - Arguments to find a RewardRedemption
+   * @example
+   * // Get one RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends RewardRedemptionFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more RewardRedemptions that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all RewardRedemptions
+   * const rewardRedemptions &#x3D; await prisma.rewardRedemption.findMany()
+   * 
+   * // Get first 10 RewardRedemptions
+   * const rewardRedemptions &#x3D; await prisma.rewardRedemption.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const rewardRedemptionWithIdOnly &#x3D; await prisma.rewardRedemption.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends RewardRedemptionFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a RewardRedemption.
+   * @param {RewardRedemptionCreateArgs} args - Arguments to create a RewardRedemption.
+   * @example
+   * // Create one RewardRedemption
+   * const RewardRedemption &#x3D; await prisma.rewardRedemption.create({
+   *   data: {
+   *     // ... data to create a RewardRedemption
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends RewardRedemptionCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many RewardRedemptions.
+   * @param {RewardRedemptionCreateManyArgs} args - Arguments to create many RewardRedemptions.
+   * @example
+   * // Create many RewardRedemptions
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends RewardRedemptionCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many RewardRedemptions and returns the data saved in the database.
+   * @param {RewardRedemptionCreateManyAndReturnArgs} args - Arguments to create many RewardRedemptions.
+   * @example
+   * // Create many RewardRedemptions
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many RewardRedemptions and only return the &#x60;id&#x60;
+   * const rewardRedemptionWithIdOnly &#x3D; await prisma.rewardRedemption.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends RewardRedemptionCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a RewardRedemption.
+   * @param {RewardRedemptionDeleteArgs} args - Arguments to delete one RewardRedemption.
+   * @example
+   * // Delete one RewardRedemption
+   * const RewardRedemption &#x3D; await prisma.rewardRedemption.delete({
+   *   where: {
+   *     // ... filter to delete one RewardRedemption
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends RewardRedemptionDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one RewardRedemption.
+   * @param {RewardRedemptionUpdateArgs} args - Arguments to update one RewardRedemption.
+   * @example
+   * // Update one RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends RewardRedemptionUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more RewardRedemptions.
+   * @param {RewardRedemptionDeleteManyArgs} args - Arguments to filter RewardRedemptions to delete.
+   * @example
+   * // Delete a few RewardRedemptions
+   * const { count } &#x3D; await prisma.rewardRedemption.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends RewardRedemptionDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, RewardRedemptionDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more RewardRedemptions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many RewardRedemptions
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends RewardRedemptionUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more RewardRedemptions and returns the data updated in the database.
+   * @param {RewardRedemptionUpdateManyAndReturnArgs} args - Arguments to update many RewardRedemptions.
+   * @example
+   * // Update many RewardRedemptions
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more RewardRedemptions and only return the &#x60;id&#x60;
+   * const rewardRedemptionWithIdOnly &#x3D; await prisma.rewardRedemption.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends RewardRedemptionUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one RewardRedemption.
+   * @param {RewardRedemptionUpsertArgs} args - Arguments to update or create a RewardRedemption.
+   * @example
+   * // Update or create a RewardRedemption
+   * const rewardRedemption &#x3D; await prisma.rewardRedemption.upsert({
+   *   create: {
+   *     // ... data to create a RewardRedemption
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the RewardRedemption we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends RewardRedemptionUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, RewardRedemptionUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardRedemptionClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of RewardRedemptions.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionCountArgs} args - Arguments to filter RewardRedemptions to count.
+   * @example
+   * // Count the number of RewardRedemptions
+   * const count &#x3D; await prisma.rewardRedemption.count({
+   *   where: {
+   *     // ... the filter for the RewardRedemptions we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends RewardRedemptionCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, RewardRedemptionCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], RewardRedemptionCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a RewardRedemption.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends RewardRedemptionAggregateArgs&gt;(args: Prisma.Subset&lt;T, RewardRedemptionAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetRewardRedemptionAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by RewardRedemption.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {RewardRedemptionGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends RewardRedemptionGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: RewardRedemptionGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: RewardRedemptionGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, RewardRedemptionGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetRewardRedemptionGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the RewardRedemption model
+ */
+readonly fields: RewardRedemptionFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for RewardRedemption.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__RewardRedemptionClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  reward&lt;T extends Prisma.RewardDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.RewardDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__RewardClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the RewardRedemption model
+ */
+export interface RewardRedemptionFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;String&#x27;&gt;
+  readonly code: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;String&#x27;&gt;
+  readonly status: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;String&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;DateTime&#x27;&gt;
+  readonly usedAt: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;DateTime&#x27;&gt;
+  readonly rewardId: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;String&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;RewardRedemption&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * RewardRedemption findUnique
+ */
+export type RewardRedemptionFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RewardRedemption to fetch.
+   */
+  where: Prisma.RewardRedemptionWhereUniqueInput
+}
+
+/**
+ * RewardRedemption findUniqueOrThrow
+ */
+export type RewardRedemptionFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RewardRedemption to fetch.
+   */
+  where: Prisma.RewardRedemptionWhereUniqueInput
+}
+
+/**
+ * RewardRedemption findFirst
+ */
+export type RewardRedemptionFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RewardRedemption to fetch.
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RewardRedemptions to fetch.
+   */
+  orderBy?: Prisma.RewardRedemptionOrderByWithRelationInput | Prisma.RewardRedemptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for RewardRedemptions.
+   */
+  cursor?: Prisma.RewardRedemptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RewardRedemptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RewardRedemptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of RewardRedemptions.
+   */
+  distinct?: Prisma.RewardRedemptionScalarFieldEnum | Prisma.RewardRedemptionScalarFieldEnum[]
+}
+
+/**
+ * RewardRedemption findFirstOrThrow
+ */
+export type RewardRedemptionFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RewardRedemption to fetch.
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RewardRedemptions to fetch.
+   */
+  orderBy?: Prisma.RewardRedemptionOrderByWithRelationInput | Prisma.RewardRedemptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for RewardRedemptions.
+   */
+  cursor?: Prisma.RewardRedemptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RewardRedemptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RewardRedemptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of RewardRedemptions.
+   */
+  distinct?: Prisma.RewardRedemptionScalarFieldEnum | Prisma.RewardRedemptionScalarFieldEnum[]
+}
+
+/**
+ * RewardRedemption findMany
+ */
+export type RewardRedemptionFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which RewardRedemptions to fetch.
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of RewardRedemptions to fetch.
+   */
+  orderBy?: Prisma.RewardRedemptionOrderByWithRelationInput | Prisma.RewardRedemptionOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing RewardRedemptions.
+   */
+  cursor?: Prisma.RewardRedemptionWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; RewardRedemptions from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; RewardRedemptions.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of RewardRedemptions.
+   */
+  distinct?: Prisma.RewardRedemptionScalarFieldEnum | Prisma.RewardRedemptionScalarFieldEnum[]
+}
+
+/**
+ * RewardRedemption create
+ */
+export type RewardRedemptionCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a RewardRedemption.
+   */
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionCreateInput, Prisma.RewardRedemptionUncheckedCreateInput&gt;
+}
+
+/**
+ * RewardRedemption createMany
+ */
+export type RewardRedemptionCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many RewardRedemptions.
+   */
+  data: Prisma.RewardRedemptionCreateManyInput | Prisma.RewardRedemptionCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * RewardRedemption createManyAndReturn
+ */
+export type RewardRedemptionCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many RewardRedemptions.
+   */
+  data: Prisma.RewardRedemptionCreateManyInput | Prisma.RewardRedemptionCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * RewardRedemption update
+ */
+export type RewardRedemptionUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a RewardRedemption.
+   */
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateInput, Prisma.RewardRedemptionUncheckedUpdateInput&gt;
+  /**
+   * Choose, which RewardRedemption to update.
+   */
+  where: Prisma.RewardRedemptionWhereUniqueInput
+}
+
+/**
+ * RewardRedemption updateMany
+ */
+export type RewardRedemptionUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update RewardRedemptions.
+   */
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateManyMutationInput, Prisma.RewardRedemptionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which RewardRedemptions to update
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * Limit how many RewardRedemptions to update.
+   */
+  limit?: number
+}
+
+/**
+ * RewardRedemption updateManyAndReturn
+ */
+export type RewardRedemptionUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update RewardRedemptions.
+   */
+  data: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateManyMutationInput, Prisma.RewardRedemptionUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which RewardRedemptions to update
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * Limit how many RewardRedemptions to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * RewardRedemption upsert
+ */
+export type RewardRedemptionUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the RewardRedemption to update in case it exists.
+   */
+  where: Prisma.RewardRedemptionWhereUniqueInput
+  /**
+   * In case the RewardRedemption found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new RewardRedemption with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.RewardRedemptionCreateInput, Prisma.RewardRedemptionUncheckedCreateInput&gt;
+  /**
+   * In case the RewardRedemption was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.RewardRedemptionUpdateInput, Prisma.RewardRedemptionUncheckedUpdateInput&gt;
+}
+
+/**
+ * RewardRedemption delete
+ */
+export type RewardRedemptionDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which RewardRedemption to delete.
+   */
+  where: Prisma.RewardRedemptionWhereUniqueInput
+}
+
+/**
+ * RewardRedemption deleteMany
+ */
+export type RewardRedemptionDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which RewardRedemptions to delete
+   */
+  where?: Prisma.RewardRedemptionWhereInput
+  /**
+   * Limit how many RewardRedemptions to delete.
+   */
+  limit?: number
+}
+
+/**
+ * RewardRedemption without action
+ */
+export type RewardRedemptionDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__RewardRedemptionClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

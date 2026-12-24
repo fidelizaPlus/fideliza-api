@@ -1,0 +1,2094 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  Prisma__AddressClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Address.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>The delegate class that acts as a &quot;Promise-like&quot; for Address.
+Why is this prefixed with <code>Prisma__</code>?
+Because we want to prevent naming conflicts as mentioned in
+<a href="https://github.com/prisma/prisma-client-js/issues/707">https://github.com/prisma/prisma-client-js/issues/707</a></p>
+
+            </p>
+
+            <p class="comment">
+                <h3>Extends</h3>
+            </p>
+            <p class="comment">
+                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+            </p>
+
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;T&gt;</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#catch" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">catch</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#establishment" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">establishment</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#finally" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">finally</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#then" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">then</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="catch"></a>
+                    <span class="name">
+                        <span ><b>catch</b></span>
+                        <a href="#catch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>catch&lt;TResult&gt;(onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="950"
+                                    class="link-to-prism">generated/prisma/models/Address.ts:950</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback for only the rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;T | TResult&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="establishment"></a>
+                    <span class="name">
+                        <span ><b>establishment</b></span>
+                        <a href="#establishment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>establishment&lt;T&gt;(args?: <a href="../classes/Establishment.html" target="_self">Prisma.Subset&lt;T | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="937"
+                                    class="link-to-prism">generated/prisma/models/Address.ts:937</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                            <code><a href="../classes/Establishment.html" target="_self" >Prisma.Subset&lt;T | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__EstablishmentClient.html" target="_self" >Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult | Null, Null, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finally"></a>
+                    <span class="name">
+                        <span ><b>finally</b></span>
+                        <a href="#finally"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finally(onfinally?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="957"
+                                    class="link-to-prism">generated/prisma/models/Address.ts:957</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+resolved value cannot be modified from the callback.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfinally</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is settled (fulfilled or rejected).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>runtime.Types.Utils.JsPromise&lt;T&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of the callback.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="then"></a>
+                    <span class="name">
+                        <span ><b>then</b></span>
+                        <a href="#then"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>then&lt;TResult1, TResult2&gt;(onfulfilled?: unknown | undefined | null, onrejected?: unknown | undefined | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="944"
+                                    class="link-to-prism">generated/prisma/models/Address.ts:944</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>TResult1</li>
+                                    <li>TResult2</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Attaches callbacks for the resolution and/or rejection of the Promise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>onfulfilled</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is resolved.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>onrejected</td>
+                                            <td>
+                                                        <code>unknown | undefined | null</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>The callback to execute when the Promise is rejected.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#Result" target="_self" >runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>A Promise for the completion of which ever callback is executed.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+
+
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="936" class="link-to-prism">generated/prisma/models/Address.ts:936</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Address
+ * 
+ */
+export type AddressModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$AddressPayload&gt;
+
+export type AggregateAddress &#x3D; {
+  _count: AddressCountAggregateOutputType | null
+  _min: AddressMinAggregateOutputType | null
+  _max: AddressMaxAggregateOutputType | null
+}
+
+export type AddressMinAggregateOutputType &#x3D; {
+  id: string | null
+  street: string | null
+  number: string | null
+  neighborhood: string | null
+  city: string | null
+  state: string | null
+  zipCode: string | null
+  establishmentId: string | null
+}
+
+export type AddressMaxAggregateOutputType &#x3D; {
+  id: string | null
+  street: string | null
+  number: string | null
+  neighborhood: string | null
+  city: string | null
+  state: string | null
+  zipCode: string | null
+  establishmentId: string | null
+}
+
+export type AddressCountAggregateOutputType &#x3D; {
+  id: number
+  street: number
+  number: number
+  neighborhood: number
+  city: number
+  state: number
+  zipCode: number
+  establishmentId: number
+  _all: number
+}
+
+
+export type AddressMinAggregateInputType &#x3D; {
+  id?: true
+  street?: true
+  number?: true
+  neighborhood?: true
+  city?: true
+  state?: true
+  zipCode?: true
+  establishmentId?: true
+}
+
+export type AddressMaxAggregateInputType &#x3D; {
+  id?: true
+  street?: true
+  number?: true
+  neighborhood?: true
+  city?: true
+  state?: true
+  zipCode?: true
+  establishmentId?: true
+}
+
+export type AddressCountAggregateInputType &#x3D; {
+  id?: true
+  street?: true
+  number?: true
+  neighborhood?: true
+  city?: true
+  state?: true
+  zipCode?: true
+  establishmentId?: true
+  _all?: true
+}
+
+export type AddressAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Address to aggregate.
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Addresses to fetch.
+   */
+  orderBy?: Prisma.AddressOrderByWithRelationInput | Prisma.AddressOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.AddressWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Addresses from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Addresses.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Addresses
+  **/
+  _count?: true | AddressCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: AddressMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: AddressMaxAggregateInputType
+}
+
+export type GetAddressAggregateType&lt;T extends AddressAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateAddress]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateAddress[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateAddress[P]&gt;
+}
+
+
+
+
+export type AddressGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.AddressWhereInput
+  orderBy?: Prisma.AddressOrderByWithAggregationInput | Prisma.AddressOrderByWithAggregationInput[]
+  by: Prisma.AddressScalarFieldEnum[] | Prisma.AddressScalarFieldEnum
+  having?: Prisma.AddressScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: AddressCountAggregateInputType | true
+  _min?: AddressMinAggregateInputType
+  _max?: AddressMaxAggregateInputType
+}
+
+export type AddressGroupByOutputType &#x3D; {
+  id: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+  establishmentId: string
+  _count: AddressCountAggregateOutputType | null
+  _min: AddressMinAggregateOutputType | null
+  _max: AddressMaxAggregateOutputType | null
+}
+
+export type GetAddressGroupByPayload&lt;T extends AddressGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;AddressGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof AddressGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], AddressGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], AddressGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type AddressWhereInput &#x3D; {
+  AND?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
+  OR?: Prisma.AddressWhereInput[]
+  NOT?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Address&quot;&gt; | string
+  street?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  number?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  neighborhood?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  city?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  state?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  zipCode?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  establishmentId?: Prisma.UuidFilter&lt;&quot;Address&quot;&gt; | string
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+}
+
+export type AddressOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  street?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  zipCode?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  establishment?: Prisma.EstablishmentOrderByWithRelationInput
+}
+
+export type AddressWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  establishmentId?: string
+  AND?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
+  OR?: Prisma.AddressWhereInput[]
+  NOT?: Prisma.AddressWhereInput | Prisma.AddressWhereInput[]
+  street?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  number?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  neighborhood?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  city?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  state?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  zipCode?: Prisma.StringFilter&lt;&quot;Address&quot;&gt; | string
+  establishment?: Prisma.XOR&lt;Prisma.EstablishmentScalarRelationFilter, Prisma.EstablishmentWhereInput&gt;
+}, &quot;id&quot; | &quot;establishmentId&quot;&gt;
+
+export type AddressOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  street?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  zipCode?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+  _count?: Prisma.AddressCountOrderByAggregateInput
+  _max?: Prisma.AddressMaxOrderByAggregateInput
+  _min?: Prisma.AddressMinOrderByAggregateInput
+}
+
+export type AddressScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.AddressScalarWhereWithAggregatesInput | Prisma.AddressScalarWhereWithAggregatesInput[]
+  OR?: Prisma.AddressScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.AddressScalarWhereWithAggregatesInput | Prisma.AddressScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  street?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  number?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  neighborhood?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  city?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  state?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  zipCode?: Prisma.StringWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+  establishmentId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Address&quot;&gt; | string
+}
+
+export type AddressCreateInput &#x3D; {
+  id?: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+  establishment: Prisma.EstablishmentCreateNestedOneWithoutAddressInput
+}
+
+export type AddressUncheckedCreateInput &#x3D; {
+  id?: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+  establishmentId: string
+}
+
+export type AddressUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  establishment?: Prisma.EstablishmentUpdateOneRequiredWithoutAddressNestedInput
+}
+
+export type AddressUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type AddressCreateManyInput &#x3D; {
+  id?: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+  establishmentId: string
+}
+
+export type AddressUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type AddressUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+  establishmentId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type AddressNullableScalarRelationFilter &#x3D; {
+  is?: Prisma.AddressWhereInput | null
+  isNot?: Prisma.AddressWhereInput | null
+}
+
+export type AddressCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  street?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  zipCode?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type AddressMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  street?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  zipCode?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type AddressMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  street?: Prisma.SortOrder
+  number?: Prisma.SortOrder
+  neighborhood?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  zipCode?: Prisma.SortOrder
+  establishmentId?: Prisma.SortOrder
+}
+
+export type AddressCreateNestedOneWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutEstablishmentInput
+  connect?: Prisma.AddressWhereUniqueInput
+}
+
+export type AddressUncheckedCreateNestedOneWithoutEstablishmentInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutEstablishmentInput
+  connect?: Prisma.AddressWhereUniqueInput
+}
+
+export type AddressUpdateOneWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutEstablishmentInput
+  upsert?: Prisma.AddressUpsertWithoutEstablishmentInput
+  disconnect?: Prisma.AddressWhereInput | boolean
+  delete?: Prisma.AddressWhereInput | boolean
+  connect?: Prisma.AddressWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.AddressUpdateToOneWithWhereWithoutEstablishmentInput, Prisma.AddressUpdateWithoutEstablishmentInput&gt;, Prisma.AddressUncheckedUpdateWithoutEstablishmentInput&gt;
+}
+
+export type AddressUncheckedUpdateOneWithoutEstablishmentNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutEstablishmentInput
+  upsert?: Prisma.AddressUpsertWithoutEstablishmentInput
+  disconnect?: Prisma.AddressWhereInput | boolean
+  delete?: Prisma.AddressWhereInput | boolean
+  connect?: Prisma.AddressWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.AddressUpdateToOneWithWhereWithoutEstablishmentInput, Prisma.AddressUpdateWithoutEstablishmentInput&gt;, Prisma.AddressUncheckedUpdateWithoutEstablishmentInput&gt;
+}
+
+export type AddressCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+}
+
+export type AddressUncheckedCreateWithoutEstablishmentInput &#x3D; {
+  id?: string
+  street: string
+  number: string
+  neighborhood: string
+  city: string
+  state: string
+  zipCode: string
+}
+
+export type AddressCreateOrConnectWithoutEstablishmentInput &#x3D; {
+  where: Prisma.AddressWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+}
+
+export type AddressUpsertWithoutEstablishmentInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.AddressUpdateWithoutEstablishmentInput, Prisma.AddressUncheckedUpdateWithoutEstablishmentInput&gt;
+  create: Prisma.XOR&lt;Prisma.AddressCreateWithoutEstablishmentInput, Prisma.AddressUncheckedCreateWithoutEstablishmentInput&gt;
+  where?: Prisma.AddressWhereInput
+}
+
+export type AddressUpdateToOneWithWhereWithoutEstablishmentInput &#x3D; {
+  where?: Prisma.AddressWhereInput
+  data: Prisma.XOR&lt;Prisma.AddressUpdateWithoutEstablishmentInput, Prisma.AddressUncheckedUpdateWithoutEstablishmentInput&gt;
+}
+
+export type AddressUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type AddressUncheckedUpdateWithoutEstablishmentInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  street?: Prisma.StringFieldUpdateOperationsInput | string
+  number?: Prisma.StringFieldUpdateOperationsInput | string
+  neighborhood?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.StringFieldUpdateOperationsInput | string
+  state?: Prisma.StringFieldUpdateOperationsInput | string
+  zipCode?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+
+export type AddressSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  street?: boolean
+  number?: boolean
+  neighborhood?: boolean
+  city?: boolean
+  state?: boolean
+  zipCode?: boolean
+  establishmentId?: boolean
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;address&quot;]&gt;
+
+export type AddressSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  street?: boolean
+  number?: boolean
+  neighborhood?: boolean
+  city?: boolean
+  state?: boolean
+  zipCode?: boolean
+  establishmentId?: boolean
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;address&quot;]&gt;
+
+export type AddressSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  street?: boolean
+  number?: boolean
+  neighborhood?: boolean
+  city?: boolean
+  state?: boolean
+  zipCode?: boolean
+  establishmentId?: boolean
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;address&quot;]&gt;
+
+export type AddressSelectScalar &#x3D; {
+  id?: boolean
+  street?: boolean
+  number?: boolean
+  neighborhood?: boolean
+  city?: boolean
+  state?: boolean
+  zipCode?: boolean
+  establishmentId?: boolean
+}
+
+export type AddressOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;street&quot; | &quot;number&quot; | &quot;neighborhood&quot; | &quot;city&quot; | &quot;state&quot; | &quot;zipCode&quot; | &quot;establishmentId&quot;, ExtArgs[&quot;result&quot;][&quot;address&quot;]&gt;
+export type AddressInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+export type AddressIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+export type AddressIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  establishment?: boolean | Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $AddressPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Address&quot;
+  objects: {
+    establishment: Prisma.$EstablishmentPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    street: string
+    number: string
+    neighborhood: string
+    city: string
+    state: string
+    zipCode: string
+    establishmentId: string
+  }, ExtArgs[&quot;result&quot;][&quot;address&quot;]&gt;
+  composites: {}
+}
+
+export type AddressGetPayload&lt;S extends boolean | null | undefined | AddressDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload, S&gt;
+
+export type AddressCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;AddressFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: AddressCountAggregateInputType | true
+  }
+
+export interface AddressDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Address&#x27;], meta: { name: &#x27;Address&#x27; } }
+  /**
+   * Find zero or one Address that matches the filter.
+   * @param {AddressFindUniqueArgs} args - Arguments to find a Address
+   * @example
+   * // Get one Address
+   * const address &#x3D; await prisma.address.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends AddressFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Address that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {AddressFindUniqueOrThrowArgs} args - Arguments to find a Address
+   * @example
+   * // Get one Address
+   * const address &#x3D; await prisma.address.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends AddressFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Address that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressFindFirstArgs} args - Arguments to find a Address
+   * @example
+   * // Get one Address
+   * const address &#x3D; await prisma.address.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends AddressFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Address that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressFindFirstOrThrowArgs} args - Arguments to find a Address
+   * @example
+   * // Get one Address
+   * const address &#x3D; await prisma.address.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends AddressFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Addresses that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Addresses
+   * const addresses &#x3D; await prisma.address.findMany()
+   * 
+   * // Get first 10 Addresses
+   * const addresses &#x3D; await prisma.address.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const addressWithIdOnly &#x3D; await prisma.address.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends AddressFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Address.
+   * @param {AddressCreateArgs} args - Arguments to create a Address.
+   * @example
+   * // Create one Address
+   * const Address &#x3D; await prisma.address.create({
+   *   data: {
+   *     // ... data to create a Address
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends AddressCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Addresses.
+   * @param {AddressCreateManyArgs} args - Arguments to create many Addresses.
+   * @example
+   * // Create many Addresses
+   * const address &#x3D; await prisma.address.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends AddressCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Addresses and returns the data saved in the database.
+   * @param {AddressCreateManyAndReturnArgs} args - Arguments to create many Addresses.
+   * @example
+   * // Create many Addresses
+   * const address &#x3D; await prisma.address.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Addresses and only return the &#x60;id&#x60;
+   * const addressWithIdOnly &#x3D; await prisma.address.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends AddressCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Address.
+   * @param {AddressDeleteArgs} args - Arguments to delete one Address.
+   * @example
+   * // Delete one Address
+   * const Address &#x3D; await prisma.address.delete({
+   *   where: {
+   *     // ... filter to delete one Address
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends AddressDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Address.
+   * @param {AddressUpdateArgs} args - Arguments to update one Address.
+   * @example
+   * // Update one Address
+   * const address &#x3D; await prisma.address.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends AddressUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Addresses.
+   * @param {AddressDeleteManyArgs} args - Arguments to filter Addresses to delete.
+   * @example
+   * // Delete a few Addresses
+   * const { count } &#x3D; await prisma.address.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends AddressDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, AddressDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Addresses.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Addresses
+   * const address &#x3D; await prisma.address.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends AddressUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Addresses and returns the data updated in the database.
+   * @param {AddressUpdateManyAndReturnArgs} args - Arguments to update many Addresses.
+   * @example
+   * // Update many Addresses
+   * const address &#x3D; await prisma.address.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Addresses and only return the &#x60;id&#x60;
+   * const addressWithIdOnly &#x3D; await prisma.address.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends AddressUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Address.
+   * @param {AddressUpsertArgs} args - Arguments to update or create a Address.
+   * @example
+   * // Update or create a Address
+   * const address &#x3D; await prisma.address.upsert({
+   *   create: {
+   *     // ... data to create a Address
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Address we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends AddressUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, AddressUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__AddressClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$AddressPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Addresses.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressCountArgs} args - Arguments to filter Addresses to count.
+   * @example
+   * // Count the number of Addresses
+   * const count &#x3D; await prisma.address.count({
+   *   where: {
+   *     // ... the filter for the Addresses we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends AddressCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, AddressCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], AddressCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Address.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends AddressAggregateArgs&gt;(args: Prisma.Subset&lt;T, AddressAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetAddressAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Address.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {AddressGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends AddressGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: AddressGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: AddressGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, AddressGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetAddressGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Address model
+ */
+readonly fields: AddressFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Address.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__AddressClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  establishment&lt;T extends Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.EstablishmentDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__EstablishmentClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Address model
+ */
+export interface AddressFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly street: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly number: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly neighborhood: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly city: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly state: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly zipCode: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+  readonly establishmentId: Prisma.FieldRef&lt;&quot;Address&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Address findUnique
+ */
+export type AddressFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Address to fetch.
+   */
+  where: Prisma.AddressWhereUniqueInput
+}
+
+/**
+ * Address findUniqueOrThrow
+ */
+export type AddressFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Address to fetch.
+   */
+  where: Prisma.AddressWhereUniqueInput
+}
+
+/**
+ * Address findFirst
+ */
+export type AddressFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Address to fetch.
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Addresses to fetch.
+   */
+  orderBy?: Prisma.AddressOrderByWithRelationInput | Prisma.AddressOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Addresses.
+   */
+  cursor?: Prisma.AddressWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Addresses from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Addresses.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Addresses.
+   */
+  distinct?: Prisma.AddressScalarFieldEnum | Prisma.AddressScalarFieldEnum[]
+}
+
+/**
+ * Address findFirstOrThrow
+ */
+export type AddressFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Address to fetch.
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Addresses to fetch.
+   */
+  orderBy?: Prisma.AddressOrderByWithRelationInput | Prisma.AddressOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Addresses.
+   */
+  cursor?: Prisma.AddressWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Addresses from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Addresses.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Addresses.
+   */
+  distinct?: Prisma.AddressScalarFieldEnum | Prisma.AddressScalarFieldEnum[]
+}
+
+/**
+ * Address findMany
+ */
+export type AddressFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Addresses to fetch.
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Addresses to fetch.
+   */
+  orderBy?: Prisma.AddressOrderByWithRelationInput | Prisma.AddressOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Addresses.
+   */
+  cursor?: Prisma.AddressWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Addresses from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Addresses.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Addresses.
+   */
+  distinct?: Prisma.AddressScalarFieldEnum | Prisma.AddressScalarFieldEnum[]
+}
+
+/**
+ * Address create
+ */
+export type AddressCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Address.
+   */
+  data: Prisma.XOR&lt;Prisma.AddressCreateInput, Prisma.AddressUncheckedCreateInput&gt;
+}
+
+/**
+ * Address createMany
+ */
+export type AddressCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Addresses.
+   */
+  data: Prisma.AddressCreateManyInput | Prisma.AddressCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Address createManyAndReturn
+ */
+export type AddressCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Addresses.
+   */
+  data: Prisma.AddressCreateManyInput | Prisma.AddressCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Address update
+ */
+export type AddressUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Address.
+   */
+  data: Prisma.XOR&lt;Prisma.AddressUpdateInput, Prisma.AddressUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Address to update.
+   */
+  where: Prisma.AddressWhereUniqueInput
+}
+
+/**
+ * Address updateMany
+ */
+export type AddressUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Addresses.
+   */
+  data: Prisma.XOR&lt;Prisma.AddressUpdateManyMutationInput, Prisma.AddressUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Addresses to update
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * Limit how many Addresses to update.
+   */
+  limit?: number
+}
+
+/**
+ * Address updateManyAndReturn
+ */
+export type AddressUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Addresses.
+   */
+  data: Prisma.XOR&lt;Prisma.AddressUpdateManyMutationInput, Prisma.AddressUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Addresses to update
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * Limit how many Addresses to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Address upsert
+ */
+export type AddressUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Address to update in case it exists.
+   */
+  where: Prisma.AddressWhereUniqueInput
+  /**
+   * In case the Address found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Address with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.AddressCreateInput, Prisma.AddressUncheckedCreateInput&gt;
+  /**
+   * In case the Address was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.AddressUpdateInput, Prisma.AddressUncheckedUpdateInput&gt;
+}
+
+/**
+ * Address delete
+ */
+export type AddressDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Address to delete.
+   */
+  where: Prisma.AddressWhereUniqueInput
+}
+
+/**
+ * Address deleteMany
+ */
+export type AddressDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Addresses to delete
+   */
+  where?: Prisma.AddressWhereInput
+  /**
+   * Limit how many Addresses to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Address without action
+ */
+export type AddressDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'Prisma__AddressClient.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -6,6 +6,7 @@ import type { IUserRepository } from '@/users/domain/interface/user.interface';
 import { Inject, Injectable } from '@nestjs/common';
 import { UserAlreadyExist } from '@/users/app/Error/user-already-exist';
 
+/** Regras de criação de usuários locais e verificação de e-mail disponível. */
 @Injectable()
 export class UserService {
   constructor(
@@ -21,13 +22,19 @@ export class UserService {
     return this.createUser(data, Role.CLIENT);
   }
 
-  // save in db
-  async createUser(data: CreateUserInput, role: Role): Promise<User> {
-    const user = await this.userRepository.findUserByEmail(data.email);
+  /** Garante que nenhum usuário local já use o e-mail informado. */
+  async ensureEmailAvailable(email: string): Promise<void> {
+    const mail = await this.userRepository.findUserByEmail(email);
 
-    if (user) {
+    if (mail) {
       throw new UserAlreadyExist();
     }
+  }
+
+  /** Valida a disponibilidade do e-mail e persiste o usuário com o perfil definido. */
+  // save in db
+  async createUser(data: CreateUserInput, role: Role): Promise<User> {
+    await this.ensureEmailAvailable(data.email);
 
     return this.userRepository.createUser({
       ...data,

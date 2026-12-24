@@ -11,10 +11,14 @@ import {
 } from '@nestjs/swagger';
 import { AuthGuard } from '../../guards/auth/auth.guard';
 import type { AuthenticatedRequest } from '../../interfaces/authenticatedRequest.interface';
+import { RolesGuard } from '../../guards/roles/roles.guard';
+import { Roles } from '../../guards/decorators/roles.decorator';
 
+/** Exclui a conta do gestor autenticado. */
 @ApiTags('Delete user')
-@ApiBearerAuth()
-@UseGuards(AuthGuard)
+@ApiBearerAuth('access-token')
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.MANAGER)
 @Controller('users')
 export class DeleteManagerController {
   constructor(private readonly deleteService: DeleteUserService) {}

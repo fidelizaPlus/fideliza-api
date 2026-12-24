@@ -1,0 +1,3016 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  UserFieldRefs</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/User.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the User model</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#authUserId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">authUserId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#createdAt" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">createdAt</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#email" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">email</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#name" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">name</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#role" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">role</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#updatedAt" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">updatedAt</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="authUserId"></a>
+                                <span class="name "><b>authUserId</b>
+                                    <a href="#authUserId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>authUserId:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1819" class="link-to-prism">generated/prisma/models/User.ts:1819</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="createdAt"></a>
+                                <span class="name "><b>createdAt</b>
+                                    <a href="#createdAt">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>createdAt:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | DateTime&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | DateTime&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1823" class="link-to-prism">generated/prisma/models/User.ts:1823</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="email"></a>
+                                <span class="name "><b>email</b>
+                                    <a href="#email">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>email:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1821" class="link-to-prism">generated/prisma/models/User.ts:1821</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1818" class="link-to-prism">generated/prisma/models/User.ts:1818</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="name"></a>
+                                <span class="name "><b>name</b>
+                                    <a href="#name">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>name:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1820" class="link-to-prism">generated/prisma/models/User.ts:1820</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="role"></a>
+                                <span class="name "><b>role</b>
+                                    <a href="#role">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>role:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | Role&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | Role&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1822" class="link-to-prism">generated/prisma/models/User.ts:1822</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="updatedAt"></a>
+                                <span class="name "><b>updatedAt</b>
+                                    <a href="#updatedAt">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>updatedAt:         <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | DateTime&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/User.html" target="_self" >Prisma.FieldRef&lt;User | DateTime&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1824" class="link-to-prism">generated/prisma/models/User.ts:1824</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model User
+ * 
+ */
+export type UserModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$UserPayload&gt;
+
+export type AggregateUser &#x3D; {
+  _count: UserCountAggregateOutputType | null
+  _min: UserMinAggregateOutputType | null
+  _max: UserMaxAggregateOutputType | null
+}
+
+export type UserMinAggregateOutputType &#x3D; {
+  id: string | null
+  authUserId: string | null
+  name: string | null
+  email: string | null
+  role: $Enums.Role | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type UserMaxAggregateOutputType &#x3D; {
+  id: string | null
+  authUserId: string | null
+  name: string | null
+  email: string | null
+  role: $Enums.Role | null
+  createdAt: Date | null
+  updatedAt: Date | null
+}
+
+export type UserCountAggregateOutputType &#x3D; {
+  id: number
+  authUserId: number
+  name: number
+  email: number
+  role: number
+  createdAt: number
+  updatedAt: number
+  _all: number
+}
+
+
+export type UserMinAggregateInputType &#x3D; {
+  id?: true
+  authUserId?: true
+  name?: true
+  email?: true
+  role?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type UserMaxAggregateInputType &#x3D; {
+  id?: true
+  authUserId?: true
+  name?: true
+  email?: true
+  role?: true
+  createdAt?: true
+  updatedAt?: true
+}
+
+export type UserCountAggregateInputType &#x3D; {
+  id?: true
+  authUserId?: true
+  name?: true
+  email?: true
+  role?: true
+  createdAt?: true
+  updatedAt?: true
+  _all?: true
+}
+
+export type UserAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which User to aggregate.
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Users to fetch.
+   */
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.UserWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Users from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Users.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Users
+  **/
+  _count?: true | UserCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: UserMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: UserMaxAggregateInputType
+}
+
+export type GetUserAggregateType&lt;T extends UserAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateUser]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateUser[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateUser[P]&gt;
+}
+
+
+
+
+export type UserGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithAggregationInput | Prisma.UserOrderByWithAggregationInput[]
+  by: Prisma.UserScalarFieldEnum[] | Prisma.UserScalarFieldEnum
+  having?: Prisma.UserScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: UserCountAggregateInputType | true
+  _min?: UserMinAggregateInputType
+  _max?: UserMaxAggregateInputType
+}
+
+export type UserGroupByOutputType &#x3D; {
+  id: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt: Date
+  updatedAt: Date
+  _count: UserCountAggregateOutputType | null
+  _min: UserMinAggregateOutputType | null
+  _max: UserMaxAggregateOutputType | null
+}
+
+export type GetUserGroupByPayload&lt;T extends UserGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;UserGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof UserGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], UserGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], UserGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type UserWhereInput &#x3D; {
+  AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  OR?: Prisma.UserWhereInput[]
+  NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;User&quot;&gt; | string
+  authUserId?: Prisma.UuidFilter&lt;&quot;User&quot;&gt; | string
+  name?: Prisma.StringFilter&lt;&quot;User&quot;&gt; | string
+  email?: Prisma.StringFilter&lt;&quot;User&quot;&gt; | string
+  role?: Prisma.EnumRoleFilter&lt;&quot;User&quot;&gt; | $Enums.Role
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;User&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;User&quot;&gt; | Date | string
+  profiles?: Prisma.ProfileListRelationFilter
+  campaigns?: Prisma.CampaignListRelationFilter
+  campaignTargets?: Prisma.CampaignTargetListRelationFilter
+  establishments?: Prisma.EstablishmentListRelationFilter
+  purchases?: Prisma.PurchaseListRelationFilter
+  coupons?: Prisma.CouponListRelationFilter
+  points?: Prisma.PointListRelationFilter
+  rewardRedemptions?: Prisma.RewardRedemptionListRelationFilter
+}
+
+export type UserOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  authUserId?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  profiles?: Prisma.ProfileOrderByRelationAggregateInput
+  campaigns?: Prisma.CampaignOrderByRelationAggregateInput
+  campaignTargets?: Prisma.CampaignTargetOrderByRelationAggregateInput
+  establishments?: Prisma.EstablishmentOrderByRelationAggregateInput
+  purchases?: Prisma.PurchaseOrderByRelationAggregateInput
+  coupons?: Prisma.CouponOrderByRelationAggregateInput
+  points?: Prisma.PointOrderByRelationAggregateInput
+  rewardRedemptions?: Prisma.RewardRedemptionOrderByRelationAggregateInput
+}
+
+export type UserWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  authUserId?: string
+  email?: string
+  AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  OR?: Prisma.UserWhereInput[]
+  NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
+  name?: Prisma.StringFilter&lt;&quot;User&quot;&gt; | string
+  role?: Prisma.EnumRoleFilter&lt;&quot;User&quot;&gt; | $Enums.Role
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;User&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeFilter&lt;&quot;User&quot;&gt; | Date | string
+  profiles?: Prisma.ProfileListRelationFilter
+  campaigns?: Prisma.CampaignListRelationFilter
+  campaignTargets?: Prisma.CampaignTargetListRelationFilter
+  establishments?: Prisma.EstablishmentListRelationFilter
+  purchases?: Prisma.PurchaseListRelationFilter
+  coupons?: Prisma.CouponListRelationFilter
+  points?: Prisma.PointListRelationFilter
+  rewardRedemptions?: Prisma.RewardRedemptionListRelationFilter
+}, &quot;id&quot; | &quot;authUserId&quot; | &quot;email&quot;&gt;
+
+export type UserOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  authUserId?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  _count?: Prisma.UserCountOrderByAggregateInput
+  _max?: Prisma.UserMaxOrderByAggregateInput
+  _min?: Prisma.UserMinOrderByAggregateInput
+}
+
+export type UserScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
+  OR?: Prisma.UserScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;User&quot;&gt; | string
+  authUserId?: Prisma.UuidWithAggregatesFilter&lt;&quot;User&quot;&gt; | string
+  name?: Prisma.StringWithAggregatesFilter&lt;&quot;User&quot;&gt; | string
+  email?: Prisma.StringWithAggregatesFilter&lt;&quot;User&quot;&gt; | string
+  role?: Prisma.EnumRoleWithAggregatesFilter&lt;&quot;User&quot;&gt; | $Enums.Role
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;User&quot;&gt; | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;User&quot;&gt; | Date | string
+}
+
+export type UserCreateInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateManyInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type UserUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  authUserId?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type UserMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  authUserId?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type UserMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  authUserId?: Prisma.SortOrder
+  name?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  role?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+}
+
+export type UserScalarRelationFilter &#x3D; {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
+export type StringFieldUpdateOperationsInput &#x3D; {
+  set?: string
+}
+
+export type EnumRoleFieldUpdateOperationsInput &#x3D; {
+  set?: $Enums.Role
+}
+
+export type DateTimeFieldUpdateOperationsInput &#x3D; {
+  set?: Date | string
+}
+
+export type UserCreateNestedOneWithoutProfilesInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutProfilesInput, Prisma.UserUncheckedCreateWithoutProfilesInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfilesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProfilesNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutProfilesInput, Prisma.UserUncheckedCreateWithoutProfilesInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProfilesInput
+  upsert?: Prisma.UserUpsertWithoutProfilesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutProfilesInput, Prisma.UserUpdateWithoutProfilesInput&gt;, Prisma.UserUncheckedUpdateWithoutProfilesInput&gt;
+}
+
+export type UserCreateNestedOneWithoutCampaignsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignsInput, Prisma.UserUncheckedCreateWithoutCampaignsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCampaignsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCampaignsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignsInput, Prisma.UserUncheckedCreateWithoutCampaignsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCampaignsInput
+  upsert?: Prisma.UserUpsertWithoutCampaignsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutCampaignsInput, Prisma.UserUpdateWithoutCampaignsInput&gt;, Prisma.UserUncheckedUpdateWithoutCampaignsInput&gt;
+}
+
+export type UserCreateNestedOneWithoutCampaignTargetsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignTargetsInput, Prisma.UserUncheckedCreateWithoutCampaignTargetsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCampaignTargetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCampaignTargetsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignTargetsInput, Prisma.UserUncheckedCreateWithoutCampaignTargetsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCampaignTargetsInput
+  upsert?: Prisma.UserUpsertWithoutCampaignTargetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutCampaignTargetsInput, Prisma.UserUpdateWithoutCampaignTargetsInput&gt;, Prisma.UserUncheckedUpdateWithoutCampaignTargetsInput&gt;
+}
+
+export type UserCreateNestedOneWithoutEstablishmentsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutEstablishmentsInput, Prisma.UserUncheckedCreateWithoutEstablishmentsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEstablishmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutEstablishmentsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutEstablishmentsInput, Prisma.UserUncheckedCreateWithoutEstablishmentsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutEstablishmentsInput
+  upsert?: Prisma.UserUpsertWithoutEstablishmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutEstablishmentsInput, Prisma.UserUpdateWithoutEstablishmentsInput&gt;, Prisma.UserUncheckedUpdateWithoutEstablishmentsInput&gt;
+}
+
+export type UserCreateNestedOneWithoutPurchasesInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPurchasesNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPurchasesInput
+  upsert?: Prisma.UserUpsertWithoutPurchasesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutPurchasesInput, Prisma.UserUpdateWithoutPurchasesInput&gt;, Prisma.UserUncheckedUpdateWithoutPurchasesInput&gt;
+}
+
+export type UserCreateNestedOneWithoutCouponsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCouponsInput, Prisma.UserUncheckedCreateWithoutCouponsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCouponsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutCouponsInput, Prisma.UserUncheckedCreateWithoutCouponsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCouponsInput
+  upsert?: Prisma.UserUpsertWithoutCouponsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutCouponsInput, Prisma.UserUpdateWithoutCouponsInput&gt;, Prisma.UserUncheckedUpdateWithoutCouponsInput&gt;
+}
+
+export type UserCreateNestedOneWithoutPointsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutPointsInput, Prisma.UserUncheckedCreateWithoutPointsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPointsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPointsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutPointsInput, Prisma.UserUncheckedCreateWithoutPointsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPointsInput
+  upsert?: Prisma.UserUpsertWithoutPointsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutPointsInput, Prisma.UserUpdateWithoutPointsInput&gt;, Prisma.UserUncheckedUpdateWithoutPointsInput&gt;
+}
+
+export type UserCreateNestedOneWithoutRewardRedemptionsInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutRewardRedemptionsInput, Prisma.UserUncheckedCreateWithoutRewardRedemptionsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRewardRedemptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRewardRedemptionsNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.UserCreateWithoutRewardRedemptionsInput, Prisma.UserUncheckedCreateWithoutRewardRedemptionsInput&gt;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRewardRedemptionsInput
+  upsert?: Prisma.UserUpsertWithoutRewardRedemptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR&lt;Prisma.XOR&lt;Prisma.UserUpdateToOneWithWhereWithoutRewardRedemptionsInput, Prisma.UserUpdateWithoutRewardRedemptionsInput&gt;, Prisma.UserUncheckedUpdateWithoutRewardRedemptionsInput&gt;
+}
+
+export type UserCreateWithoutProfilesInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutProfilesInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutProfilesInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutProfilesInput, Prisma.UserUncheckedCreateWithoutProfilesInput&gt;
+}
+
+export type UserUpsertWithoutProfilesInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutProfilesInput, Prisma.UserUncheckedUpdateWithoutProfilesInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutProfilesInput, Prisma.UserUncheckedCreateWithoutProfilesInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProfilesInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutProfilesInput, Prisma.UserUncheckedUpdateWithoutProfilesInput&gt;
+}
+
+export type UserUpdateWithoutProfilesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProfilesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCampaignsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCampaignsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCampaignsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignsInput, Prisma.UserUncheckedCreateWithoutCampaignsInput&gt;
+}
+
+export type UserUpsertWithoutCampaignsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutCampaignsInput, Prisma.UserUncheckedUpdateWithoutCampaignsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignsInput, Prisma.UserUncheckedCreateWithoutCampaignsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCampaignsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutCampaignsInput, Prisma.UserUncheckedUpdateWithoutCampaignsInput&gt;
+}
+
+export type UserUpdateWithoutCampaignsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCampaignsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCampaignTargetsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCampaignTargetsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCampaignTargetsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignTargetsInput, Prisma.UserUncheckedCreateWithoutCampaignTargetsInput&gt;
+}
+
+export type UserUpsertWithoutCampaignTargetsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutCampaignTargetsInput, Prisma.UserUncheckedUpdateWithoutCampaignTargetsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCampaignTargetsInput, Prisma.UserUncheckedCreateWithoutCampaignTargetsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCampaignTargetsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutCampaignTargetsInput, Prisma.UserUncheckedUpdateWithoutCampaignTargetsInput&gt;
+}
+
+export type UserUpdateWithoutCampaignTargetsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCampaignTargetsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutEstablishmentsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutEstablishmentsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutEstablishmentsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutEstablishmentsInput, Prisma.UserUncheckedCreateWithoutEstablishmentsInput&gt;
+}
+
+export type UserUpsertWithoutEstablishmentsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutEstablishmentsInput, Prisma.UserUncheckedUpdateWithoutEstablishmentsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutEstablishmentsInput, Prisma.UserUncheckedCreateWithoutEstablishmentsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutEstablishmentsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutEstablishmentsInput, Prisma.UserUncheckedUpdateWithoutEstablishmentsInput&gt;
+}
+
+export type UserUpdateWithoutEstablishmentsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutEstablishmentsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPurchasesInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPurchasesInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPurchasesInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput&gt;
+}
+
+export type UserUpsertWithoutPurchasesInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutPurchasesInput, Prisma.UserUncheckedUpdateWithoutPurchasesInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutPurchasesInput, Prisma.UserUncheckedCreateWithoutPurchasesInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPurchasesInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutPurchasesInput, Prisma.UserUncheckedUpdateWithoutPurchasesInput&gt;
+}
+
+export type UserUpdateWithoutPurchasesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPurchasesInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCouponsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCouponsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCouponsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCouponsInput, Prisma.UserUncheckedCreateWithoutCouponsInput&gt;
+}
+
+export type UserUpsertWithoutCouponsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutCouponsInput, Prisma.UserUncheckedUpdateWithoutCouponsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutCouponsInput, Prisma.UserUncheckedCreateWithoutCouponsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCouponsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutCouponsInput, Prisma.UserUncheckedUpdateWithoutCouponsInput&gt;
+}
+
+export type UserUpdateWithoutCouponsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCouponsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPointsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPointsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPointsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutPointsInput, Prisma.UserUncheckedCreateWithoutPointsInput&gt;
+}
+
+export type UserUpsertWithoutPointsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutPointsInput, Prisma.UserUncheckedUpdateWithoutPointsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutPointsInput, Prisma.UserUncheckedCreateWithoutPointsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPointsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutPointsInput, Prisma.UserUncheckedUpdateWithoutPointsInput&gt;
+}
+
+export type UserUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPointsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  rewardRedemptions?: Prisma.RewardRedemptionUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutRewardRedemptionsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponCreateNestedManyWithoutUserInput
+  points?: Prisma.PointCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutRewardRedemptionsInput &#x3D; {
+  id?: string
+  authUserId: string
+  name: string
+  email: string
+  role: $Enums.Role
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profiles?: Prisma.ProfileUncheckedCreateNestedManyWithoutUserInput
+  campaigns?: Prisma.CampaignUncheckedCreateNestedManyWithoutUserInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedCreateNestedManyWithoutUserInput
+  establishments?: Prisma.EstablishmentUncheckedCreateNestedManyWithoutUserInput
+  purchases?: Prisma.PurchaseUncheckedCreateNestedManyWithoutUserInput
+  coupons?: Prisma.CouponUncheckedCreateNestedManyWithoutUserInput
+  points?: Prisma.PointUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutRewardRedemptionsInput &#x3D; {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutRewardRedemptionsInput, Prisma.UserUncheckedCreateWithoutRewardRedemptionsInput&gt;
+}
+
+export type UserUpsertWithoutRewardRedemptionsInput &#x3D; {
+  update: Prisma.XOR&lt;Prisma.UserUpdateWithoutRewardRedemptionsInput, Prisma.UserUncheckedUpdateWithoutRewardRedemptionsInput&gt;
+  create: Prisma.XOR&lt;Prisma.UserCreateWithoutRewardRedemptionsInput, Prisma.UserUncheckedCreateWithoutRewardRedemptionsInput&gt;
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRewardRedemptionsInput &#x3D; {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR&lt;Prisma.UserUpdateWithoutRewardRedemptionsInput, Prisma.UserUncheckedUpdateWithoutRewardRedemptionsInput&gt;
+}
+
+export type UserUpdateWithoutRewardRedemptionsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRewardRedemptionsInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profiles?: Prisma.ProfileUncheckedUpdateManyWithoutUserNestedInput
+  campaigns?: Prisma.CampaignUncheckedUpdateManyWithoutUserNestedInput
+  campaignTargets?: Prisma.CampaignTargetUncheckedUpdateManyWithoutUserNestedInput
+  establishments?: Prisma.EstablishmentUncheckedUpdateManyWithoutUserNestedInput
+  purchases?: Prisma.PurchaseUncheckedUpdateManyWithoutUserNestedInput
+  coupons?: Prisma.CouponUncheckedUpdateManyWithoutUserNestedInput
+  points?: Prisma.PointUncheckedUpdateManyWithoutUserNestedInput
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType &#x3D; {
+  profiles: number
+  campaigns: number
+  campaignTargets: number
+  establishments: number
+  purchases: number
+  coupons: number
+  points: number
+  rewardRedemptions: number
+}
+
+export type UserCountOutputTypeSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  profiles?: boolean | UserCountOutputTypeCountProfilesArgs
+  campaigns?: boolean | UserCountOutputTypeCountCampaignsArgs
+  campaignTargets?: boolean | UserCountOutputTypeCountCampaignTargetsArgs
+  establishments?: boolean | UserCountOutputTypeCountEstablishmentsArgs
+  purchases?: boolean | UserCountOutputTypeCountPurchasesArgs
+  coupons?: boolean | UserCountOutputTypeCountCouponsArgs
+  points?: boolean | UserCountOutputTypeCountPointsArgs
+  rewardRedemptions?: boolean | UserCountOutputTypeCountRewardRedemptionsArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect&lt;ExtArgs&gt; | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProfilesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.ProfileWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCampaignsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CampaignWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCampaignTargetsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CampaignTargetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountEstablishmentsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.EstablishmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPurchasesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PurchaseWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCouponsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CouponWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.PointWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRewardRedemptionsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.RewardRedemptionWhereInput
+}
+
+
+export type UserSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  authUserId?: boolean
+  name?: boolean
+  email?: boolean
+  role?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  profiles?: boolean | Prisma.User$profilesArgs&lt;ExtArgs&gt;
+  campaigns?: boolean | Prisma.User$campaignsArgs&lt;ExtArgs&gt;
+  campaignTargets?: boolean | Prisma.User$campaignTargetsArgs&lt;ExtArgs&gt;
+  establishments?: boolean | Prisma.User$establishmentsArgs&lt;ExtArgs&gt;
+  purchases?: boolean | Prisma.User$purchasesArgs&lt;ExtArgs&gt;
+  coupons?: boolean | Prisma.User$couponsArgs&lt;ExtArgs&gt;
+  points?: boolean | Prisma.User$pointsArgs&lt;ExtArgs&gt;
+  rewardRedemptions?: boolean | Prisma.User$rewardRedemptionsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;user&quot;]&gt;
+
+export type UserSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  authUserId?: boolean
+  name?: boolean
+  email?: boolean
+  role?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;user&quot;]&gt;
+
+export type UserSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  authUserId?: boolean
+  name?: boolean
+  email?: boolean
+  role?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs[&quot;result&quot;][&quot;user&quot;]&gt;
+
+export type UserSelectScalar &#x3D; {
+  id?: boolean
+  authUserId?: boolean
+  name?: boolean
+  email?: boolean
+  role?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}
+
+export type UserOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;authUserId&quot; | &quot;name&quot; | &quot;email&quot; | &quot;role&quot; | &quot;createdAt&quot; | &quot;updatedAt&quot;, ExtArgs[&quot;result&quot;][&quot;user&quot;]&gt;
+export type UserInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  profiles?: boolean | Prisma.User$profilesArgs&lt;ExtArgs&gt;
+  campaigns?: boolean | Prisma.User$campaignsArgs&lt;ExtArgs&gt;
+  campaignTargets?: boolean | Prisma.User$campaignTargetsArgs&lt;ExtArgs&gt;
+  establishments?: boolean | Prisma.User$establishmentsArgs&lt;ExtArgs&gt;
+  purchases?: boolean | Prisma.User$purchasesArgs&lt;ExtArgs&gt;
+  coupons?: boolean | Prisma.User$couponsArgs&lt;ExtArgs&gt;
+  points?: boolean | Prisma.User$pointsArgs&lt;ExtArgs&gt;
+  rewardRedemptions?: boolean | Prisma.User$rewardRedemptionsArgs&lt;ExtArgs&gt;
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs&lt;ExtArgs&gt;
+}
+export type UserIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+export type UserIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {}
+
+export type $UserPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;User&quot;
+  objects: {
+    profiles: Prisma.$ProfilePayload&lt;ExtArgs&gt;[]
+    campaigns: Prisma.$CampaignPayload&lt;ExtArgs&gt;[]
+    campaignTargets: Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;[]
+    establishments: Prisma.$EstablishmentPayload&lt;ExtArgs&gt;[]
+    purchases: Prisma.$PurchasePayload&lt;ExtArgs&gt;[]
+    coupons: Prisma.$CouponPayload&lt;ExtArgs&gt;[]
+    points: Prisma.$PointPayload&lt;ExtArgs&gt;[]
+    rewardRedemptions: Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;[]
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    authUserId: string
+    name: string
+    email: string
+    role: $Enums.Role
+    createdAt: Date
+    updatedAt: Date
+  }, ExtArgs[&quot;result&quot;][&quot;user&quot;]&gt;
+  composites: {}
+}
+
+export type UserGetPayload&lt;S extends boolean | null | undefined | UserDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$UserPayload, S&gt;
+
+export type UserCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;UserFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: UserCountAggregateInputType | true
+  }
+
+export interface UserDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;User&#x27;], meta: { name: &#x27;User&#x27; } }
+  /**
+   * Find zero or one User that matches the filter.
+   * @param {UserFindUniqueArgs} args - Arguments to find a User
+   * @example
+   * // Get one User
+   * const user &#x3D; await prisma.user.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends UserFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, UserFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one User that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {UserFindUniqueOrThrowArgs} args - Arguments to find a User
+   * @example
+   * // Get one User
+   * const user &#x3D; await prisma.user.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends UserFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, UserFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first User that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserFindFirstArgs} args - Arguments to find a User
+   * @example
+   * // Get one User
+   * const user &#x3D; await prisma.user.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends UserFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first User that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserFindFirstOrThrowArgs} args - Arguments to find a User
+   * @example
+   * // Get one User
+   * const user &#x3D; await prisma.user.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends UserFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Users that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Users
+   * const users &#x3D; await prisma.user.findMany()
+   * 
+   * // Get first 10 Users
+   * const users &#x3D; await prisma.user.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const userWithIdOnly &#x3D; await prisma.user.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends UserFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a User.
+   * @param {UserCreateArgs} args - Arguments to create a User.
+   * @example
+   * // Create one User
+   * const User &#x3D; await prisma.user.create({
+   *   data: {
+   *     // ... data to create a User
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends UserCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, UserCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Users.
+   * @param {UserCreateManyArgs} args - Arguments to create many Users.
+   * @example
+   * // Create many Users
+   * const user &#x3D; await prisma.user.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends UserCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Users and returns the data saved in the database.
+   * @param {UserCreateManyAndReturnArgs} args - Arguments to create many Users.
+   * @example
+   * // Create many Users
+   * const user &#x3D; await prisma.user.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Users and only return the &#x60;id&#x60;
+   * const userWithIdOnly &#x3D; await prisma.user.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends UserCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a User.
+   * @param {UserDeleteArgs} args - Arguments to delete one User.
+   * @example
+   * // Delete one User
+   * const User &#x3D; await prisma.user.delete({
+   *   where: {
+   *     // ... filter to delete one User
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends UserDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, UserDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one User.
+   * @param {UserUpdateArgs} args - Arguments to update one User.
+   * @example
+   * // Update one User
+   * const user &#x3D; await prisma.user.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends UserUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, UserUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Users.
+   * @param {UserDeleteManyArgs} args - Arguments to filter Users to delete.
+   * @example
+   * // Delete a few Users
+   * const { count } &#x3D; await prisma.user.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends UserDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, UserDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Users.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Users
+   * const user &#x3D; await prisma.user.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends UserUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, UserUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Users and returns the data updated in the database.
+   * @param {UserUpdateManyAndReturnArgs} args - Arguments to update many Users.
+   * @example
+   * // Update many Users
+   * const user &#x3D; await prisma.user.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Users and only return the &#x60;id&#x60;
+   * const userWithIdOnly &#x3D; await prisma.user.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends UserUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, UserUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one User.
+   * @param {UserUpsertArgs} args - Arguments to update or create a User.
+   * @example
+   * // Update or create a User
+   * const user &#x3D; await prisma.user.upsert({
+   *   create: {
+   *     // ... data to create a User
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the User we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends UserUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, UserUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Users.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserCountArgs} args - Arguments to filter Users to count.
+   * @example
+   * // Count the number of Users
+   * const count &#x3D; await prisma.user.count({
+   *   where: {
+   *     // ... the filter for the Users we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends UserCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, UserCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], UserCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a User.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends UserAggregateArgs&gt;(args: Prisma.Subset&lt;T, UserAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetUserAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by User.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {UserGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends UserGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: UserGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: UserGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, UserGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetUserGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the User model
+ */
+readonly fields: UserFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for User.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__UserClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  profiles&lt;T extends Prisma.User$profilesArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$profilesArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$ProfilePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  campaigns&lt;T extends Prisma.User$campaignsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$campaignsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  campaignTargets&lt;T extends Prisma.User$campaignTargetsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$campaignTargetsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  establishments&lt;T extends Prisma.User$establishmentsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$establishmentsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$EstablishmentPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  purchases&lt;T extends Prisma.User$purchasesArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$purchasesArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PurchasePayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  coupons&lt;T extends Prisma.User$couponsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$couponsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CouponPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  points&lt;T extends Prisma.User$pointsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$pointsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$PointPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  rewardRedemptions&lt;T extends Prisma.User$rewardRedemptionsArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.User$rewardRedemptionsArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$RewardRedemptionPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt; | Null&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the User model
+ */
+export interface UserFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;String&#x27;&gt;
+  readonly authUserId: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;String&#x27;&gt;
+  readonly name: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;String&#x27;&gt;
+  readonly email: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;String&#x27;&gt;
+  readonly role: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;Role&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;DateTime&#x27;&gt;
+  readonly updatedAt: Prisma.FieldRef&lt;&quot;User&quot;, &#x27;DateTime&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * User findUnique
+ */
+export type UserFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which User to fetch.
+   */
+  where: Prisma.UserWhereUniqueInput
+}
+
+/**
+ * User findUniqueOrThrow
+ */
+export type UserFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which User to fetch.
+   */
+  where: Prisma.UserWhereUniqueInput
+}
+
+/**
+ * User findFirst
+ */
+export type UserFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which User to fetch.
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Users to fetch.
+   */
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Users.
+   */
+  cursor?: Prisma.UserWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Users from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Users.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Users.
+   */
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
+ * User findFirstOrThrow
+ */
+export type UserFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which User to fetch.
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Users to fetch.
+   */
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Users.
+   */
+  cursor?: Prisma.UserWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Users from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Users.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Users.
+   */
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
+ * User findMany
+ */
+export type UserFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Users to fetch.
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Users to fetch.
+   */
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Users.
+   */
+  cursor?: Prisma.UserWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Users from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Users.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Users.
+   */
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
+ * User create
+ */
+export type UserCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a User.
+   */
+  data: Prisma.XOR&lt;Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput&gt;
+}
+
+/**
+ * User createMany
+ */
+export type UserCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Users.
+   */
+  data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * User createManyAndReturn
+ */
+export type UserCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Users.
+   */
+  data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * User update
+ */
+export type UserUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a User.
+   */
+  data: Prisma.XOR&lt;Prisma.UserUpdateInput, Prisma.UserUncheckedUpdateInput&gt;
+  /**
+   * Choose, which User to update.
+   */
+  where: Prisma.UserWhereUniqueInput
+}
+
+/**
+ * User updateMany
+ */
+export type UserUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Users.
+   */
+  data: Prisma.XOR&lt;Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Users to update
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * Limit how many Users to update.
+   */
+  limit?: number
+}
+
+/**
+ * User updateManyAndReturn
+ */
+export type UserUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Users.
+   */
+  data: Prisma.XOR&lt;Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Users to update
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * Limit how many Users to update.
+   */
+  limit?: number
+}
+
+/**
+ * User upsert
+ */
+export type UserUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the User to update in case it exists.
+   */
+  where: Prisma.UserWhereUniqueInput
+  /**
+   * In case the User found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new User with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput&gt;
+  /**
+   * In case the User was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.UserUpdateInput, Prisma.UserUncheckedUpdateInput&gt;
+}
+
+/**
+ * User delete
+ */
+export type UserDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which User to delete.
+   */
+  where: Prisma.UserWhereUniqueInput
+}
+
+/**
+ * User deleteMany
+ */
+export type UserDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Users to delete
+   */
+  where?: Prisma.UserWhereInput
+  /**
+   * Limit how many Users to delete.
+   */
+  limit?: number
+}
+
+/**
+ * User.profiles
+ */
+export type User$profilesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Profile
+   */
+  select?: Prisma.ProfileSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Profile
+   */
+  omit?: Prisma.ProfileOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProfileInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.ProfileWhereInput
+  orderBy?: Prisma.ProfileOrderByWithRelationInput | Prisma.ProfileOrderByWithRelationInput[]
+  cursor?: Prisma.ProfileWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProfileScalarFieldEnum | Prisma.ProfileScalarFieldEnum[]
+}
+
+/**
+ * User.campaigns
+ */
+export type User$campaignsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Campaign
+   */
+  select?: Prisma.CampaignSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Campaign
+   */
+  omit?: Prisma.CampaignOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CampaignWhereInput
+  orderBy?: Prisma.CampaignOrderByWithRelationInput | Prisma.CampaignOrderByWithRelationInput[]
+  cursor?: Prisma.CampaignWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CampaignScalarFieldEnum | Prisma.CampaignScalarFieldEnum[]
+}
+
+/**
+ * User.campaignTargets
+ */
+export type User$campaignTargetsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CampaignTargetWhereInput
+  orderBy?: Prisma.CampaignTargetOrderByWithRelationInput | Prisma.CampaignTargetOrderByWithRelationInput[]
+  cursor?: Prisma.CampaignTargetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CampaignTargetScalarFieldEnum | Prisma.CampaignTargetScalarFieldEnum[]
+}
+
+/**
+ * User.establishments
+ */
+export type User$establishmentsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Establishment
+   */
+  select?: Prisma.EstablishmentSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Establishment
+   */
+  omit?: Prisma.EstablishmentOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstablishmentInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.EstablishmentWhereInput
+  orderBy?: Prisma.EstablishmentOrderByWithRelationInput | Prisma.EstablishmentOrderByWithRelationInput[]
+  cursor?: Prisma.EstablishmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EstablishmentScalarFieldEnum | Prisma.EstablishmentScalarFieldEnum[]
+}
+
+/**
+ * User.purchases
+ */
+export type User$purchasesArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Purchase
+   */
+  select?: Prisma.PurchaseSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Purchase
+   */
+  omit?: Prisma.PurchaseOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PurchaseWhereInput
+  orderBy?: Prisma.PurchaseOrderByWithRelationInput | Prisma.PurchaseOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseScalarFieldEnum | Prisma.PurchaseScalarFieldEnum[]
+}
+
+/**
+ * User.coupons
+ */
+export type User$couponsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Coupon
+   */
+  select?: Prisma.CouponSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Coupon
+   */
+  omit?: Prisma.CouponOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CouponInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.CouponWhereInput
+  orderBy?: Prisma.CouponOrderByWithRelationInput | Prisma.CouponOrderByWithRelationInput[]
+  cursor?: Prisma.CouponWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CouponScalarFieldEnum | Prisma.CouponScalarFieldEnum[]
+}
+
+/**
+ * User.points
+ */
+export type User$pointsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Point
+   */
+  select?: Prisma.PointSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Point
+   */
+  omit?: Prisma.PointOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PointInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.PointWhereInput
+  orderBy?: Prisma.PointOrderByWithRelationInput | Prisma.PointOrderByWithRelationInput[]
+  cursor?: Prisma.PointWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PointScalarFieldEnum | Prisma.PointScalarFieldEnum[]
+}
+
+/**
+ * User.rewardRedemptions
+ */
+export type User$rewardRedemptionsArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the RewardRedemption
+   */
+  select?: Prisma.RewardRedemptionSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the RewardRedemption
+   */
+  omit?: Prisma.RewardRedemptionOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RewardRedemptionInclude&lt;ExtArgs&gt; | null
+  where?: Prisma.RewardRedemptionWhereInput
+  orderBy?: Prisma.RewardRedemptionOrderByWithRelationInput | Prisma.RewardRedemptionOrderByWithRelationInput[]
+  cursor?: Prisma.RewardRedemptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RewardRedemptionScalarFieldEnum | Prisma.RewardRedemptionScalarFieldEnum[]
+}
+
+/**
+ * User without action
+ */
+export type UserDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'UserFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,6 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
 
+/** Dados enviados para autenticação do usuário. */
 export class AuthDTO {
   @ApiProperty({
     example: 'peterparker@gmail.com',

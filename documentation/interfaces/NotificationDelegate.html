@@ -1,0 +1,3347 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  NotificationDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt;</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/Notification.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#fields" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">fields</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#aggregate" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">aggregate</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#count" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">count</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#create" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">create</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#createManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">createManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#delete" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">delete</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#deleteMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">deleteMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirst" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirst</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findFirstOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findFirstOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUnique" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUnique</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#findUniqueOrThrow" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">findUniqueOrThrow</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#groupBy" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">groupBy</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#update" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">update</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateMany" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateMany</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#updateManyAndReturn" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">updateManyAndReturn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#upsert" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">upsert</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="aggregate"></a>
+                    <span class="name">
+                        <span ><b>aggregate</b></span>
+                        <a href="#aggregate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>aggregate&lt;T&gt;(args: Prisma.Subset<T | NotificationAggregateArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="768"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:768</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Allows you to perform aggregations operations on a Notification.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Ordered by age ascending
+// Where email contains prisma.io
+// Limited to the 10 users
+const aggregations = await prisma.user.aggregate({
+  _avg: {
+    age: true,
+  },
+  where: {
+    email: {
+      contains: &quot;prisma.io&quot;,
+    },
+  },
+  orderBy: {
+    age: &quot;asc&quot;,
+  },
+  take: 10,
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | NotificationAggregateArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Select which aggregations you would like to apply and on what fields.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;GetNotificationAggregateType&lt;T&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>count&lt;T&gt;(args?: Prisma.Subset<T | NotificationCountArgs>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="734"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:734</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Count the number of Notifications.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Count the number of Notifications
+const count = await prisma.notification.count({
+  where: {
+    // ... the filter for the Notifications we want to count
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.Subset&lt;T | NotificationCountArgs&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Notifications to count.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../miscellaneous/typealiases.html#PrismaPromise" target="_self" >Prisma.PrismaPromise&lt;unknown&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>create&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationCreateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="567"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:567</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create a Notification.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create one Notification
+const Notification = await prisma.notification.create({
+  data: {
+    // ... data to create a Notification
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationCreateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create a Notification.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, create, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createMany"></a>
+                    <span class="name">
+                        <span ><b>createMany</b></span>
+                        <a href="#createMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createMany&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationCreateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="581"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:581</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Notifications.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Notifications
+const notification = await prisma.notification.createMany({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationCreateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Notifications.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>createManyAndReturn</b></span>
+                        <a href="#createManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createManyAndReturn&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationCreateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="605"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:605</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create many Notifications and returns the data saved in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Create many Notifications
+const notification = await prisma.notification.createManyAndReturn({
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Create many Notifications and only return the <code>id</code>
+const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
+  select: { id: true },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to create many Notifications.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, createManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationDeleteArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="619"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:619</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a Notification.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete one Notification
+const Notification = await prisma.notification.delete({
+  where: {
+    // ... filter to delete one Notification
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationDeleteArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to delete one Notification.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, delete, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteMany"></a>
+                    <span class="name">
+                        <span ><b>deleteMany</b></span>
+                        <a href="#deleteMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteMany&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationDeleteManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="650"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:650</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete zero or more Notifications.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Delete a few Notifications
+const { count } = await prisma.notification.deleteMany({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationDeleteManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter Notifications to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirst"></a>
+                    <span class="name">
+                        <span ><b>findFirst</b></span>
+                        <a href="#findFirst"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirst&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationFindFirstArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="519"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:519</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Notification that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Notification
+const notification = await prisma.notification.findFirst({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationFindFirstArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Notification</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findFirstOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findFirstOrThrow</b></span>
+                        <a href="#findFirstOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findFirstOrThrow&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationFindFirstOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="535"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:535</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find the first Notification that matches the filter or
+throw <code>PrismaKnownClientError</code> with <code>P2025</code> code if no matches were found.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Notification
+const notification = await prisma.notification.findFirstOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Notification</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, findFirstOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findMany"></a>
+                    <span class="name">
+                        <span ><b>findMany</b></span>
+                        <a href="#findMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findMany&lt;T&gt;(args?: Prisma.SelectSubset<T | NotificationFindManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="553"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:553</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or more Notifications that matches the filter.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get all Notifications
+const notifications = await prisma.notification.findMany()</code></pre></div><p>// Get first 10 Notifications
+const notifications = await prisma.notification.findMany({ take: 10 })</p>
+<p>// Only select the <code>id</code>
+const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationFindManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to filter and select certain fields only.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, findMany, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUnique"></a>
+                    <span class="name">
+                        <span ><b>findUnique</b></span>
+                        <a href="#findUnique"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUnique&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationFindUniqueArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="490"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:490</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find zero or one Notification that matches the filter.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Notification
+const notification = await prisma.notification.findUnique({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationFindUniqueArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Notification</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult | null, undefined, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findUniqueOrThrow"></a>
+                    <span class="name">
+                        <span ><b>findUniqueOrThrow</b></span>
+                        <a href="#findUniqueOrThrow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>findUniqueOrThrow&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationFindUniqueOrThrowArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="504"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:504</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Find one Notification that matches the filter or throw an error with <code>error.code=&#39;P2025&#39;</code>
+if no matches were found.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Get one Notification
+const notification = await prisma.notification.findUniqueOrThrow({
+  where: {
+    // ... provide filter here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to find a Notification</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, findUniqueOrThrow, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupBy"></a>
+                    <span class="name">
+                        <span ><b>groupBy</b></span>
+                        <a href="#groupBy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>groupBy&lt;T, HasSelectOrTake, OrderByArg, OrderFields, ByFields, ByValid, HavingFields, HavingValid, ByEmpty, InputErrors&gt;(args: Prisma.SubsetIntersection<T & NotificationGroupByArgs & OrderByArg> & InputErrors)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="788"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:788</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                                    <li>HasSelectOrTake</li>
+                                    <li>OrderByArg</li>
+                                    <li>OrderFields</li>
+                                    <li>ByFields</li>
+                                    <li>ByValid</li>
+                                    <li>HavingFields</li>
+                                    <li>HavingValid</li>
+                                    <li>ByEmpty</li>
+                                    <li>InputErrors</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Group by Notification.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Group by city, order by createdAt, get count
+const result = await prisma.user.groupBy({
+  by: [&#39;city&#39;, &#39;createdAt&#39;],
+  orderBy: {
+    createdAt: true
+  },
+  _count: {
+    _all: true
+  },
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SubsetIntersection&lt;T &amp; NotificationGroupByArgs &amp; OrderByArg&gt; &amp; InputErrors</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Group by arguments.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>update&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationUpdateArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="636"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:636</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update one Notification.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update one Notification
+const notification = await prisma.notification.update({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationUpdateArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one Notification.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, update, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateMany"></a>
+                    <span class="name">
+                        <span ><b>updateMany</b></span>
+                        <a href="#updateMany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateMany&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationUpdateManyArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="669"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:669</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Notifications.
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Notifications
+const notification = await prisma.notification.updateMany({
+  where: {
+    // ... provide filter here
+  },
+  data: {
+    // ... provide data here
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationUpdateManyArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update one or more rows.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateManyAndReturn"></a>
+                    <span class="name">
+                        <span ><b>updateManyAndReturn</b></span>
+                        <a href="#updateManyAndReturn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateManyAndReturn&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationUpdateManyAndReturnArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="699"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:699</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Update zero or more Notifications and returns the data updated in the database.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update many Notifications
+const notification = await prisma.notification.updateManyAndReturn({
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})</code></pre></div><p>// Update zero or more Notifications and only return the <code>id</code>
+const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
+  select: { id: true },
+  where: {
+    // ... provide filter here
+  },
+  data: [
+    // ... provide data here
+  ]
+})
+Note, that providing <code>undefined</code> is treated as the value not being there.
+Read more here: <a href="https://pris.ly/d/null-undefined">https://pris.ly/d/null-undefined</a></p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update many Notifications.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, updateManyAndReturn, GlobalOmitOptions&gt;&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsert"></a>
+                    <span class="name">
+                        <span ><b>upsert</b></span>
+                        <a href="#upsert"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upsert&lt;T&gt;(args: Prisma.SelectSubset<T | NotificationUpsertArgs<ExtArgs>>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="718"
+                                    class="link-to-prism">generated/prisma/models/Notification.ts:718</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Create or update one Notification.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">// Update or create a Notification
+const notification = await prisma.notification.upsert({
+  create: {
+    // ... data to create a Notification
+  },
+  update: {
+    // ... in case it already exists, update
+  },
+  where: {
+    // ... the filter for the Notification we want to update
+  }
+})</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>args</td>
+                                            <td>
+                                                        <code>Prisma.SelectSubset&lt;T | NotificationUpsertArgs&lt;ExtArgs&gt;&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Arguments to update or create a Notification.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Prisma__NotificationClient.html" target="_self" >Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, upsert, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-indexables">
+    <h3 id="inputs">Indexable</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <code>[K: symbol]:    <code>{ types: Prisma.TypeMap[&#x27;model&#x27;][&#x27;Notification&#x27;]; meta: { name: Notification } }</code>
+</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="477" class="link-to-prism">generated/prisma/models/Notification.ts:477</a></div>
+                            </td>
+                        </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="fields"></a>
+                                <span class="name "><b>fields</b>
+                                    <a href="#fields">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>fields:         <code><a href="../interfaces/NotificationFieldRefs.html" target="_self" >NotificationFieldRefs</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../interfaces/NotificationFieldRefs.html" target="_self" >NotificationFieldRefs</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="849" class="link-to-prism">generated/prisma/models/Notification.ts:849</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Fields of the Notification model</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model Notification
+ * 
+ */
+export type NotificationModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$NotificationPayload&gt;
+
+export type AggregateNotification &#x3D; {
+  _count: NotificationCountAggregateOutputType | null
+  _min: NotificationMinAggregateOutputType | null
+  _max: NotificationMaxAggregateOutputType | null
+}
+
+export type NotificationMinAggregateOutputType &#x3D; {
+  id: string | null
+  description: string | null
+  sentAt: Date | null
+  campaignId: string | null
+}
+
+export type NotificationMaxAggregateOutputType &#x3D; {
+  id: string | null
+  description: string | null
+  sentAt: Date | null
+  campaignId: string | null
+}
+
+export type NotificationCountAggregateOutputType &#x3D; {
+  id: number
+  description: number
+  sentAt: number
+  campaignId: number
+  _all: number
+}
+
+
+export type NotificationMinAggregateInputType &#x3D; {
+  id?: true
+  description?: true
+  sentAt?: true
+  campaignId?: true
+}
+
+export type NotificationMaxAggregateInputType &#x3D; {
+  id?: true
+  description?: true
+  sentAt?: true
+  campaignId?: true
+}
+
+export type NotificationCountAggregateInputType &#x3D; {
+  id?: true
+  description?: true
+  sentAt?: true
+  campaignId?: true
+  _all?: true
+}
+
+export type NotificationAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Notification to aggregate.
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Notifications to fetch.
+   */
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.NotificationWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Notifications from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Notifications.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned Notifications
+  **/
+  _count?: true | NotificationCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: NotificationMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: NotificationMaxAggregateInputType
+}
+
+export type GetNotificationAggregateType&lt;T extends NotificationAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateNotification]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateNotification[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateNotification[P]&gt;
+}
+
+
+
+
+export type NotificationGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithAggregationInput | Prisma.NotificationOrderByWithAggregationInput[]
+  by: Prisma.NotificationScalarFieldEnum[] | Prisma.NotificationScalarFieldEnum
+  having?: Prisma.NotificationScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: NotificationCountAggregateInputType | true
+  _min?: NotificationMinAggregateInputType
+  _max?: NotificationMaxAggregateInputType
+}
+
+export type NotificationGroupByOutputType &#x3D; {
+  id: string
+  description: string
+  sentAt: Date
+  campaignId: string
+  _count: NotificationCountAggregateOutputType | null
+  _min: NotificationMinAggregateOutputType | null
+  _max: NotificationMaxAggregateOutputType | null
+}
+
+export type GetNotificationGroupByPayload&lt;T extends NotificationGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;NotificationGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof NotificationGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], NotificationGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], NotificationGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type NotificationWhereInput &#x3D; {
+  AND?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
+  OR?: Prisma.NotificationWhereInput[]
+  NOT?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Notification&quot;&gt; | string
+  description?: Prisma.StringFilter&lt;&quot;Notification&quot;&gt; | string
+  sentAt?: Prisma.DateTimeFilter&lt;&quot;Notification&quot;&gt; | Date | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Notification&quot;&gt; | string
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}
+
+export type NotificationOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  campaign?: Prisma.CampaignOrderByWithRelationInput
+}
+
+export type NotificationWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  AND?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
+  OR?: Prisma.NotificationWhereInput[]
+  NOT?: Prisma.NotificationWhereInput | Prisma.NotificationWhereInput[]
+  description?: Prisma.StringFilter&lt;&quot;Notification&quot;&gt; | string
+  sentAt?: Prisma.DateTimeFilter&lt;&quot;Notification&quot;&gt; | Date | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Notification&quot;&gt; | string
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}, &quot;id&quot;&gt;
+
+export type NotificationOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  _count?: Prisma.NotificationCountOrderByAggregateInput
+  _max?: Prisma.NotificationMaxOrderByAggregateInput
+  _min?: Prisma.NotificationMinOrderByAggregateInput
+}
+
+export type NotificationScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.NotificationScalarWhereWithAggregatesInput | Prisma.NotificationScalarWhereWithAggregatesInput[]
+  OR?: Prisma.NotificationScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.NotificationScalarWhereWithAggregatesInput | Prisma.NotificationScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;Notification&quot;&gt; | string
+  description?: Prisma.StringWithAggregatesFilter&lt;&quot;Notification&quot;&gt; | string
+  sentAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;Notification&quot;&gt; | Date | string
+  campaignId?: Prisma.UuidWithAggregatesFilter&lt;&quot;Notification&quot;&gt; | string
+}
+
+export type NotificationCreateInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+  campaign: Prisma.CampaignCreateNestedOneWithoutNotificationsInput
+}
+
+export type NotificationUncheckedCreateInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+  campaignId: string
+}
+
+export type NotificationUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutNotificationsNestedInput
+}
+
+export type NotificationUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type NotificationCreateManyInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+  campaignId: string
+}
+
+export type NotificationUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotificationUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type NotificationListRelationFilter &#x3D; {
+  every?: Prisma.NotificationWhereInput
+  some?: Prisma.NotificationWhereInput
+  none?: Prisma.NotificationWhereInput
+}
+
+export type NotificationOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type NotificationCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type NotificationMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type NotificationMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  description?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type NotificationCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt; | Prisma.NotificationCreateWithoutCampaignInput[] | Prisma.NotificationUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutCampaignInput | Prisma.NotificationCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.NotificationCreateManyCampaignInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUncheckedCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt; | Prisma.NotificationCreateWithoutCampaignInput[] | Prisma.NotificationUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutCampaignInput | Prisma.NotificationCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.NotificationCreateManyCampaignInputEnvelope
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+}
+
+export type NotificationUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt; | Prisma.NotificationCreateWithoutCampaignInput[] | Prisma.NotificationUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutCampaignInput | Prisma.NotificationCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutCampaignInput | Prisma.NotificationUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.NotificationCreateManyCampaignInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutCampaignInput | Prisma.NotificationUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutCampaignInput | Prisma.NotificationUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+}
+
+export type NotificationUncheckedUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt; | Prisma.NotificationCreateWithoutCampaignInput[] | Prisma.NotificationUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.NotificationCreateOrConnectWithoutCampaignInput | Prisma.NotificationCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.NotificationUpsertWithWhereUniqueWithoutCampaignInput | Prisma.NotificationUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.NotificationCreateManyCampaignInputEnvelope
+  set?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  disconnect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  delete?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  connect?: Prisma.NotificationWhereUniqueInput | Prisma.NotificationWhereUniqueInput[]
+  update?: Prisma.NotificationUpdateWithWhereUniqueWithoutCampaignInput | Prisma.NotificationUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.NotificationUpdateManyWithWhereWithoutCampaignInput | Prisma.NotificationUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+}
+
+export type NotificationCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+}
+
+export type NotificationUncheckedCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+}
+
+export type NotificationCreateOrConnectWithoutCampaignInput &#x3D; {
+  where: Prisma.NotificationWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type NotificationCreateManyCampaignInputEnvelope &#x3D; {
+  data: Prisma.NotificationCreateManyCampaignInput | Prisma.NotificationCreateManyCampaignInput[]
+  skipDuplicates?: boolean
+}
+
+export type NotificationUpsertWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.NotificationWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.NotificationUpdateWithoutCampaignInput, Prisma.NotificationUncheckedUpdateWithoutCampaignInput&gt;
+  create: Prisma.XOR&lt;Prisma.NotificationCreateWithoutCampaignInput, Prisma.NotificationUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type NotificationUpdateWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.NotificationWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.NotificationUpdateWithoutCampaignInput, Prisma.NotificationUncheckedUpdateWithoutCampaignInput&gt;
+}
+
+export type NotificationUpdateManyWithWhereWithoutCampaignInput &#x3D; {
+  where: Prisma.NotificationScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyWithoutCampaignInput&gt;
+}
+
+export type NotificationScalarWhereInput &#x3D; {
+  AND?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  OR?: Prisma.NotificationScalarWhereInput[]
+  NOT?: Prisma.NotificationScalarWhereInput | Prisma.NotificationScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;Notification&quot;&gt; | string
+  description?: Prisma.StringFilter&lt;&quot;Notification&quot;&gt; | string
+  sentAt?: Prisma.DateTimeFilter&lt;&quot;Notification&quot;&gt; | Date | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;Notification&quot;&gt; | string
+}
+
+export type NotificationCreateManyCampaignInput &#x3D; {
+  id?: string
+  description: string
+  sentAt?: Date | string
+}
+
+export type NotificationUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotificationUncheckedUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NotificationUncheckedUpdateManyWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  sentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+
+export type NotificationSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  description?: boolean
+  sentAt?: boolean
+  campaignId?: boolean
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;notification&quot;]&gt;
+
+export type NotificationSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  description?: boolean
+  sentAt?: boolean
+  campaignId?: boolean
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;notification&quot;]&gt;
+
+export type NotificationSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  description?: boolean
+  sentAt?: boolean
+  campaignId?: boolean
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;notification&quot;]&gt;
+
+export type NotificationSelectScalar &#x3D; {
+  id?: boolean
+  description?: boolean
+  sentAt?: boolean
+  campaignId?: boolean
+}
+
+export type NotificationOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;description&quot; | &quot;sentAt&quot; | &quot;campaignId&quot;, ExtArgs[&quot;result&quot;][&quot;notification&quot;]&gt;
+export type NotificationInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type NotificationIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type NotificationIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $NotificationPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;Notification&quot;
+  objects: {
+    campaign: Prisma.$CampaignPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    description: string
+    sentAt: Date
+    campaignId: string
+  }, ExtArgs[&quot;result&quot;][&quot;notification&quot;]&gt;
+  composites: {}
+}
+
+export type NotificationGetPayload&lt;S extends boolean | null | undefined | NotificationDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload, S&gt;
+
+export type NotificationCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;NotificationFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: NotificationCountAggregateInputType | true
+  }
+
+export interface NotificationDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;Notification&#x27;], meta: { name: &#x27;Notification&#x27; } }
+  /**
+   * Find zero or one Notification that matches the filter.
+   * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+   * @example
+   * // Get one Notification
+   * const notification &#x3D; await prisma.notification.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends NotificationFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one Notification that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+   * @example
+   * // Get one Notification
+   * const notification &#x3D; await prisma.notification.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends NotificationFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Notification that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+   * @example
+   * // Get one Notification
+   * const notification &#x3D; await prisma.notification.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends NotificationFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first Notification that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+   * @example
+   * // Get one Notification
+   * const notification &#x3D; await prisma.notification.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends NotificationFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more Notifications that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all Notifications
+   * const notifications &#x3D; await prisma.notification.findMany()
+   * 
+   * // Get first 10 Notifications
+   * const notifications &#x3D; await prisma.notification.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const notificationWithIdOnly &#x3D; await prisma.notification.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends NotificationFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a Notification.
+   * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+   * @example
+   * // Create one Notification
+   * const Notification &#x3D; await prisma.notification.create({
+   *   data: {
+   *     // ... data to create a Notification
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends NotificationCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many Notifications.
+   * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+   * @example
+   * // Create many Notifications
+   * const notification &#x3D; await prisma.notification.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends NotificationCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many Notifications and returns the data saved in the database.
+   * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+   * @example
+   * // Create many Notifications
+   * const notification &#x3D; await prisma.notification.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Notifications and only return the &#x60;id&#x60;
+   * const notificationWithIdOnly &#x3D; await prisma.notification.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends NotificationCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a Notification.
+   * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+   * @example
+   * // Delete one Notification
+   * const Notification &#x3D; await prisma.notification.delete({
+   *   where: {
+   *     // ... filter to delete one Notification
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends NotificationDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one Notification.
+   * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+   * @example
+   * // Update one Notification
+   * const notification &#x3D; await prisma.notification.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends NotificationUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more Notifications.
+   * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+   * @example
+   * // Delete a few Notifications
+   * const { count } &#x3D; await prisma.notification.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends NotificationDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, NotificationDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Notifications.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many Notifications
+   * const notification &#x3D; await prisma.notification.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends NotificationUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more Notifications and returns the data updated in the database.
+   * @param {NotificationUpdateManyAndReturnArgs} args - Arguments to update many Notifications.
+   * @example
+   * // Update many Notifications
+   * const notification &#x3D; await prisma.notification.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Notifications and only return the &#x60;id&#x60;
+   * const notificationWithIdOnly &#x3D; await prisma.notification.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends NotificationUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one Notification.
+   * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+   * @example
+   * // Update or create a Notification
+   * const notification &#x3D; await prisma.notification.upsert({
+   *   create: {
+   *     // ... data to create a Notification
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the Notification we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends NotificationUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, NotificationUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__NotificationClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$NotificationPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of Notifications.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+   * @example
+   * // Count the number of Notifications
+   * const count &#x3D; await prisma.notification.count({
+   *   where: {
+   *     // ... the filter for the Notifications we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends NotificationCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, NotificationCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], NotificationCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a Notification.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends NotificationAggregateArgs&gt;(args: Prisma.Subset&lt;T, NotificationAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetNotificationAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by Notification.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {NotificationGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends NotificationGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: NotificationGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: NotificationGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, NotificationGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the Notification model
+ */
+readonly fields: NotificationFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for Notification.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__NotificationClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  campaign&lt;T extends Prisma.CampaignDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the Notification model
+ */
+export interface NotificationFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;Notification&quot;, &#x27;String&#x27;&gt;
+  readonly description: Prisma.FieldRef&lt;&quot;Notification&quot;, &#x27;String&#x27;&gt;
+  readonly sentAt: Prisma.FieldRef&lt;&quot;Notification&quot;, &#x27;DateTime&#x27;&gt;
+  readonly campaignId: Prisma.FieldRef&lt;&quot;Notification&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * Notification findUnique
+ */
+export type NotificationFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Notification to fetch.
+   */
+  where: Prisma.NotificationWhereUniqueInput
+}
+
+/**
+ * Notification findUniqueOrThrow
+ */
+export type NotificationFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Notification to fetch.
+   */
+  where: Prisma.NotificationWhereUniqueInput
+}
+
+/**
+ * Notification findFirst
+ */
+export type NotificationFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Notification to fetch.
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Notifications to fetch.
+   */
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Notifications.
+   */
+  cursor?: Prisma.NotificationWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Notifications from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Notifications.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Notifications.
+   */
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Notification findFirstOrThrow
+ */
+export type NotificationFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Notification to fetch.
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Notifications to fetch.
+   */
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for Notifications.
+   */
+  cursor?: Prisma.NotificationWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Notifications from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Notifications.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Notifications.
+   */
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Notification findMany
+ */
+export type NotificationFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which Notifications to fetch.
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of Notifications to fetch.
+   */
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing Notifications.
+   */
+  cursor?: Prisma.NotificationWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; Notifications from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; Notifications.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Notifications.
+   */
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Notification create
+ */
+export type NotificationCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a Notification.
+   */
+  data: Prisma.XOR&lt;Prisma.NotificationCreateInput, Prisma.NotificationUncheckedCreateInput&gt;
+}
+
+/**
+ * Notification createMany
+ */
+export type NotificationCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many Notifications.
+   */
+  data: Prisma.NotificationCreateManyInput | Prisma.NotificationCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * Notification createManyAndReturn
+ */
+export type NotificationCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many Notifications.
+   */
+  data: Prisma.NotificationCreateManyInput | Prisma.NotificationCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Notification update
+ */
+export type NotificationUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a Notification.
+   */
+  data: Prisma.XOR&lt;Prisma.NotificationUpdateInput, Prisma.NotificationUncheckedUpdateInput&gt;
+  /**
+   * Choose, which Notification to update.
+   */
+  where: Prisma.NotificationWhereUniqueInput
+}
+
+/**
+ * Notification updateMany
+ */
+export type NotificationUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update Notifications.
+   */
+  data: Prisma.XOR&lt;Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Notifications to update
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * Limit how many Notifications to update.
+   */
+  limit?: number
+}
+
+/**
+ * Notification updateManyAndReturn
+ */
+export type NotificationUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update Notifications.
+   */
+  data: Prisma.XOR&lt;Prisma.NotificationUpdateManyMutationInput, Prisma.NotificationUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which Notifications to update
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * Limit how many Notifications to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * Notification upsert
+ */
+export type NotificationUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the Notification to update in case it exists.
+   */
+  where: Prisma.NotificationWhereUniqueInput
+  /**
+   * In case the Notification found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new Notification with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.NotificationCreateInput, Prisma.NotificationUncheckedCreateInput&gt;
+  /**
+   * In case the Notification was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.NotificationUpdateInput, Prisma.NotificationUncheckedUpdateInput&gt;
+}
+
+/**
+ * Notification delete
+ */
+export type NotificationDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which Notification to delete.
+   */
+  where: Prisma.NotificationWhereUniqueInput
+}
+
+/**
+ * Notification deleteMany
+ */
+export type NotificationDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which Notifications to delete
+   */
+  where?: Prisma.NotificationWhereInput
+  /**
+   * Limit how many Notifications to delete.
+   */
+  limit?: number
+}
+
+/**
+ * Notification without action
+ */
+export type NotificationDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'NotificationDelegate.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

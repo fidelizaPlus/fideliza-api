@@ -10,6 +10,7 @@ import {
 } from '@nestjs/swagger';
 import { RefreshTokenDTO } from '../dto/refreshTokenDTO';
 
+/** Renova a sessão do usuário com um refresh token. */
 @ApiTags('Auth')
 @Controller('auth')
 export class RefreshTokenController {

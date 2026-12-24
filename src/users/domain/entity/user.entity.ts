@@ -1,5 +1,6 @@
 import { Role } from '../enum/user.enum';
 
+/** Representa o usuário do domínio com seu perfil e vínculo de autenticação. */
 export class User {
   constructor(
     readonly id: string,

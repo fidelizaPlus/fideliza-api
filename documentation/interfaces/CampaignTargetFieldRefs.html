@@ -1,0 +1,1889 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CampaignTargetFieldRefs</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>generated/prisma/models/CampaignTarget.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Fields of the CampaignTarget model</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Properties</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                <a href="#campaignId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">campaignId</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#createdAt" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">createdAt</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#userId" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">userId</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Properties</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="campaignId"></a>
+                                <span class="name "><b>campaignId</b>
+                                    <a href="#campaignId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>campaignId:         <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1013" class="link-to-prism">generated/prisma/models/CampaignTarget.ts:1013</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="createdAt"></a>
+                                <span class="name "><b>createdAt</b>
+                                    <a href="#createdAt">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>createdAt:         <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | DateTime&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | DateTime&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1011" class="link-to-prism">generated/prisma/models/CampaignTarget.ts:1011</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1010" class="link-to-prism">generated/prisma/models/CampaignTarget.ts:1010</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="userId"></a>
+                                <span class="name "><b>userId</b>
+                                    <a href="#userId">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>userId:         <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Type : </i>        <code><a href="../classes/Campaign.html" target="_self" >Prisma.FieldRef&lt;CampaignTarget | String&gt;</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="1012" class="link-to-prism">generated/prisma/models/CampaignTarget.ts:1012</a></div>
+                                </td>
+                            </tr>
+
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import type * as runtime from &quot;@prisma/client/runtime/client&quot;
+import type * as $Enums from &quot;../enums.js&quot;
+import type * as Prisma from &quot;../internal/prismaNamespace.js&quot;
+
+/**
+ * Model CampaignTarget
+ * 
+ */
+export type CampaignTargetModel &#x3D; runtime.Types.Result.DefaultSelection&lt;Prisma.$CampaignTargetPayload&gt;
+
+export type AggregateCampaignTarget &#x3D; {
+  _count: CampaignTargetCountAggregateOutputType | null
+  _min: CampaignTargetMinAggregateOutputType | null
+  _max: CampaignTargetMaxAggregateOutputType | null
+}
+
+export type CampaignTargetMinAggregateOutputType &#x3D; {
+  id: string | null
+  createdAt: Date | null
+  userId: string | null
+  campaignId: string | null
+}
+
+export type CampaignTargetMaxAggregateOutputType &#x3D; {
+  id: string | null
+  createdAt: Date | null
+  userId: string | null
+  campaignId: string | null
+}
+
+export type CampaignTargetCountAggregateOutputType &#x3D; {
+  id: number
+  createdAt: number
+  userId: number
+  campaignId: number
+  _all: number
+}
+
+
+export type CampaignTargetMinAggregateInputType &#x3D; {
+  id?: true
+  createdAt?: true
+  userId?: true
+  campaignId?: true
+}
+
+export type CampaignTargetMaxAggregateInputType &#x3D; {
+  id?: true
+  createdAt?: true
+  userId?: true
+  campaignId?: true
+}
+
+export type CampaignTargetCountAggregateInputType &#x3D; {
+  id?: true
+  createdAt?: true
+  userId?: true
+  campaignId?: true
+  _all?: true
+}
+
+export type CampaignTargetAggregateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CampaignTarget to aggregate.
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CampaignTargets to fetch.
+   */
+  orderBy?: Prisma.CampaignTargetOrderByWithRelationInput | Prisma.CampaignTargetOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the start position
+   */
+  cursor?: Prisma.CampaignTargetWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CampaignTargets from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CampaignTargets.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Count returned CampaignTargets
+  **/
+  _count?: true | CampaignTargetCountAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the minimum value
+  **/
+  _min?: CampaignTargetMinAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to find the maximum value
+  **/
+  _max?: CampaignTargetMaxAggregateInputType
+}
+
+export type GetCampaignTargetAggregateType&lt;T extends CampaignTargetAggregateArgs&gt; &#x3D; {
+      [P in keyof T &amp; keyof AggregateCampaignTarget]: P extends &#x27;_count&#x27; | &#x27;count&#x27;
+    ? T[P] extends true
+      ? number
+      : Prisma.GetScalarType&lt;T[P], AggregateCampaignTarget[P]&gt;
+    : Prisma.GetScalarType&lt;T[P], AggregateCampaignTarget[P]&gt;
+}
+
+
+
+
+export type CampaignTargetGroupByArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  where?: Prisma.CampaignTargetWhereInput
+  orderBy?: Prisma.CampaignTargetOrderByWithAggregationInput | Prisma.CampaignTargetOrderByWithAggregationInput[]
+  by: Prisma.CampaignTargetScalarFieldEnum[] | Prisma.CampaignTargetScalarFieldEnum
+  having?: Prisma.CampaignTargetScalarWhereWithAggregatesInput
+  take?: number
+  skip?: number
+  _count?: CampaignTargetCountAggregateInputType | true
+  _min?: CampaignTargetMinAggregateInputType
+  _max?: CampaignTargetMaxAggregateInputType
+}
+
+export type CampaignTargetGroupByOutputType &#x3D; {
+  id: string
+  createdAt: Date
+  userId: string
+  campaignId: string
+  _count: CampaignTargetCountAggregateOutputType | null
+  _min: CampaignTargetMinAggregateOutputType | null
+  _max: CampaignTargetMaxAggregateOutputType | null
+}
+
+export type GetCampaignTargetGroupByPayload&lt;T extends CampaignTargetGroupByArgs&gt; &#x3D; Prisma.PrismaPromise&lt;
+  Array&lt;
+    Prisma.PickEnumerable&lt;CampaignTargetGroupByOutputType, T[&#x27;by&#x27;]&gt; &amp;
+      {
+        [P in ((keyof T) &amp; (keyof CampaignTargetGroupByOutputType))]: P extends &#x27;_count&#x27;
+          ? T[P] extends boolean
+            ? number
+            : Prisma.GetScalarType&lt;T[P], CampaignTargetGroupByOutputType[P]&gt;
+          : Prisma.GetScalarType&lt;T[P], CampaignTargetGroupByOutputType[P]&gt;
+      }
+    &gt;
+  &gt;
+
+
+
+export type CampaignTargetWhereInput &#x3D; {
+  AND?: Prisma.CampaignTargetWhereInput | Prisma.CampaignTargetWhereInput[]
+  OR?: Prisma.CampaignTargetWhereInput[]
+  NOT?: Prisma.CampaignTargetWhereInput | Prisma.CampaignTargetWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CampaignTarget&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}
+
+export type CampaignTargetOrderByWithRelationInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
+  campaign?: Prisma.CampaignOrderByWithRelationInput
+}
+
+export type CampaignTargetWhereUniqueInput &#x3D; Prisma.AtLeast&lt;{
+  id?: string
+  userId_campaignId?: Prisma.CampaignTargetUserIdCampaignIdCompoundUniqueInput
+  AND?: Prisma.CampaignTargetWhereInput | Prisma.CampaignTargetWhereInput[]
+  OR?: Prisma.CampaignTargetWhereInput[]
+  NOT?: Prisma.CampaignTargetWhereInput | Prisma.CampaignTargetWhereInput[]
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CampaignTarget&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  user?: Prisma.XOR&lt;Prisma.UserScalarRelationFilter, Prisma.UserWhereInput&gt;
+  campaign?: Prisma.XOR&lt;Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput&gt;
+}, &quot;id&quot; | &quot;userId_campaignId&quot;&gt;
+
+export type CampaignTargetOrderByWithAggregationInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+  _count?: Prisma.CampaignTargetCountOrderByAggregateInput
+  _max?: Prisma.CampaignTargetMaxOrderByAggregateInput
+  _min?: Prisma.CampaignTargetMinOrderByAggregateInput
+}
+
+export type CampaignTargetScalarWhereWithAggregatesInput &#x3D; {
+  AND?: Prisma.CampaignTargetScalarWhereWithAggregatesInput | Prisma.CampaignTargetScalarWhereWithAggregatesInput[]
+  OR?: Prisma.CampaignTargetScalarWhereWithAggregatesInput[]
+  NOT?: Prisma.CampaignTargetScalarWhereWithAggregatesInput | Prisma.CampaignTargetScalarWhereWithAggregatesInput[]
+  id?: Prisma.UuidWithAggregatesFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter&lt;&quot;CampaignTarget&quot;&gt; | Date | string
+  userId?: Prisma.UuidWithAggregatesFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  campaignId?: Prisma.UuidWithAggregatesFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+}
+
+export type CampaignTargetCreateInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCampaignTargetsInput
+  campaign: Prisma.CampaignCreateNestedOneWithoutCampaignTargetsInput
+}
+
+export type CampaignTargetUncheckedCreateInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  userId: string
+  campaignId: string
+}
+
+export type CampaignTargetUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignTargetsNestedInput
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignTargetsNestedInput
+}
+
+export type CampaignTargetUncheckedUpdateInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CampaignTargetCreateManyInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  userId: string
+  campaignId: string
+}
+
+export type CampaignTargetUpdateManyMutationInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CampaignTargetUncheckedUpdateManyInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CampaignTargetListRelationFilter &#x3D; {
+  every?: Prisma.CampaignTargetWhereInput
+  some?: Prisma.CampaignTargetWhereInput
+  none?: Prisma.CampaignTargetWhereInput
+}
+
+export type CampaignTargetOrderByRelationAggregateInput &#x3D; {
+  _count?: Prisma.SortOrder
+}
+
+export type CampaignTargetUserIdCampaignIdCompoundUniqueInput &#x3D; {
+  userId: string
+  campaignId: string
+}
+
+export type CampaignTargetCountOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CampaignTargetMaxOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CampaignTargetMinOrderByAggregateInput &#x3D; {
+  id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  campaignId?: Prisma.SortOrder
+}
+
+export type CampaignTargetCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt; | Prisma.CampaignTargetCreateWithoutUserInput[] | Prisma.CampaignTargetUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutUserInput | Prisma.CampaignTargetCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CampaignTargetCreateManyUserInputEnvelope
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+}
+
+export type CampaignTargetUncheckedCreateNestedManyWithoutUserInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt; | Prisma.CampaignTargetCreateWithoutUserInput[] | Prisma.CampaignTargetUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutUserInput | Prisma.CampaignTargetCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.CampaignTargetCreateManyUserInputEnvelope
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+}
+
+export type CampaignTargetUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt; | Prisma.CampaignTargetCreateWithoutUserInput[] | Prisma.CampaignTargetUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutUserInput | Prisma.CampaignTargetCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CampaignTargetUpsertWithWhereUniqueWithoutUserInput | Prisma.CampaignTargetUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CampaignTargetCreateManyUserInputEnvelope
+  set?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  disconnect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  delete?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  update?: Prisma.CampaignTargetUpdateWithWhereUniqueWithoutUserInput | Prisma.CampaignTargetUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CampaignTargetUpdateManyWithWhereWithoutUserInput | Prisma.CampaignTargetUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+}
+
+export type CampaignTargetUncheckedUpdateManyWithoutUserNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt; | Prisma.CampaignTargetCreateWithoutUserInput[] | Prisma.CampaignTargetUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutUserInput | Prisma.CampaignTargetCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.CampaignTargetUpsertWithWhereUniqueWithoutUserInput | Prisma.CampaignTargetUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.CampaignTargetCreateManyUserInputEnvelope
+  set?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  disconnect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  delete?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  update?: Prisma.CampaignTargetUpdateWithWhereUniqueWithoutUserInput | Prisma.CampaignTargetUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.CampaignTargetUpdateManyWithWhereWithoutUserInput | Prisma.CampaignTargetUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+}
+
+export type CampaignTargetCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt; | Prisma.CampaignTargetCreateWithoutCampaignInput[] | Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput | Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.CampaignTargetCreateManyCampaignInputEnvelope
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+}
+
+export type CampaignTargetUncheckedCreateNestedManyWithoutCampaignInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt; | Prisma.CampaignTargetCreateWithoutCampaignInput[] | Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput | Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput[]
+  createMany?: Prisma.CampaignTargetCreateManyCampaignInputEnvelope
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+}
+
+export type CampaignTargetUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt; | Prisma.CampaignTargetCreateWithoutCampaignInput[] | Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput | Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.CampaignTargetUpsertWithWhereUniqueWithoutCampaignInput | Prisma.CampaignTargetUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.CampaignTargetCreateManyCampaignInputEnvelope
+  set?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  disconnect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  delete?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  update?: Prisma.CampaignTargetUpdateWithWhereUniqueWithoutCampaignInput | Prisma.CampaignTargetUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.CampaignTargetUpdateManyWithWhereWithoutCampaignInput | Prisma.CampaignTargetUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+}
+
+export type CampaignTargetUncheckedUpdateManyWithoutCampaignNestedInput &#x3D; {
+  create?: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt; | Prisma.CampaignTargetCreateWithoutCampaignInput[] | Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput[]
+  connectOrCreate?: Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput | Prisma.CampaignTargetCreateOrConnectWithoutCampaignInput[]
+  upsert?: Prisma.CampaignTargetUpsertWithWhereUniqueWithoutCampaignInput | Prisma.CampaignTargetUpsertWithWhereUniqueWithoutCampaignInput[]
+  createMany?: Prisma.CampaignTargetCreateManyCampaignInputEnvelope
+  set?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  disconnect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  delete?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  connect?: Prisma.CampaignTargetWhereUniqueInput | Prisma.CampaignTargetWhereUniqueInput[]
+  update?: Prisma.CampaignTargetUpdateWithWhereUniqueWithoutCampaignInput | Prisma.CampaignTargetUpdateWithWhereUniqueWithoutCampaignInput[]
+  updateMany?: Prisma.CampaignTargetUpdateManyWithWhereWithoutCampaignInput | Prisma.CampaignTargetUpdateManyWithWhereWithoutCampaignInput[]
+  deleteMany?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+}
+
+export type CampaignTargetCreateWithoutUserInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  campaign: Prisma.CampaignCreateNestedOneWithoutCampaignTargetsInput
+}
+
+export type CampaignTargetUncheckedCreateWithoutUserInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  campaignId: string
+}
+
+export type CampaignTargetCreateOrConnectWithoutUserInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CampaignTargetCreateManyUserInputEnvelope &#x3D; {
+  data: Prisma.CampaignTargetCreateManyUserInput | Prisma.CampaignTargetCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type CampaignTargetUpsertWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CampaignTargetUpdateWithoutUserInput, Prisma.CampaignTargetUncheckedUpdateWithoutUserInput&gt;
+  create: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutUserInput, Prisma.CampaignTargetUncheckedCreateWithoutUserInput&gt;
+}
+
+export type CampaignTargetUpdateWithWhereUniqueWithoutUserInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateWithoutUserInput, Prisma.CampaignTargetUncheckedUpdateWithoutUserInput&gt;
+}
+
+export type CampaignTargetUpdateManyWithWhereWithoutUserInput &#x3D; {
+  where: Prisma.CampaignTargetScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateManyMutationInput, Prisma.CampaignTargetUncheckedUpdateManyWithoutUserInput&gt;
+}
+
+export type CampaignTargetScalarWhereInput &#x3D; {
+  AND?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+  OR?: Prisma.CampaignTargetScalarWhereInput[]
+  NOT?: Prisma.CampaignTargetScalarWhereInput | Prisma.CampaignTargetScalarWhereInput[]
+  id?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  createdAt?: Prisma.DateTimeFilter&lt;&quot;CampaignTarget&quot;&gt; | Date | string
+  userId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+  campaignId?: Prisma.UuidFilter&lt;&quot;CampaignTarget&quot;&gt; | string
+}
+
+export type CampaignTargetCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutCampaignTargetsInput
+}
+
+export type CampaignTargetUncheckedCreateWithoutCampaignInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  userId: string
+}
+
+export type CampaignTargetCreateOrConnectWithoutCampaignInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  create: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type CampaignTargetCreateManyCampaignInputEnvelope &#x3D; {
+  data: Prisma.CampaignTargetCreateManyCampaignInput | Prisma.CampaignTargetCreateManyCampaignInput[]
+  skipDuplicates?: boolean
+}
+
+export type CampaignTargetUpsertWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  update: Prisma.XOR&lt;Prisma.CampaignTargetUpdateWithoutCampaignInput, Prisma.CampaignTargetUncheckedUpdateWithoutCampaignInput&gt;
+  create: Prisma.XOR&lt;Prisma.CampaignTargetCreateWithoutCampaignInput, Prisma.CampaignTargetUncheckedCreateWithoutCampaignInput&gt;
+}
+
+export type CampaignTargetUpdateWithWhereUniqueWithoutCampaignInput &#x3D; {
+  where: Prisma.CampaignTargetWhereUniqueInput
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateWithoutCampaignInput, Prisma.CampaignTargetUncheckedUpdateWithoutCampaignInput&gt;
+}
+
+export type CampaignTargetUpdateManyWithWhereWithoutCampaignInput &#x3D; {
+  where: Prisma.CampaignTargetScalarWhereInput
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateManyMutationInput, Prisma.CampaignTargetUncheckedUpdateManyWithoutCampaignInput&gt;
+}
+
+export type CampaignTargetCreateManyUserInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  campaignId: string
+}
+
+export type CampaignTargetUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaign?: Prisma.CampaignUpdateOneRequiredWithoutCampaignTargetsNestedInput
+}
+
+export type CampaignTargetUncheckedUpdateWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CampaignTargetUncheckedUpdateManyWithoutUserInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  campaignId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CampaignTargetCreateManyCampaignInput &#x3D; {
+  id?: string
+  createdAt?: Date | string
+  userId: string
+}
+
+export type CampaignTargetUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutCampaignTargetsNestedInput
+}
+
+export type CampaignTargetUncheckedUpdateWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type CampaignTargetUncheckedUpdateManyWithoutCampaignInput &#x3D; {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+
+
+export type CampaignTargetSelect&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;campaignTarget&quot;]&gt;
+
+export type CampaignTargetSelectCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;campaignTarget&quot;]&gt;
+
+export type CampaignTargetSelectUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetSelect&lt;{
+  id?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}, ExtArgs[&quot;result&quot;][&quot;campaignTarget&quot;]&gt;
+
+export type CampaignTargetSelectScalar &#x3D; {
+  id?: boolean
+  createdAt?: boolean
+  userId?: boolean
+  campaignId?: boolean
+}
+
+export type CampaignTargetOmit&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; runtime.Types.Extensions.GetOmit&lt;&quot;id&quot; | &quot;createdAt&quot; | &quot;userId&quot; | &quot;campaignId&quot;, ExtArgs[&quot;result&quot;][&quot;campaignTarget&quot;]&gt;
+export type CampaignTargetInclude&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type CampaignTargetIncludeCreateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+export type CampaignTargetIncludeUpdateManyAndReturn&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  user?: boolean | Prisma.UserDefaultArgs&lt;ExtArgs&gt;
+  campaign?: boolean | Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;
+}
+
+export type $CampaignTargetPayload&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  name: &quot;CampaignTarget&quot;
+  objects: {
+    user: Prisma.$UserPayload&lt;ExtArgs&gt;
+    campaign: Prisma.$CampaignPayload&lt;ExtArgs&gt;
+  }
+  scalars: runtime.Types.Extensions.GetPayloadResult&lt;{
+    id: string
+    createdAt: Date
+    userId: string
+    campaignId: string
+  }, ExtArgs[&quot;result&quot;][&quot;campaignTarget&quot;]&gt;
+  composites: {}
+}
+
+export type CampaignTargetGetPayload&lt;S extends boolean | null | undefined | CampaignTargetDefaultArgs&gt; &#x3D; runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload, S&gt;
+
+export type CampaignTargetCountArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D;
+  Omit&lt;CampaignTargetFindManyArgs, &#x27;select&#x27; | &#x27;include&#x27; | &#x27;distinct&#x27; | &#x27;omit&#x27;&gt; &amp; {
+    select?: CampaignTargetCountAggregateInputType | true
+  }
+
+export interface CampaignTargetDelegate&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; {
+  [K: symbol]: { types: Prisma.TypeMap&lt;ExtArgs&gt;[&#x27;model&#x27;][&#x27;CampaignTarget&#x27;], meta: { name: &#x27;CampaignTarget&#x27; } }
+  /**
+   * Find zero or one CampaignTarget that matches the filter.
+   * @param {CampaignTargetFindUniqueArgs} args - Arguments to find a CampaignTarget
+   * @example
+   * // Get one CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.findUnique({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUnique&lt;T extends CampaignTargetFindUniqueArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetFindUniqueArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findUnique&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find one CampaignTarget that matches the filter or throw an error with &#x60;error.code&#x3D;&#x27;P2025&#x27;&#x60;
+   * if no matches were found.
+   * @param {CampaignTargetFindUniqueOrThrowArgs} args - Arguments to find a CampaignTarget
+   * @example
+   * // Get one CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.findUniqueOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findUniqueOrThrow&lt;T extends CampaignTargetFindUniqueOrThrowArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetFindUniqueOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CampaignTarget that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetFindFirstArgs} args - Arguments to find a CampaignTarget
+   * @example
+   * // Get one CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.findFirst({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirst&lt;T extends CampaignTargetFindFirstArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetFindFirstArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findFirst&quot;, GlobalOmitOptions&gt; | null, null, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find the first CampaignTarget that matches the filter or
+   * throw &#x60;PrismaKnownClientError&#x60; with &#x60;P2025&#x60; code if no matches were found.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetFindFirstOrThrowArgs} args - Arguments to find a CampaignTarget
+   * @example
+   * // Get one CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.findFirstOrThrow({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   */
+  findFirstOrThrow&lt;T extends CampaignTargetFindFirstOrThrowArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetFindFirstOrThrowArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findFirstOrThrow&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Find zero or more CampaignTargets that matches the filter.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetFindManyArgs} args - Arguments to filter and select certain fields only.
+   * @example
+   * // Get all CampaignTargets
+   * const campaignTargets &#x3D; await prisma.campaignTarget.findMany()
+   * 
+   * // Get first 10 CampaignTargets
+   * const campaignTargets &#x3D; await prisma.campaignTarget.findMany({ take: 10 })
+   * 
+   * // Only select the &#x60;id&#x60;
+   * const campaignTargetWithIdOnly &#x3D; await prisma.campaignTarget.findMany({ select: { id: true } })
+   * 
+   */
+  findMany&lt;T extends CampaignTargetFindManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetFindManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;findMany&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create a CampaignTarget.
+   * @param {CampaignTargetCreateArgs} args - Arguments to create a CampaignTarget.
+   * @example
+   * // Create one CampaignTarget
+   * const CampaignTarget &#x3D; await prisma.campaignTarget.create({
+   *   data: {
+   *     // ... data to create a CampaignTarget
+   *   }
+   * })
+   * 
+   */
+  create&lt;T extends CampaignTargetCreateArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetCreateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;create&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Create many CampaignTargets.
+   * @param {CampaignTargetCreateManyArgs} args - Arguments to create many CampaignTargets.
+   * @example
+   * // Create many CampaignTargets
+   * const campaignTarget &#x3D; await prisma.campaignTarget.createMany({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   *     
+   */
+  createMany&lt;T extends CampaignTargetCreateManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetCreateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Create many CampaignTargets and returns the data saved in the database.
+   * @param {CampaignTargetCreateManyAndReturnArgs} args - Arguments to create many CampaignTargets.
+   * @example
+   * // Create many CampaignTargets
+   * const campaignTarget &#x3D; await prisma.campaignTarget.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CampaignTargets and only return the &#x60;id&#x60;
+   * const campaignTargetWithIdOnly &#x3D; await prisma.campaignTarget.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn&lt;T extends CampaignTargetCreateManyAndReturnArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetCreateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;createManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Delete a CampaignTarget.
+   * @param {CampaignTargetDeleteArgs} args - Arguments to delete one CampaignTarget.
+   * @example
+   * // Delete one CampaignTarget
+   * const CampaignTarget &#x3D; await prisma.campaignTarget.delete({
+   *   where: {
+   *     // ... filter to delete one CampaignTarget
+   *   }
+   * })
+   * 
+   */
+  delete&lt;T extends CampaignTargetDeleteArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetDeleteArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;delete&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Update one CampaignTarget.
+   * @param {CampaignTargetUpdateArgs} args - Arguments to update one CampaignTarget.
+   * @example
+   * // Update one CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.update({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  update&lt;T extends CampaignTargetUpdateArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetUpdateArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;update&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+  /**
+   * Delete zero or more CampaignTargets.
+   * @param {CampaignTargetDeleteManyArgs} args - Arguments to filter CampaignTargets to delete.
+   * @example
+   * // Delete a few CampaignTargets
+   * const { count } &#x3D; await prisma.campaignTarget.deleteMany({
+   *   where: {
+   *     // ... provide filter here
+   *   }
+   * })
+   * 
+   */
+  deleteMany&lt;T extends CampaignTargetDeleteManyArgs&gt;(args?: Prisma.SelectSubset&lt;T, CampaignTargetDeleteManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CampaignTargets.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetUpdateManyArgs} args - Arguments to update one or more rows.
+   * @example
+   * // Update many CampaignTargets
+   * const campaignTarget &#x3D; await prisma.campaignTarget.updateMany({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: {
+   *     // ... provide data here
+   *   }
+   * })
+   * 
+   */
+  updateMany&lt;T extends CampaignTargetUpdateManyArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetUpdateManyArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;Prisma.BatchPayload&gt;
+
+  /**
+   * Update zero or more CampaignTargets and returns the data updated in the database.
+   * @param {CampaignTargetUpdateManyAndReturnArgs} args - Arguments to update many CampaignTargets.
+   * @example
+   * // Update many CampaignTargets
+   * const campaignTarget &#x3D; await prisma.campaignTarget.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CampaignTargets and only return the &#x60;id&#x60;
+   * const campaignTargetWithIdOnly &#x3D; await prisma.campaignTarget.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn&lt;T extends CampaignTargetUpdateManyAndReturnArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetUpdateManyAndReturnArgs&lt;ExtArgs&gt;&gt;): Prisma.PrismaPromise&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;updateManyAndReturn&quot;, GlobalOmitOptions&gt;&gt;
+
+  /**
+   * Create or update one CampaignTarget.
+   * @param {CampaignTargetUpsertArgs} args - Arguments to update or create a CampaignTarget.
+   * @example
+   * // Update or create a CampaignTarget
+   * const campaignTarget &#x3D; await prisma.campaignTarget.upsert({
+   *   create: {
+   *     // ... data to create a CampaignTarget
+   *   },
+   *   update: {
+   *     // ... in case it already exists, update
+   *   },
+   *   where: {
+   *     // ... the filter for the CampaignTarget we want to update
+   *   }
+   * })
+   */
+  upsert&lt;T extends CampaignTargetUpsertArgs&gt;(args: Prisma.SelectSubset&lt;T, CampaignTargetUpsertArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignTargetClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignTargetPayload&lt;ExtArgs&gt;, T, &quot;upsert&quot;, GlobalOmitOptions&gt;, never, ExtArgs, GlobalOmitOptions&gt;
+
+
+  /**
+   * Count the number of CampaignTargets.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetCountArgs} args - Arguments to filter CampaignTargets to count.
+   * @example
+   * // Count the number of CampaignTargets
+   * const count &#x3D; await prisma.campaignTarget.count({
+   *   where: {
+   *     // ... the filter for the CampaignTargets we want to count
+   *   }
+   * })
+  **/
+  count&lt;T extends CampaignTargetCountArgs&gt;(
+    args?: Prisma.Subset&lt;T, CampaignTargetCountArgs&gt;,
+  ): Prisma.PrismaPromise&lt;
+    T extends runtime.Types.Utils.Record&lt;&#x27;select&#x27;, any&gt;
+      ? T[&#x27;select&#x27;] extends true
+        ? number
+        : Prisma.GetScalarType&lt;T[&#x27;select&#x27;], CampaignTargetCountAggregateOutputType&gt;
+      : number
+  &gt;
+
+  /**
+   * Allows you to perform aggregations operations on a CampaignTarget.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+   * @example
+   * // Ordered by age ascending
+   * // Where email contains prisma.io
+   * // Limited to the 10 users
+   * const aggregations &#x3D; await prisma.user.aggregate({
+   *   _avg: {
+   *     age: true,
+   *   },
+   *   where: {
+   *     email: {
+   *       contains: &quot;prisma.io&quot;,
+   *     },
+   *   },
+   *   orderBy: {
+   *     age: &quot;asc&quot;,
+   *   },
+   *   take: 10,
+   * })
+  **/
+  aggregate&lt;T extends CampaignTargetAggregateArgs&gt;(args: Prisma.Subset&lt;T, CampaignTargetAggregateArgs&gt;): Prisma.PrismaPromise&lt;GetCampaignTargetAggregateType&lt;T&gt;&gt;
+
+  /**
+   * Group by CampaignTarget.
+   * Note, that providing &#x60;undefined&#x60; is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * @param {CampaignTargetGroupByArgs} args - Group by arguments.
+   * @example
+   * // Group by city, order by createdAt, get count
+   * const result &#x3D; await prisma.user.groupBy({
+   *   by: [&#x27;city&#x27;, &#x27;createdAt&#x27;],
+   *   orderBy: {
+   *     createdAt: true
+   *   },
+   *   _count: {
+   *     _all: true
+   *   },
+   * })
+   * 
+  **/
+  groupBy&lt;
+    T extends CampaignTargetGroupByArgs,
+    HasSelectOrTake extends Prisma.Or&lt;
+      Prisma.Extends&lt;&#x27;skip&#x27;, Prisma.Keys&lt;T&gt;&gt;,
+      Prisma.Extends&lt;&#x27;take&#x27;, Prisma.Keys&lt;T&gt;&gt;
+    &gt;,
+    OrderByArg extends Prisma.True extends HasSelectOrTake
+      ? { orderBy: CampaignTargetGroupByArgs[&#x27;orderBy&#x27;] }
+      : { orderBy?: CampaignTargetGroupByArgs[&#x27;orderBy&#x27;] },
+    OrderFields extends Prisma.ExcludeUnderscoreKeys&lt;Prisma.Keys&lt;Prisma.MaybeTupleToUnion&lt;T[&#x27;orderBy&#x27;]&gt;&gt;&gt;,
+    ByFields extends Prisma.MaybeTupleToUnion&lt;T[&#x27;by&#x27;]&gt;,
+    ByValid extends Prisma.Has&lt;ByFields, OrderFields&gt;,
+    HavingFields extends Prisma.GetHavingFields&lt;T[&#x27;having&#x27;]&gt;,
+    HavingValid extends Prisma.Has&lt;ByFields, HavingFields&gt;,
+    ByEmpty extends T[&#x27;by&#x27;] extends never[] ? Prisma.True : Prisma.False,
+    InputErrors extends ByEmpty extends Prisma.True
+    ? &#x60;Error: &quot;by&quot; must not be empty.&#x60;
+    : HavingValid extends Prisma.False
+    ? {
+        [P in HavingFields]: P extends ByFields
+          ? never
+          : P extends string
+          ? &#x60;Error: Field &quot;${P}&quot; used in &quot;having&quot; needs to be provided in &quot;by&quot;.&#x60;
+          : [
+              Error,
+              &#x27;Field &#x27;,
+              P,
+              &#x60; in &quot;having&quot; needs to be provided in &quot;by&quot;&#x60;,
+            ]
+      }[HavingFields]
+    : &#x27;take&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;take&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : &#x27;skip&#x27; extends Prisma.Keys&lt;T&gt;
+    ? &#x27;orderBy&#x27; extends Prisma.Keys&lt;T&gt;
+      ? ByValid extends Prisma.True
+        ? {}
+        : {
+            [P in OrderFields]: P extends ByFields
+              ? never
+              : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+          }[OrderFields]
+      : &#x27;Error: If you provide &quot;skip&quot;, you also need to provide &quot;orderBy&quot;&#x27;
+    : ByValid extends Prisma.True
+    ? {}
+    : {
+        [P in OrderFields]: P extends ByFields
+          ? never
+          : &#x60;Error: Field &quot;${P}&quot; in &quot;orderBy&quot; needs to be provided in &quot;by&quot;&#x60;
+      }[OrderFields]
+  &gt;(args: Prisma.SubsetIntersection&lt;T, CampaignTargetGroupByArgs, OrderByArg&gt; &amp; InputErrors): {} extends InputErrors ? GetCampaignTargetGroupByPayload&lt;T&gt; : Prisma.PrismaPromise&lt;InputErrors&gt;
+/**
+ * Fields of the CampaignTarget model
+ */
+readonly fields: CampaignTargetFieldRefs;
+}
+
+/**
+ * The delegate class that acts as a &quot;Promise-like&quot; for CampaignTarget.
+ * Why is this prefixed with &#x60;Prisma__&#x60;?
+ * Because we want to prevent naming conflicts as mentioned in
+ * https://github.com/prisma/prisma-client-js/issues/707
+ */
+export interface Prisma__CampaignTargetClient&lt;T, Null &#x3D; never, ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions &#x3D; {}&gt; extends Prisma.PrismaPromise&lt;T&gt; {
+  readonly [Symbol.toStringTag]: &quot;PrismaPromise&quot;
+  user&lt;T extends Prisma.UserDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.UserDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__UserClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$UserPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  campaign&lt;T extends Prisma.CampaignDefaultArgs&lt;ExtArgs&gt; &#x3D; {}&gt;(args?: Prisma.Subset&lt;T, Prisma.CampaignDefaultArgs&lt;ExtArgs&gt;&gt;): Prisma.Prisma__CampaignClient&lt;runtime.Types.Result.GetResult&lt;Prisma.$CampaignPayload&lt;ExtArgs&gt;, T, &quot;findUniqueOrThrow&quot;, GlobalOmitOptions&gt; | Null, Null, ExtArgs, GlobalOmitOptions&gt;
+  /**
+   * Attaches callbacks for the resolution and/or rejection of the Promise.
+   * @param onfulfilled The callback to execute when the Promise is resolved.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of which ever callback is executed.
+   */
+  then&lt;TResult1 &#x3D; T, TResult2 &#x3D; never&gt;(onfulfilled?: ((value: T) &#x3D;&gt; TResult1 | PromiseLike&lt;TResult1&gt;) | undefined | null, onrejected?: ((reason: any) &#x3D;&gt; TResult2 | PromiseLike&lt;TResult2&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;TResult1 | TResult2&gt;
+  /**
+   * Attaches a callback for only the rejection of the Promise.
+   * @param onrejected The callback to execute when the Promise is rejected.
+   * @returns A Promise for the completion of the callback.
+   */
+  catch&lt;TResult &#x3D; never&gt;(onrejected?: ((reason: any) &#x3D;&gt; TResult | PromiseLike&lt;TResult&gt;) | undefined | null): runtime.Types.Utils.JsPromise&lt;T | TResult&gt;
+  /**
+   * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+   * resolved value cannot be modified from the callback.
+   * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+   * @returns A Promise for the completion of the callback.
+   */
+  finally(onfinally?: (() &#x3D;&gt; void) | undefined | null): runtime.Types.Utils.JsPromise&lt;T&gt;
+}
+
+
+
+
+/**
+ * Fields of the CampaignTarget model
+ */
+export interface CampaignTargetFieldRefs {
+  readonly id: Prisma.FieldRef&lt;&quot;CampaignTarget&quot;, &#x27;String&#x27;&gt;
+  readonly createdAt: Prisma.FieldRef&lt;&quot;CampaignTarget&quot;, &#x27;DateTime&#x27;&gt;
+  readonly userId: Prisma.FieldRef&lt;&quot;CampaignTarget&quot;, &#x27;String&#x27;&gt;
+  readonly campaignId: Prisma.FieldRef&lt;&quot;CampaignTarget&quot;, &#x27;String&#x27;&gt;
+}
+    
+
+// Custom InputTypes
+/**
+ * CampaignTarget findUnique
+ */
+export type CampaignTargetFindUniqueArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CampaignTarget to fetch.
+   */
+  where: Prisma.CampaignTargetWhereUniqueInput
+}
+
+/**
+ * CampaignTarget findUniqueOrThrow
+ */
+export type CampaignTargetFindUniqueOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CampaignTarget to fetch.
+   */
+  where: Prisma.CampaignTargetWhereUniqueInput
+}
+
+/**
+ * CampaignTarget findFirst
+ */
+export type CampaignTargetFindFirstArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CampaignTarget to fetch.
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CampaignTargets to fetch.
+   */
+  orderBy?: Prisma.CampaignTargetOrderByWithRelationInput | Prisma.CampaignTargetOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CampaignTargets.
+   */
+  cursor?: Prisma.CampaignTargetWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CampaignTargets from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CampaignTargets.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CampaignTargets.
+   */
+  distinct?: Prisma.CampaignTargetScalarFieldEnum | Prisma.CampaignTargetScalarFieldEnum[]
+}
+
+/**
+ * CampaignTarget findFirstOrThrow
+ */
+export type CampaignTargetFindFirstOrThrowArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CampaignTarget to fetch.
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CampaignTargets to fetch.
+   */
+  orderBy?: Prisma.CampaignTargetOrderByWithRelationInput | Prisma.CampaignTargetOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for searching for CampaignTargets.
+   */
+  cursor?: Prisma.CampaignTargetWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CampaignTargets from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CampaignTargets.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CampaignTargets.
+   */
+  distinct?: Prisma.CampaignTargetScalarFieldEnum | Prisma.CampaignTargetScalarFieldEnum[]
+}
+
+/**
+ * CampaignTarget findMany
+ */
+export type CampaignTargetFindManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter, which CampaignTargets to fetch.
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+   * 
+   * Determine the order of CampaignTargets to fetch.
+   */
+  orderBy?: Prisma.CampaignTargetOrderByWithRelationInput | Prisma.CampaignTargetOrderByWithRelationInput[]
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+   * 
+   * Sets the position for listing CampaignTargets.
+   */
+  cursor?: Prisma.CampaignTargetWhereUniqueInput
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Take &#x60;±n&#x60; CampaignTargets from the position of the cursor.
+   */
+  take?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+   * 
+   * Skip the first &#x60;n&#x60; CampaignTargets.
+   */
+  skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of CampaignTargets.
+   */
+  distinct?: Prisma.CampaignTargetScalarFieldEnum | Prisma.CampaignTargetScalarFieldEnum[]
+}
+
+/**
+ * CampaignTarget create
+ */
+export type CampaignTargetCreateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to create a CampaignTarget.
+   */
+  data: Prisma.XOR&lt;Prisma.CampaignTargetCreateInput, Prisma.CampaignTargetUncheckedCreateInput&gt;
+}
+
+/**
+ * CampaignTarget createMany
+ */
+export type CampaignTargetCreateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to create many CampaignTargets.
+   */
+  data: Prisma.CampaignTargetCreateManyInput | Prisma.CampaignTargetCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
+ * CampaignTarget createManyAndReturn
+ */
+export type CampaignTargetCreateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelectCreateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to create many CampaignTargets.
+   */
+  data: Prisma.CampaignTargetCreateManyInput | Prisma.CampaignTargetCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetIncludeCreateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CampaignTarget update
+ */
+export type CampaignTargetUpdateArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * The data needed to update a CampaignTarget.
+   */
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateInput, Prisma.CampaignTargetUncheckedUpdateInput&gt;
+  /**
+   * Choose, which CampaignTarget to update.
+   */
+  where: Prisma.CampaignTargetWhereUniqueInput
+}
+
+/**
+ * CampaignTarget updateMany
+ */
+export type CampaignTargetUpdateManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * The data used to update CampaignTargets.
+   */
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateManyMutationInput, Prisma.CampaignTargetUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CampaignTargets to update
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * Limit how many CampaignTargets to update.
+   */
+  limit?: number
+}
+
+/**
+ * CampaignTarget updateManyAndReturn
+ */
+export type CampaignTargetUpdateManyAndReturnArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelectUpdateManyAndReturn&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * The data used to update CampaignTargets.
+   */
+  data: Prisma.XOR&lt;Prisma.CampaignTargetUpdateManyMutationInput, Prisma.CampaignTargetUncheckedUpdateManyInput&gt;
+  /**
+   * Filter which CampaignTargets to update
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * Limit how many CampaignTargets to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetIncludeUpdateManyAndReturn&lt;ExtArgs&gt; | null
+}
+
+/**
+ * CampaignTarget upsert
+ */
+export type CampaignTargetUpsertArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * The filter to search for the CampaignTarget to update in case it exists.
+   */
+  where: Prisma.CampaignTargetWhereUniqueInput
+  /**
+   * In case the CampaignTarget found by the &#x60;where&#x60; argument doesn&#x27;t exist, create a new CampaignTarget with this data.
+   */
+  create: Prisma.XOR&lt;Prisma.CampaignTargetCreateInput, Prisma.CampaignTargetUncheckedCreateInput&gt;
+  /**
+   * In case the CampaignTarget was found with the provided &#x60;where&#x60; argument, update it with this data.
+   */
+  update: Prisma.XOR&lt;Prisma.CampaignTargetUpdateInput, Prisma.CampaignTargetUncheckedUpdateInput&gt;
+}
+
+/**
+ * CampaignTarget delete
+ */
+export type CampaignTargetDeleteArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+  /**
+   * Filter which CampaignTarget to delete.
+   */
+  where: Prisma.CampaignTargetWhereUniqueInput
+}
+
+/**
+ * CampaignTarget deleteMany
+ */
+export type CampaignTargetDeleteManyArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Filter which CampaignTargets to delete
+   */
+  where?: Prisma.CampaignTargetWhereInput
+  /**
+   * Limit how many CampaignTargets to delete.
+   */
+  limit?: number
+}
+
+/**
+ * CampaignTarget without action
+ */
+export type CampaignTargetDefaultArgs&lt;ExtArgs extends runtime.Types.Extensions.InternalArgs &#x3D; runtime.Types.Extensions.DefaultArgs&gt; &#x3D; {
+  /**
+   * Select specific fields to fetch from the CampaignTarget
+   */
+  select?: Prisma.CampaignTargetSelect&lt;ExtArgs&gt; | null
+  /**
+   * Omit specific fields from the CampaignTarget
+   */
+  omit?: Prisma.CampaignTargetOmit&lt;ExtArgs&gt; | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampaignTargetInclude&lt;ExtArgs&gt; | null
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CampaignTargetFieldRefs.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

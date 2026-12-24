@@ -1,0 +1,253 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content architecture">
+                   <div class="content-data">
+
+
+
+
+
+
+<ol class="breadcrumb">
+    <li class="breadcrumb-item">Architecture</li>
+</ol>
+
+    <div class="architecture-legend">
+        <button type="button" class="architecture-legend-item" data-architecture-filter="component" aria-pressed="true">
+            <span class="architecture-legend-color architecture-component"></span>Component
+        </button>
+        <button type="button" class="architecture-legend-item" data-architecture-filter="directive" aria-pressed="true">
+            <span class="architecture-legend-color architecture-directive"></span>Directive
+        </button>
+        <button type="button" class="architecture-legend-item" data-architecture-filter="pipe" aria-pressed="true">
+            <span class="architecture-legend-color architecture-pipe"></span>Pipe
+        </button>
+        <button type="button" class="architecture-legend-item" data-architecture-filter="module" aria-pressed="true">
+            <span class="architecture-legend-color architecture-module"></span>Module
+        </button>
+        <button type="button" class="architecture-legend-item" data-architecture-filter="injectable" aria-pressed="true">
+            <span class="architecture-legend-color architecture-injectable"></span>Injectable
+        </button>
+    </div>
+
+    <div class="text-center module-graph-container architecture-graph-wrapper">
+        <div id="architecture-graph"></div>
+        <div class="btn-group size-buttons">
+            <button id="architecture-zoom-in" class="btn btn-default btn-sm">Zoom in</button>
+            <button id="architecture-reset" class="btn btn-default btn-sm">Reset</button>
+            <button id="architecture-zoom-out" class="btn btn-default btn-sm">Zoom out</button>
+        </div>
+    </div>
+
+    <script>
+        var ARCHITECTURE_DEP_GRAPH = {"nodes":[{"id":"module:AppModule","name":"AppModule","type":"module","url":"./modules/AppModule.html"},{"id":"module:CampaignModule","name":"CampaignModule","type":"module","url":"./modules/CampaignModule.html"},{"id":"module:HealthModule","name":"HealthModule","type":"module","url":"./modules/HealthModule.html"},{"id":"module:PrismaModule","name":"PrismaModule","type":"module","url":"./modules/PrismaModule.html"},{"id":"module:UserModule","name":"UserModule","type":"module","url":"./modules/UserModule.html"},{"id":"injectable:CreateCampaignService","name":"CreateCampaignService","type":"injectable","url":"./injectables/CreateCampaignService.html"},{"id":"injectable:DeleteCampaignService","name":"DeleteCampaignService","type":"injectable","url":"./injectables/DeleteCampaignService.html"},{"id":"injectable:UpdateCampaignService","name":"UpdateCampaignService","type":"injectable","url":"./injectables/UpdateCampaignService.html"},{"id":"injectable:ActivateScheduledCampaignsJob","name":"ActivateScheduledCampaignsJob","type":"injectable","url":"./injectables/ActivateScheduledCampaignsJob.html"},{"id":"injectable:ActivateScheduledService","name":"ActivateScheduledService","type":"injectable","url":"./injectables/ActivateScheduledService.html"},{"id":"injectable:CampaignRepository","name":"CampaignRepository","type":"injectable","url":"./injectables/CampaignRepository.html"},{"id":"injectable:FinishExpiredCampaignService","name":"FinishExpiredCampaignService","type":"injectable","url":"./injectables/FinishExpiredCampaignService.html"},{"id":"injectable:FinishExpiredCampaignsJob","name":"FinishExpiredCampaignsJob","type":"injectable","url":"./injectables/FinishExpiredCampaignsJob.html"},{"id":"injectable:GetCampaignByIdService","name":"GetCampaignByIdService","type":"injectable","url":"./injectables/GetCampaignByIdService.html"},{"id":"injectable:ListCampaignService","name":"ListCampaignService","type":"injectable","url":"./injectables/ListCampaignService.html"},{"id":"injectable:PublishCampaignService","name":"PublishCampaignService","type":"injectable","url":"./injectables/PublishCampaignService.html"},{"id":"injectable:DatabaseHealthIndicator","name":"DatabaseHealthIndicator","type":"injectable","url":"./injectables/DatabaseHealthIndicator.html"},{"id":"injectable:PrismaService","name":"PrismaService","type":"injectable","url":"./injectables/PrismaService.html"},{"id":"injectable:UserService","name":"UserService","type":"injectable","url":"./injectables/UserService.html"},{"id":"injectable:AuthService","name":"AuthService","type":"injectable","url":"./injectables/AuthService.html"},{"id":"injectable:DeleteUserService","name":"DeleteUserService","type":"injectable","url":"./injectables/DeleteUserService.html"},{"id":"injectable:RefreshTokenService","name":"RefreshTokenService","type":"injectable","url":"./injectables/RefreshTokenService.html"},{"id":"injectable:SignInService","name":"SignInService","type":"injectable","url":"./injectables/SignInService.html"},{"id":"injectable:SignOutService","name":"SignOutService","type":"injectable","url":"./injectables/SignOutService.html"},{"id":"injectable:SupabaseAuthProvider","name":"SupabaseAuthProvider","type":"injectable","url":"./injectables/SupabaseAuthProvider.html"},{"id":"injectable:UpdateUsersService","name":"UpdateUsersService","type":"injectable","url":"./injectables/UpdateUsersService.html"},{"id":"injectable:UserRepository","name":"UserRepository","type":"injectable","url":"./injectables/UserRepository.html"}],"edges":[{"source":"module:AppModule","target":"module:CampaignModule"},{"source":"module:AppModule","target":"module:HealthModule"},{"source":"module:AppModule","target":"module:PrismaModule"},{"source":"module:AppModule","target":"module:UserModule"},{"source":"module:CampaignModule","target":"module:PrismaModule"},{"source":"module:CampaignModule","target":"module:UserModule"},{"source":"module:CampaignModule","target":"injectable:CreateCampaignService"},{"source":"module:CampaignModule","target":"injectable:DeleteCampaignService"},{"source":"module:CampaignModule","target":"injectable:UpdateCampaignService"},{"source":"module:CampaignModule","target":"injectable:ActivateScheduledCampaignsJob"},{"source":"module:CampaignModule","target":"injectable:ActivateScheduledService"},{"source":"module:CampaignModule","target":"injectable:CampaignRepository"},{"source":"module:CampaignModule","target":"injectable:FinishExpiredCampaignService"},{"source":"module:CampaignModule","target":"injectable:FinishExpiredCampaignsJob"},{"source":"module:CampaignModule","target":"injectable:GetCampaignByIdService"},{"source":"module:CampaignModule","target":"injectable:ListCampaignService"},{"source":"module:CampaignModule","target":"injectable:PublishCampaignService"},{"source":"module:HealthModule","target":"module:PrismaModule"},{"source":"module:HealthModule","target":"injectable:DatabaseHealthIndicator"},{"source":"module:PrismaModule","target":"injectable:PrismaService"},{"source":"module:UserModule","target":"module:PrismaModule"},{"source":"module:UserModule","target":"injectable:UserService"},{"source":"module:UserModule","target":"injectable:AuthService"},{"source":"module:UserModule","target":"injectable:DeleteUserService"},{"source":"module:UserModule","target":"injectable:RefreshTokenService"},{"source":"module:UserModule","target":"injectable:SignInService"},{"source":"module:UserModule","target":"injectable:SignOutService"},{"source":"module:UserModule","target":"injectable:SupabaseAuthProvider"},{"source":"module:UserModule","target":"injectable:UpdateUsersService"},{"source":"module:UserModule","target":"injectable:UserRepository"}]};
+    </script>
+    <script src="./js/libs/vis-network.min.js"></script>
+    <script src="./js/architecture-graph.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'architecture';
+            var COMPODOC_CURRENT_PAGE_URL = 'architecture.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

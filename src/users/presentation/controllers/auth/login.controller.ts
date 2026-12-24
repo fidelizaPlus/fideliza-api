@@ -10,6 +10,7 @@ import {
 } from '@nestjs/swagger';
 import { AuthDTO } from '../dto/authDTO';
 
+/** Recebe as credenciais do usuário e inicia a sessão. */
 @ApiTags('Auth')
 @Controller('auth')
 export class LoginController {

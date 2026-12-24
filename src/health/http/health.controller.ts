@@ -1,6 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { HealthCheckService, HttpHealthIndicator, HealthCheck } from '@nestjs/terminus';
 
+/** Verifica a disponibilidade de dependências HTTP da aplicação. */
 @Controller('health')
 export class HealthController {
   constructor(

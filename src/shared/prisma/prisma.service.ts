@@ -3,6 +3,7 @@ import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '../../../generated/prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
+/** Gerencia a conexão do Prisma com o PostgreSQL durante o ciclo de vida da aplicação. */
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {
@@ -22,10 +23,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     });
   }
 
+  /** Abre a conexão com o banco quando o módulo é iniciado. */
   async onModuleInit(): Promise<void> {
     await this.$connect();
   }
 
+  /** Fecha a conexão com o banco quando o módulo é encerrado. */
   async onModuleDestroy(): Promise<void> {
     await this.$disconnect();
   }

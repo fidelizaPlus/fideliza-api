@@ -1,5 +1,6 @@
 import type { Role } from '../enum/user.enum';
 
+/** Dados necessários para criar um usuário no provedor de autenticação. */
 export interface CreateAuthUserInput {
   email: string;
   password: string;
@@ -21,6 +22,7 @@ export interface SignInInput {
   password: string;
 }
 
+/** Representa a sessão de autenticação devolvida pelo provedor. */
 export interface AuthSession {
   accessToken: string;
   refreshToken: string;
@@ -31,6 +33,7 @@ export interface AuthSession {
   };
 }
 
+/** Contrato de autenticação externa, implementado por SupabaseAuthProvider. */
 export interface IAuthProvider {
   createAuthUser(data: CreateAuthUserInput): Promise<AuthUser>;
 
@@ -39,6 +42,8 @@ export interface IAuthProvider {
   signIn(data: SignInInput): Promise<AuthSession>;
 
   signOut(accessToken: string): Promise<void>;
+
+  changeEmail(authUserId: string, email: string): Promise<void>;
 
   refreshToken(refreshToken: string): Promise<AuthSession>;
 

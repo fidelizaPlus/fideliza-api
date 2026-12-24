@@ -18,6 +18,9 @@ import { SignInService } from './app/service/signin.service';
 import { SignOutService } from './app/service/signout.service';
 import { RefreshTokenService } from './app/service/refreshToken.service';
 import { RefreshTokenController } from './presentation/controllers/auth/refreshToken.controller';
+import { UpdateUsersService } from './app/service/updateUsers.service';
+import { UpdateUsersController } from './presentation/controllers/user/updateUsers.controller';
+import { RolesGuard } from './presentation/guards/roles/roles.guard';
 
 @Module({
   imports: [PrismaModule],
@@ -26,9 +29,11 @@ import { RefreshTokenController } from './presentation/controllers/auth/refreshT
     AuthService,
     DeleteUserService,
     AuthGuard,
+    RolesGuard,
     SignInService,
     SignOutService,
     RefreshTokenService,
+    UpdateUsersService,
     {
       provide: USER_REPOSITORY,
       useClass: UserRepository,
@@ -46,8 +51,9 @@ import { RefreshTokenController } from './presentation/controllers/auth/refreshT
     LoginController,
     SignOutController,
     RefreshTokenController,
+    UpdateUsersController,
   ],
 
-  exports: [UserService],
+  exports: [UserService, USER_REPOSITORY, AUTH_PROVIDER, AuthGuard, RolesGuard],
 })
 export class UserModule {}

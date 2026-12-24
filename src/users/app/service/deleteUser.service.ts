@@ -6,6 +6,7 @@ import { Role } from '@/users/domain/enum/user.enum';
 import { AUTH_PROVIDER } from '@/users/domain/interface/authProvider';
 import type { IAuthProvider } from '@/users/domain/interface/authProvider';
 
+/** Exclui a conta do usuário no provedor de autenticação e no banco local. */
 @Injectable()
 export class DeleteUserService {
   constructor(
@@ -16,7 +17,8 @@ export class DeleteUserService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
-  async delete(id: string, expectedRole: Role): Promise<void> {
+  /** Remove o usuário do provedor antes do banco quando o perfil informado confere. */
+  async delete(id: string, expectedRole: Role) {
     const user = await this.userRepository.findUserById(id);
 
     if (!user || user.role !== expectedRole) throw new UserNotFound();

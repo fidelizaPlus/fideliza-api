@@ -1,19 +1,26 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
+/** Dados enviados no cadastro de um novo usuário. */
 export class RegisterUserDTO {
   @ApiProperty({
     example: 'Peter Parker',
     description: 'User name',
   })
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsString()
   @IsNotEmpty()
+  @Matches(/^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u)
+  @MinLength(2)
+  @MaxLength(100)
   name!: string;
 
   @ApiProperty({
     example: 'peterparker@gmail.com',
     description: 'User email',
   })
+  @Transform(({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value))
   @IsEmail()
   @IsNotEmpty()
   email!: string;

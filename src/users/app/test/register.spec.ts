@@ -23,6 +23,7 @@ describe('register client test', () => {
         id: '550e8400-e29b-41d4-a716-446655440000',
       }),
       deleteAuthUser: vi.fn().mockResolvedValue(undefined),
+      changeEmail: vi.fn().mockResolvedValue(undefined),
       signIn: vi.fn(),
       signOut: vi.fn(),
       refreshToken: vi.fn(),

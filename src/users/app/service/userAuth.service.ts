@@ -11,6 +11,7 @@ import { UserService } from './users.service';
 import { AUTH_PROVIDER } from '@/users/domain/interface/authProvider';
 import type { IAuthProvider } from '@/users/domain/interface/authProvider';
 
+/** Coordena o registro de usuários sincronizando Supabase Auth e PostgreSQL. */
 @Injectable()
 export class AuthService {
   constructor(
@@ -20,14 +21,17 @@ export class AuthService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Registra um novo usuário com o perfil de cliente. */
   async registerClient(data: RegisterUserInput) {
     return this.register(data, Role.CLIENT);
   }
 
+  /** Registra um novo usuário com o perfil de gestor. */
   async registerManager(data: RegisterUserInput) {
     return this.register(data, Role.MANAGER);
   }
 
+  /** Registra o usuário no Supabase e no PostgreSQL. */
   async register(data: RegisterUserInput, role: Role) {
     if (data.email.trim() === '') throw new InformEmail();
     if (!data.email.includes('@')) throw new InvalidEmail();
@@ -37,6 +41,9 @@ export class AuthService {
 
     const validationData = registerUserSchema.parse(data);
     const { name, email, password } = validationData;
+
+    // verifying email
+    await this.userService.ensureEmailAvailable(email);
 
     // create auth on supabase
     const authData = await this.authProvider.createAuthUser({ name, email, password, role });
