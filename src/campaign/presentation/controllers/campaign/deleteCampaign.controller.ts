@@ -1,5 +1,8 @@
 import { DeleteCampaignService } from '@/campaign/app/services/deleteCampaign.service';
 import { AuthGuard } from '@/users/presentation/guards/auth/auth.guard';
+import { RolesGuard } from '@/users/presentation/guards/roles/roles.guard';
+import { Roles } from '@/users/presentation/guards/decorators/roles.decorator';
+import { Role } from '@/users/domain/enum/user.enum';
 import type { AuthenticatedRequest } from '@/users/presentation/interfaces/authenticatedRequest.interface';
 import {
   Controller,
@@ -23,7 +26,9 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 
-@UseGuards(AuthGuard)
+/** Remove ou desativa uma campanha do gestor autenticado. */
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.MANAGER)
 @ApiBearerAuth('access-token')
 @ApiTags('Campaign')
 @Controller('campaign')

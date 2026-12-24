@@ -1,3 +1,4 @@
+/** Representa um estabelecimento do domínio vinculado a um gestor. */
 export class Establishment {
   constructor(
     readonly id: string,

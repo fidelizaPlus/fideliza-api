@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Converte registros do Prisma na entidade de campanha do domínio.</p>
+
+            </p>
 
 
 
@@ -216,14 +223,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="6"
-                                    class="link-to-prism">src/campaign/mapper/campaign.mapper.ts:6</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="8"
+                                    class="link-to-prism">src/campaign/mapper/campaign.mapper.ts:8</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Mapeia a campanha do Prisma para a entidade de domínio.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -278,7 +287,9 @@
 import { Status } from &#x27;@/campaign/domain/enum/status.enum&#x27;;
 import { Campaign as PrismaCampaign } from &#x27;generated/prisma/client&#x27;;
 
+/** Converte registros do Prisma na entidade de campanha do domínio. */
 export class CampaignMapper {
+  /** Mapeia a campanha do Prisma para a entidade de domínio. */
   static toDomain(campaign: PrismaCampaign): DomainCampaign {
     return new DomainCampaign(
       campaign.id,

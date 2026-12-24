@@ -1,6 +1,7 @@
 import { Establishment } from '../entity/establishment.entity';
 import { ICreateEstablishment } from './createEstablishment.interface';
 
+/** Contrato de persistência para operações de estabelecimento. */
 export interface IEstablishmentRepository {
   createEstablishment(data: ICreateEstablishment): Promise<Establishment>;
   findEstablishmentById(id: string): Promise<Establishment | null>;

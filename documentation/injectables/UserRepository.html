@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Implementa a persistência de usuários com Prisma.</p>
+
+            </p>
 
 
 
@@ -243,7 +250,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/users/repository/user.repository.ts:8</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/users/repository/user.repository.ts:9</a></div>
                             </td>
                         </tr>
 
@@ -308,8 +315,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="11"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:11</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="12"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -377,8 +384,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="64"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:64</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="66"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:66</a></div>
                         </td>
                     </tr>
 
@@ -446,14 +453,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="34"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:34</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="36"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:36</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Busca o usuário local pelo identificador da conta de autenticação.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -515,8 +524,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="54"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:54</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="56"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:56</a></div>
                         </td>
                     </tr>
 
@@ -584,8 +593,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:25</a></div>
                         </td>
                     </tr>
 
@@ -653,8 +662,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="44"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:44</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:46</a></div>
                         </td>
                     </tr>
 
@@ -722,8 +731,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="72"
-                                    class="link-to-prism">src/users/repository/user.repository.ts:72</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="74"
+                                    class="link-to-prism">src/users/repository/user.repository.ts:74</a></div>
                         </td>
                     </tr>
 
@@ -782,6 +791,7 @@ import { Injectable } from &#x27;@nestjs/common&#x27;;
 import { User as DomainUser } from &#x27;../domain/entity/user.entity&#x27;;
 import { UserMapper } from &#x27;../mapper/user.mapper&#x27;;
 
+/** Implementa a persistência de usuários com Prisma. */
 @Injectable()
 export class UserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -809,6 +819,7 @@ export class UserRepository implements IUserRepository {
     return user ? UserMapper.toDomain(user) : null;
   }
 
+  /** Busca o usuário local pelo identificador da conta de autenticação. */
   async findUserByAuthUserId(authUserId: string): Promise&lt;DomainUser | null&gt; {
     const user &#x3D; await this.prisma.user.findUnique({
       where: {

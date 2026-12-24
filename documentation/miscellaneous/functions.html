@@ -140,7 +140,10 @@
                             <a href="#bootstrap" title="src/main.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>bootstrap</b>&nbsp;&nbsp;&nbsp;(src/.../main.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#validateToken" title="src/infra/supabase/validateToken.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>validateToken</b>&nbsp;&nbsp;&nbsp;(src/.../validateToken.ts)</span></a>
+                            <a href="#createSupabaseAdminClient" title="src/infra/supabase/createClient.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createSupabaseAdminClient</b>&nbsp;&nbsp;&nbsp;(src/.../createClient.ts)</span></a>
+                        </li>
+                        <li>
+                            <a href="#createSupabaseClient" title="src/infra/supabase/createClient.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createSupabaseClient</b>&nbsp;&nbsp;&nbsp;(src/.../createClient.ts)</span></a>
                         </li>
                     </ul>
                 </td>
@@ -171,25 +174,32 @@
 
 
 
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicia a aplicação NestJS com validação global e documentação Swagger.</p>
+</div>
+
+                </td>
+            </tr>
         </tbody>
     </table>
 </section>
-    <h3>src/infra/supabase/validateToken.ts</h3>
+    <h3>src/infra/supabase/createClient.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="validateToken"></a>
+                    <a name="createSupabaseAdminClient"></a>
                     <span class="name">
-                        <span ><b>validateToken</b></span>
-                        <a href="#validateToken"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>createSupabaseAdminClient</b></span>
+                        <a href="#createSupabaseAdminClient"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-<code>validateToken(token: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+<code>createSupabaseAdminClient(supabaseUrl: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, supabaseServiceRole: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -212,7 +222,85 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                                <td>token</td>
+                                                <td>supabaseUrl</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>supabaseServiceRole</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createSupabaseClient"></a>
+                    <span class="name">
+                        <span ><b>createSupabaseClient</b></span>
+                        <a href="#createSupabaseClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createSupabaseClient(supabaseUrl: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, supabaseKey: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>supabaseUrl</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>supabaseKey</td>
                                             <td>
                                                             <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
                                             </td>

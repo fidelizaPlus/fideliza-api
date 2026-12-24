@@ -21,10 +21,12 @@ export class AuthService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Registra um novo usuário com o perfil de cliente. */
   async registerClient(data: RegisterUserInput) {
     return this.register(data, Role.CLIENT);
   }
 
+  /** Registra um novo usuário com o perfil de gestor. */
   async registerManager(data: RegisterUserInput) {
     return this.register(data, Role.MANAGER);
   }

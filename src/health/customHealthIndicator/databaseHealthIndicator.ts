@@ -2,6 +2,7 @@ import { PrismaService } from '@/shared/prisma/prisma.service';
 import { Injectable } from '@nestjs/common';
 import { HealthIndicatorService } from '@nestjs/terminus';
 
+/** Verifica se a conexão com o banco de dados está saudável. */
 @Injectable()
 export class DatabaseHealthIndicator {
   constructor(
@@ -9,6 +10,7 @@ export class DatabaseHealthIndicator {
     private readonly healthIndicatorService: HealthIndicatorService,
   ) {}
 
+  /** Executa uma consulta simples para confirmar a disponibilidade do banco. */
   async isHealthy(key: string) {
     const indicator = this.healthIndicatorService.check(key);
 

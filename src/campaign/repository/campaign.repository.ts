@@ -8,7 +8,7 @@ import { Campaign as DomainCampaign } from '../domain/entity/campaign.entity';
 import { CampaignMapper } from '@/campaign/mapper/campaign.mapper';
 import { Status } from '../domain/enum/status.enum';
 
-/** Implementação Prisma da persistência de campanhas. */
+/** Implementa a persistência de campanhas com Prisma. */
 @Injectable()
 export class CampaignRepository implements ICampaignRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -110,7 +110,7 @@ export class CampaignRepository implements ICampaignRepository {
     return campaign.count > 0;
   }
 
-  /** Finaliza a campanha vencida, desde que ela ainda esteja ativa e sua data final não tenha mudado. */
+  /** Finaliza a campanha vencida apenas se ela ainda estiver ativa e com a mesma data final. */
   async finishCampaignIfExpired(id: string, now: Date): Promise<boolean> {
     const campaign = await this.prisma.campaign.findUnique({
       where: {
@@ -177,7 +177,7 @@ export class CampaignRepository implements ICampaignRepository {
     });
   }
 
-  /** Marca a campanha como excluída sem remover seu registro do banco. */
+  /** Marca a campanha como excluída sem remover o registro do banco. */
   async softDeleteCampaign(id: string): Promise<void> {
     await this.prisma.campaign.update({
       where: {

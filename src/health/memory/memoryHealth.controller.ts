@@ -1,6 +1,7 @@
 import { Controller, Get } from '@nestjs/common';
 import { HealthCheck, HealthCheckService, MemoryHealthIndicator } from '@nestjs/terminus';
 
+/** Verifica o uso de memória da aplicação. */
 @Controller('health')
 export class MemoryHealthController {
   constructor(

@@ -4,6 +4,7 @@ import { Injectable } from '@nestjs/common';
 import { User as DomainUser } from '../domain/entity/user.entity';
 import { UserMapper } from '../mapper/user.mapper';
 
+/** Implementa a persistência de usuários com Prisma. */
 @Injectable()
 export class UserRepository implements IUserRepository {
   constructor(private readonly prisma: PrismaService) {}
@@ -31,6 +32,7 @@ export class UserRepository implements IUserRepository {
     return user ? UserMapper.toDomain(user) : null;
   }
 
+  /** Busca o usuário local pelo identificador da conta de autenticação. */
   async findUserByAuthUserId(authUserId: string): Promise<DomainUser | null> {
     const user = await this.prisma.user.findUnique({
       where: {

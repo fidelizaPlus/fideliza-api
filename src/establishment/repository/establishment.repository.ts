@@ -5,6 +5,7 @@ import { Establishment as DomainEstablishment } from '../domain/entity/establish
 import { ICreateEstablishment } from '../domain/interface/createEstablishment.interface';
 import { EstablishmentMapper } from '../mapper/establishment.mapper';
 
+/** Implementa a persistência de estabelecimentos com Prisma. */
 @Injectable()
 export class EstablishmentRepository implements IEstablishmentRepository {
   constructor(private readonly prisma: PrismaService) {}

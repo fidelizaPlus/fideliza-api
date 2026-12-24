@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Dados enviados para autenticação do usuário.</p>
+
+            </p>
 
 
 
@@ -234,7 +241,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/users/presentation/controllers/dto/authDTO.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/users/presentation/controllers/dto/authDTO.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -273,7 +280,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/users/presentation/controllers/dto/authDTO.ts:22</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/users/presentation/controllers/dto/authDTO.ts:23</a></div>
                         </td>
                     </tr>
 
@@ -295,6 +302,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ApiProperty } from &#x27;@nestjs/swagger&#x27;;
 import { IsEmail, IsNotEmpty, IsString, MinLength } from &#x27;class-validator&#x27;;
 
+/** Dados enviados para autenticação do usuário. */
 export class AuthDTO {
   @ApiProperty({
     example: &#x27;peterparker@gmail.com&#x27;,

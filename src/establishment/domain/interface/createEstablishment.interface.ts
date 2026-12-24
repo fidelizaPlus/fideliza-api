@@ -1,3 +1,4 @@
+/** Dados necessários para cadastrar um estabelecimento. */
 export interface ICreateEstablishment {
   userId: string;
   name: string;

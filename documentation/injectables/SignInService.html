@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Autentica o usuário e devolve a sessão criada pelo provedor de autenticação.</p>
+
+            </p>
 
 
 
@@ -213,7 +220,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/users/app/service/signin.service.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/users/app/service/signin.service.ts:8</a></div>
                             </td>
                         </tr>
 
@@ -278,14 +285,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/users/app/service/signin.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="15"
+                                    class="link-to-prism">src/users/app/service/signin.service.ts:15</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Tenta autenticar as credenciais e converte qualquer falha em erro de login.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -337,6 +346,7 @@ import type { IAuthProvider, SignInInput } from &#x27;@/users/domain/interface/a
 import { Inject, Injectable } from &#x27;@nestjs/common&#x27;;
 import { FailedSignIn } from &#x27;../Error/failed-signIn&#x27;;
 
+/** Autentica o usuário e devolve a sessão criada pelo provedor de autenticação. */
 @Injectable()
 export class SignInService {
   constructor(
@@ -344,6 +354,7 @@ export class SignInService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Tenta autenticar as credenciais e converte qualquer falha em erro de login. */
   async signin(data: SignInInput) {
     try {
       const session &#x3D; await this.authProvider.signIn(data);

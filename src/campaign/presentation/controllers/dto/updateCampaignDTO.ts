@@ -2,6 +2,7 @@ import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsDate, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
+/** Dados opcionais enviados para atualizar uma campanha. */
 export class UpdateCampaignDTO {
   @ApiPropertyOptional({
     example: 'Summer promotion',

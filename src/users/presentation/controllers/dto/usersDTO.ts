@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 import { IsEmail, IsNotEmpty, IsString, Matches, MaxLength, MinLength } from 'class-validator';
 
+/** Dados enviados no cadastro de um novo usuário. */
 export class RegisterUserDTO {
   @ApiProperty({
     example: 'Peter Parker',

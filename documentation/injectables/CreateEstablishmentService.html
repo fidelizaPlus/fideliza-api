@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Cria um estabelecimento após validar o gestor e a unicidade do CNPJ.</p>
+
+            </p>
 
 
 
@@ -194,7 +201,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/establishment/app/services/createEstablishment.service.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/establishment/app/services/createEstablishment.service.ts:13</a></div>
                             </td>
                         </tr>
 
@@ -271,14 +278,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="21"
-                                    class="link-to-prism">src/establishment/app/services/createEstablishment.service.ts:21</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/establishment/app/services/createEstablishment.service.ts:23</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Cadastra o estabelecimento quando o gestor existe e o CNPJ não está em uso.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -335,6 +344,7 @@ import { Inject, Injectable } from &#x27;@nestjs/common&#x27;;
 import { SameCnpjEstablishment } from &#x27;../Error/sameCnpjEstablishment.error&#x27;;
 import { UserEstablishmentNotFound } from &#x27;../Error/findUserEstablishmentId.error&#x27;;
 
+/** Cria um estabelecimento após validar o gestor e a unicidade do CNPJ. */
 @Injectable()
 export class CreateEstablishmentService {
   constructor(
@@ -345,6 +355,7 @@ export class CreateEstablishmentService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Cadastra o estabelecimento quando o gestor existe e o CNPJ não está em uso. */
   async CreateEstablishment(data: ICreateEstablishment) {
     const establishmentCnpj &#x3D; await this.establishmentRepository.findEstablishmentByCnpj(data.cnpj);
     if (establishmentCnpj) throw new SameCnpjEstablishment();

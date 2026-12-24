@@ -10,6 +10,7 @@ import { Role } from '@/users/domain/enum/user.enum';
 import { NotManager } from '../Error/not-manager';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
 
+/** Busca uma campanha específica garantindo que ela pertença ao gestor autenticado. */
 @Injectable()
 export class GetCampaignByIdService {
   constructor(
@@ -20,6 +21,7 @@ export class GetCampaignByIdService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Retorna a campanha apenas se o gestor autenticado for o dono dela. */
   async getCampaign(managerId: string, campaignId: string) {
     const manager = await this.userRepository.findUserById(managerId);
 

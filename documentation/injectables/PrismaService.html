@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Gerencia a conexão do Prisma com o PostgreSQL durante o ciclo de vida da aplicação.</p>
+
+            </p>
 
             <p class="comment">
                 <h3>Extends</h3>
@@ -228,7 +235,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/shared/prisma/prisma.service.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/shared/prisma/prisma.service.ts:8</a></div>
                             </td>
                         </tr>
 
@@ -263,14 +270,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">src/shared/prisma/prisma.service.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/shared/prisma/prisma.service.ts:32</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Fecha a conexão com o banco quando o módulo é encerrado.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
@@ -302,14 +311,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="25"
-                                    class="link-to-prism">src/shared/prisma/prisma.service.ts:25</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="27"
+                                    class="link-to-prism">src/shared/prisma/prisma.service.ts:27</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Abre a conexão com o banco quando o módulo é iniciado.</p>
+</div>
 
                         <div class="io-description">
                             <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
@@ -331,6 +342,7 @@ import { Injectable, OnModuleDestroy, OnModuleInit } from &#x27;@nestjs/common&#
 import { PrismaClient } from &#x27;../../../generated/prisma/client&#x27;;
 import { PrismaPg } from &#x27;@prisma/adapter-pg&#x27;;
 
+/** Gerencia a conexão do Prisma com o PostgreSQL durante o ciclo de vida da aplicação. */
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor() {
@@ -350,10 +362,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     });
   }
 
+  /** Abre a conexão com o banco quando o módulo é iniciado. */
   async onModuleInit(): Promise&lt;void&gt; {
     await this.$connect();
   }
 
+  /** Fecha a conexão com o banco quando o módulo é encerrado. */
   async onModuleDestroy(): Promise&lt;void&gt; {
     await this.$disconnect();
   }

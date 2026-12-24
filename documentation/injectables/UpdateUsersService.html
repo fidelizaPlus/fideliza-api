@@ -152,7 +152,7 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Atualiza dados do usuário e sincroniza mudanças de e-mail com o Supabase Auth.</p>
+                <p>Atualiza dados do usuário e sincroniza mudanças de e-mail com o provedor de autenticação.</p>
 
             </p>
 
@@ -305,7 +305,7 @@
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Alterar o e-mail atualiza o Supabase Auth e reverte essa alteração se a gravação no banco falhar.</p>
+                        <div class="io-description"><p>Altera o e-mail no provedor e desfaz a mudança se a gravação no banco falhar.</p>
 </div>
 
                             <div class="io-description">
@@ -373,7 +373,7 @@ import { AUTH_PROVIDER } from &#x27;@/users/domain/interface/authProvider&#x27;;
 import type { IAuthProvider } from &#x27;@/users/domain/interface/authProvider&#x27;;
 import { EmailAlreadyExists } from &#x27;../Error/email-already-exists&#x27;;
 
-/** Atualiza dados do usuário e sincroniza mudanças de e-mail com o Supabase Auth. */
+/** Atualiza dados do usuário e sincroniza mudanças de e-mail com o provedor de autenticação. */
 @Injectable()
 export class UpdateUsersService {
   constructor(
@@ -384,7 +384,7 @@ export class UpdateUsersService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
-  /** Alterar o e-mail atualiza o Supabase Auth e reverte essa alteração se a gravação no banco falhar. */
+  /** Altera o e-mail no provedor e desfaz a mudança se a gravação no banco falhar. */
   async update(id: string, data: { name?: string; email?: string }) {
     const user &#x3D; await this.userRepository.findUserById(id);
 

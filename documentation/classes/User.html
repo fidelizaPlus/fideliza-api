@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Representa o usuário do domínio com seu perfil e vínculo de autenticação.</p>
+
+            </p>
 
 
 
@@ -171,7 +178,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="3" class="link-to-prism">src/users/domain/entity/user.entity.ts:3</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="4" class="link-to-prism">src/users/domain/entity/user.entity.ts:4</a></div>
                             </td>
                         </tr>
 
@@ -282,6 +289,7 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Role } from &#x27;../enum/user.enum&#x27;;
 
+/** Representa o usuário do domínio com seu perfil e vínculo de autenticação. */
 export class User {
   constructor(
     readonly id: string,

@@ -10,15 +10,29 @@ import {
   InternalServerErrorException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { supabase, supabaseAdmin } from './createClient';
+import { createSupabaseClient, createSupabaseAdminClient } from './createClient';
 import { RefreshTokenError } from '@/users/app/Error/error-refreshToken';
-import { AuthError } from '@supabase/supabase-js';
+import { AuthError, type SupabaseClient } from '@supabase/supabase-js';
+import { ConfigService } from '@nestjs/config';
+import type { Env } from '@/env/envSchema';
 
 /** Implementa as operações de autenticação usando o Supabase. */
 @Injectable()
 export class SupabaseAuthProvider implements IAuthProvider {
+  private readonly supabase: SupabaseClient;
+  private readonly supabaseAdmin: SupabaseClient;
+
+  constructor(private readonly configService: ConfigService<Env, true>) {
+    const supabaseUrl = this.configService.get('SUPABASE_URL', { infer: true });
+    const supabaseKey = this.configService.get('SUPABASE_KEY', { infer: true });
+    const supabaseServiceRole = this.configService.get('SUPABASE_SERVICE_ROLE', { infer: true });
+
+    this.supabase = createSupabaseClient(supabaseUrl, supabaseKey);
+    this.supabaseAdmin = createSupabaseAdminClient(supabaseUrl, supabaseServiceRole);
+  }
+
   async signIn(data: SignInInput) {
-    const { data: authData, error: authError } = await supabaseAdmin.auth.signInWithPassword({
+    const { data: authData, error: authError } = await this.supabaseAdmin.auth.signInWithPassword({
       email: data.email,
       password: data.password,
     });
@@ -35,7 +49,7 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async signOut(accessToken: string) {
-    const { error: authError } = await supabaseAdmin.auth.admin.signOut(accessToken);
+    const { error: authError } = await this.supabaseAdmin.auth.admin.signOut(accessToken);
 
     if (authError)
       throw new UnauthorizedException(authError?.message ?? 'Not possible to sign out');
@@ -60,7 +74,7 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async changeEmail(authUserId: string, email: string) {
-    const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(authUserId, {
+    const { error: authError } = await this.supabaseAdmin.auth.admin.updateUserById(authUserId, {
       email,
     });
 
@@ -68,7 +82,7 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async createAuthUser(data: CreateAuthUserInput) {
-    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+    const { data: authData, error: authError } = await this.supabaseAdmin.auth.admin.createUser({
       email: data.email,
       email_confirm: true,
       password: data.password,
@@ -92,13 +106,13 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async deleteAuthUser(authUserId: string) {
-    const { error: authError } = await supabaseAdmin.auth.admin.deleteUser(authUserId);
+    const { error: authError } = await this.supabaseAdmin.auth.admin.deleteUser(authUserId);
 
     if (authError) throw new Error(authError?.message ?? 'Could not delete user');
   }
 
   async verifyToken(token: string) {
-    const { data: authData, error: authError } = await supabase.auth.getUser(token);
+    const { data: authData, error: authError } = await this.supabase.auth.getUser(token);
 
     if (!authData?.user || authError)
       throw new Error(authError?.message ?? 'Could not verify token');
@@ -107,7 +121,7 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async refreshToken(refreshToken: string) {
-    const { data: authData, error: authError } = await supabaseAdmin.auth.refreshSession({
+    const { data: authData, error: authError } = await this.supabaseAdmin.auth.refreshSession({
       refresh_token: refreshToken,
     });
 

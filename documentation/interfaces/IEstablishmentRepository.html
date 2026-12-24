@@ -155,6 +155,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Contrato de persistência para operações de estabelecimento.</p>
+
+            </p>
 
 
             </div>
@@ -246,8 +253,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="5"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:5</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="6"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:6</a></div>
                         </td>
                     </tr>
 
@@ -313,8 +320,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="12"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:12</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="13"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:13</a></div>
                         </td>
                     </tr>
 
@@ -380,8 +387,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="7"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:7</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="8"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:8</a></div>
                         </td>
                     </tr>
 
@@ -447,8 +454,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="6"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:6</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="7"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:7</a></div>
                         </td>
                     </tr>
 
@@ -514,8 +521,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="10"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:10</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="11"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:11</a></div>
                         </td>
                     </tr>
 
@@ -581,8 +588,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="8"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:8</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="9"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:9</a></div>
                         </td>
                     </tr>
 
@@ -648,8 +655,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="9"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:9</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="10"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:10</a></div>
                         </td>
                     </tr>
 
@@ -715,8 +722,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="11"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:11</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="12"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -782,8 +789,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="14"
+                                    class="link-to-prism">src/establishment/domain/interface/establishment.interface.ts:14</a></div>
                         </td>
                     </tr>
 
@@ -839,6 +846,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Establishment } from &#x27;../entity/establishment.entity&#x27;;
 import { ICreateEstablishment } from &#x27;./createEstablishment.interface&#x27;;
 
+/** Contrato de persistência para operações de estabelecimento. */
 export interface IEstablishmentRepository {
   createEstablishment(data: ICreateEstablishment): Promise&lt;Establishment&gt;;
   findEstablishmentById(id: string): Promise&lt;Establishment | null&gt;;

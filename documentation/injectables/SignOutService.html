@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Encerra a sessão do usuário no provedor de autenticação.</p>
+
+            </p>
 
 
 
@@ -213,7 +220,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="7" class="link-to-prism">src/users/app/service/signout.service.ts:7</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/users/app/service/signout.service.ts:8</a></div>
                             </td>
                         </tr>
 
@@ -278,14 +285,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="13"
-                                    class="link-to-prism">src/users/app/service/signout.service.ts:13</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="15"
+                                    class="link-to-prism">src/users/app/service/signout.service.ts:15</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Invalida o token de acesso e converte falhas em erro de logout.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -337,6 +346,7 @@ import type { IAuthProvider } from &#x27;@/users/domain/interface/authProvider&#
 import { Inject, Injectable } from &#x27;@nestjs/common&#x27;;
 import { FailedSignOut } from &#x27;../Error/failed-signout&#x27;;
 
+/** Encerra a sessão do usuário no provedor de autenticação. */
 @Injectable()
 export class SignOutService {
   constructor(
@@ -344,6 +354,7 @@ export class SignOutService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Invalida o token de acesso e converte falhas em erro de logout. */
   async signout(accessToken: string) {
     try {
       await this.authProvider.signOut(accessToken);

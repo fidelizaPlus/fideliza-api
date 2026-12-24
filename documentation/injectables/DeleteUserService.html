@@ -152,7 +152,7 @@
                 <h3>Description</h3>
             </p>
             <p class="comment">
-                <p>Exclui a conta do usuário no Supabase Auth e no banco, conferindo o perfil esperado.</p>
+                <p>Exclui a conta do usuário no provedor de autenticação e no banco local.</p>
 
             </p>
 
@@ -305,7 +305,7 @@
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Remove o usuário do Supabase antes do banco, rejeitando perfis diferentes de expectedRole.</p>
+                        <div class="io-description"><p>Remove o usuário do provedor antes do banco quando o perfil informado confere.</p>
 </div>
 
                             <div class="io-description">
@@ -373,7 +373,7 @@ import { Role } from &#x27;@/users/domain/enum/user.enum&#x27;;
 import { AUTH_PROVIDER } from &#x27;@/users/domain/interface/authProvider&#x27;;
 import type { IAuthProvider } from &#x27;@/users/domain/interface/authProvider&#x27;;
 
-/** Exclui a conta do usuário no Supabase Auth e no banco, conferindo o perfil esperado. */
+/** Exclui a conta do usuário no provedor de autenticação e no banco local. */
 @Injectable()
 export class DeleteUserService {
   constructor(
@@ -384,7 +384,7 @@ export class DeleteUserService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
-  /** Remove o usuário do Supabase antes do banco, rejeitando perfis diferentes de expectedRole. */
+  /** Remove o usuário do provedor antes do banco quando o perfil informado confere. */
   async delete(id: string, expectedRole: Role) {
     const user &#x3D; await this.userRepository.findUserById(id);
 

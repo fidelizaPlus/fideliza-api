@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Lista as campanhas pertencentes ao gestor autenticado.</p>
+
+            </p>
 
 
 
@@ -213,7 +220,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/campaign/app/services/listCampaign.service.ts:12</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/campaign/app/services/listCampaign.service.ts:13</a></div>
                             </td>
                         </tr>
 
@@ -290,14 +297,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="21"
-                                    class="link-to-prism">src/campaign/app/services/listCampaign.service.ts:21</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/campaign/app/services/listCampaign.service.ts:23</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Busca as campanhas do gestor após confirmar que o usuário tem perfil de gestor.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -354,6 +363,7 @@ import { ManagerNotFound } from &#x27;../Error/manager-not-found&#x27;;
 import { Role } from &#x27;@/users/domain/enum/user.enum&#x27;;
 import { NotManager } from &#x27;../Error/not-manager&#x27;;
 
+/** Lista as campanhas pertencentes ao gestor autenticado. */
 @Injectable()
 export class ListCampaignService {
   constructor(
@@ -364,6 +374,7 @@ export class ListCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Busca as campanhas do gestor após confirmar que o usuário tem perfil de gestor. */
   async listCampaign(managerId: string) {
     const manager &#x3D; await this.userRepository.findUserById(managerId);
 

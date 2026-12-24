@@ -11,6 +11,7 @@ import {
 } from '@nestjs/swagger';
 import { RegisterUserDTO } from '../dto/usersDTO';
 
+/** Cadastra um novo usuário com perfil de gestor. */
 @ApiTags('Auth')
 @Controller('auth')
 export class RegisterManagerController {

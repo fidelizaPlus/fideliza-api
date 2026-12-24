@@ -152,6 +152,13 @@
             </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Atualiza os dados do usuário autenticado.</p>
+
+            </p>
 
 
 
@@ -256,8 +263,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="38"
-                                    class="link-to-prism">src/users/presentation/controllers/user/updateUsers.controller.ts:38</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/users/presentation/controllers/user/updateUsers.controller.ts:39</a></div>
                         </td>
                     </tr>
 
@@ -336,6 +343,7 @@ import { AuthGuard } from &#x27;../../guards/auth/auth.guard&#x27;;
 import type { AuthenticatedRequest } from &#x27;../../interfaces/authenticatedRequest.interface&#x27;;
 import { UpdateUserDTO } from &#x27;../dto/updateUserDTO&#x27;;
 
+/** Atualiza os dados do usuário autenticado. */
 @ApiTags(&#x27;Users&#x27;)
 @ApiBearerAuth(&#x27;access-token&#x27;)
 @UseGuards(AuthGuard)

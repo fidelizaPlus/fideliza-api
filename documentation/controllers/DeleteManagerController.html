@@ -152,6 +152,13 @@
             </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Exclui a conta do gestor autenticado.</p>
+
+            </p>
 
 
 
@@ -254,8 +261,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="40"
-                                    class="link-to-prism">src/users/presentation/controllers/user/deleteManager.controller.ts:40</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/users/presentation/controllers/user/deleteManager.controller.ts:44</a></div>
                         </td>
                     </tr>
 
@@ -319,10 +326,14 @@ import {
 } from &#x27;@nestjs/swagger&#x27;;
 import { AuthGuard } from &#x27;../../guards/auth/auth.guard&#x27;;
 import type { AuthenticatedRequest } from &#x27;../../interfaces/authenticatedRequest.interface&#x27;;
+import { RolesGuard } from &#x27;../../guards/roles/roles.guard&#x27;;
+import { Roles } from &#x27;../../guards/decorators/roles.decorator&#x27;;
 
+/** Exclui a conta do gestor autenticado. */
 @ApiTags(&#x27;Delete user&#x27;)
 @ApiBearerAuth(&#x27;access-token&#x27;)
-@UseGuards(AuthGuard)
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.MANAGER)
 @Controller(&#x27;users&#x27;)
 export class DeleteManagerController {
   constructor(private readonly deleteService: DeleteUserService) {}

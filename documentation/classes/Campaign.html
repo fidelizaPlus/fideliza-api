@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Representa a campanha do domínio com seu período, status e datas de controle.</p>
+
+            </p>
 
 
 
@@ -171,7 +178,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="3" class="link-to-prism">src/campaign/domain/entity/campaign.entity.ts:3</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="4" class="link-to-prism">src/campaign/domain/entity/campaign.entity.ts:4</a></div>
                             </td>
                         </tr>
 
@@ -342,6 +349,7 @@
     <div class="tab-pane fade  tab-source-code" id="source">
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Status } from &#x27;../enum/status.enum&#x27;;
 
+/** Representa a campanha do domínio com seu período, status e datas de controle. */
 export class Campaign {
   constructor(
     readonly id: string,

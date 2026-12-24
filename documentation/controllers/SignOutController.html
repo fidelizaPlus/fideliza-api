@@ -152,6 +152,13 @@
             </p>
 
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Encerra a sessão do usuário autenticado.</p>
+
+            </p>
 
 
 
@@ -250,8 +257,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="27"
-                                    class="link-to-prism">src/users/presentation/controllers/auth/signout.controller.ts:27</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="28"
+                                    class="link-to-prism">src/users/presentation/controllers/auth/signout.controller.ts:28</a></div>
                         </td>
                     </tr>
 
@@ -313,6 +320,7 @@ import {
 import { SignOutService } from &#x27;@/users/app/service/signout.service&#x27;;
 import { AuthGuard } from &#x27;../../guards/auth/auth.guard&#x27;;
 
+/** Encerra a sessão do usuário autenticado. */
 @ApiTags(&#x27;Auth&#x27;)
 @ApiBearerAuth(&#x27;access-token&#x27;)
 @UseGuards(AuthGuard)

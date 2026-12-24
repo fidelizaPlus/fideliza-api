@@ -14,8 +14,13 @@ import { CreateCampaignDTO } from '../dto/createCampaignDTO';
 import { CreateCampaignService } from '@/campaign/app/services/createCampaign.service';
 import type { AuthenticatedRequest } from '@/users/presentation/interfaces/authenticatedRequest.interface';
 import { AuthGuard } from '@/users/presentation/guards/auth/auth.guard';
+import { RolesGuard } from '@/users/presentation/guards/roles/roles.guard';
+import { Roles } from '@/users/presentation/guards/decorators/roles.decorator';
+import { Role } from '@/users/domain/enum/user.enum';
 
-@UseGuards(AuthGuard)
+/** Cria uma nova campanha para o gestor autenticado. */
+@UseGuards(AuthGuard, RolesGuard)
+@Roles(Role.MANAGER)
 @ApiBearerAuth('access-token')
 @ApiTags('Campaign')
 @Controller('campaign')

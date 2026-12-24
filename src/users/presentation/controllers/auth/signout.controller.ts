@@ -9,6 +9,7 @@ import {
 import { SignOutService } from '@/users/app/service/signout.service';
 import { AuthGuard } from '../../guards/auth/auth.guard';
 
+/** Encerra a sessão do usuário autenticado. */
 @ApiTags('Auth')
 @ApiBearerAuth('access-token')
 @UseGuards(AuthGuard)

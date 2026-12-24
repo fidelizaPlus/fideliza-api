@@ -1,5 +1,6 @@
 import { Status } from '../enum/status.enum';
 
+/** Representa a campanha do domínio com seu período, status e datas de controle. */
 export class Campaign {
   constructor(
     readonly id: string,

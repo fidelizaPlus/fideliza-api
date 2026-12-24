@@ -2,7 +2,9 @@ import { Campaign as DomainCampaign } from '@/campaign/domain/entity/campaign.en
 import { Status } from '@/campaign/domain/enum/status.enum';
 import { Campaign as PrismaCampaign } from 'generated/prisma/client';
 
+/** Converte registros do Prisma na entidade de campanha do domínio. */
 export class CampaignMapper {
+  /** Mapeia a campanha do Prisma para a entidade de domínio. */
   static toDomain(campaign: PrismaCampaign): DomainCampaign {
     return new DomainCampaign(
       campaign.id,

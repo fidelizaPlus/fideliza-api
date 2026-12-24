@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Converte registros do Prisma na entidade de estabelecimento do domínio.</p>
+
+            </p>
 
 
 
@@ -216,14 +223,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="5"
-                                    class="link-to-prism">src/establishment/mapper/establishment.mapper.ts:5</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="7"
+                                    class="link-to-prism">src/establishment/mapper/establishment.mapper.ts:7</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Mapeia o estabelecimento do Prisma para a entidade de domínio.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -277,7 +286,9 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Establishment as PrismaEstablishment } from &#x27;generated/prisma/client&#x27;;
 import { Establishment as DomainEstablishment } from &#x27;../domain/entity/establishment.entity&#x27;;
 
+/** Converte registros do Prisma na entidade de estabelecimento do domínio. */
 export class EstablishmentMapper {
+  /** Mapeia o estabelecimento do Prisma para a entidade de domínio. */
   static toDomain(establishment: PrismaEstablishment): DomainEstablishment {
     return new DomainEstablishment(
       establishment.id,

@@ -8,6 +8,7 @@ import { ManagerNotFound } from '../Error/manager-not-found';
 import { Role } from '@/users/domain/enum/user.enum';
 import { NotManager } from '../Error/not-manager';
 
+/** Lista as campanhas pertencentes ao gestor autenticado. */
 @Injectable()
 export class ListCampaignService {
   constructor(
@@ -18,6 +19,7 @@ export class ListCampaignService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Busca as campanhas do gestor após confirmar que o usuário tem perfil de gestor. */
   async listCampaign(managerId: string) {
     const manager = await this.userRepository.findUserById(managerId);
 

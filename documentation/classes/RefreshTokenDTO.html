@@ -152,6 +152,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Dados enviados para renovar a sessão do usuário.</p>
+
+            </p>
 
 
 
@@ -226,7 +233,7 @@
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/users/presentation/controllers/dto/refreshTokenDTO.ts:11</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/users/presentation/controllers/dto/refreshTokenDTO.ts:12</a></div>
                         </td>
                     </tr>
 
@@ -248,6 +255,7 @@
         <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ApiProperty } from &#x27;@nestjs/swagger&#x27;;
 import { IsNotEmpty, IsString } from &#x27;class-validator&#x27;;
 
+/** Dados enviados para renovar a sessão do usuário. */
 export class RefreshTokenDTO {
   @ApiProperty({
     example: &#x27;eyJhbGciOi...&#x27;,

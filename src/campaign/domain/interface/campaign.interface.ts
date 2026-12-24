@@ -1,6 +1,7 @@
 import { Campaign } from '../entity/campaign.entity';
 import { Status } from '../enum/status.enum';
 
+/** Dados necessários para criar uma campanha no repositório. */
 export interface CreateCampaignData {
   managerId: string;
   title: string;

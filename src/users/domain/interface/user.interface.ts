@@ -1,6 +1,7 @@
 import type { User } from '../entity/user.entity';
 import type { Role } from '../enum/user.enum';
 
+/** Dados necessários para criar um usuário no repositório local. */
 export interface CreateUserData {
   name: string;
   email: string;

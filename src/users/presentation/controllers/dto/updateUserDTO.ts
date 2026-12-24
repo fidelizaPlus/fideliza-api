@@ -1,6 +1,7 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
 
+/** Dados opcionais enviados para atualizar o usuário. */
 export class UpdateUserDTO {
   @ApiPropertyOptional({
     example: 'John Doe',

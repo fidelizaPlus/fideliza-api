@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsDate, IsNotEmpty, IsString } from 'class-validator';
 import { Type } from 'class-transformer';
 
+/** Dados enviados para criar uma campanha. */
 export class CreateCampaignDTO {
   @ApiProperty({
     example: 'Summer promotion',

@@ -307,8 +307,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="33"
-                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:33</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="35"
+                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:35</a></div>
                         </td>
                     </tr>
 
@@ -390,14 +390,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="24"
-                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:24</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:25</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Registra um novo usuário com o perfil de cliente.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -459,14 +461,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="28"
-                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:28</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/users/app/service/userAuth.service.ts:30</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Registra um novo usuário com o perfil de gestor.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -536,10 +540,12 @@ export class AuthService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
+  /** Registra um novo usuário com o perfil de cliente. */
   async registerClient(data: RegisterUserInput) {
     return this.register(data, Role.CLIENT);
   }
 
+  /** Registra um novo usuário com o perfil de gestor. */
   async registerManager(data: RegisterUserInput) {
     return this.register(data, Role.MANAGER);
   }

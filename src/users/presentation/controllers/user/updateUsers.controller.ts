@@ -14,6 +14,7 @@ import { AuthGuard } from '../../guards/auth/auth.guard';
 import type { AuthenticatedRequest } from '../../interfaces/authenticatedRequest.interface';
 import { UpdateUserDTO } from '../dto/updateUserDTO';
 
+/** Atualiza os dados do usuário autenticado. */
 @ApiTags('Users')
 @ApiBearerAuth('access-token')
 @UseGuards(AuthGuard)

@@ -148,6 +148,13 @@
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
 
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Busca uma campanha específica garantindo que ela pertença ao gestor autenticado.</p>
+
+            </p>
 
 
 
@@ -213,7 +220,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/campaign/app/services/getCampaignById.service.ts:14</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/campaign/app/services/getCampaignById.service.ts:15</a></div>
                             </td>
                         </tr>
 
@@ -290,14 +297,16 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="23"
-                                    class="link-to-prism">src/campaign/app/services/getCampaignById.service.ts:23</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="25"
+                                    class="link-to-prism">src/campaign/app/services/getCampaignById.service.ts:25</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
+                        <div class="io-description"><p>Retorna a campanha apenas se o gestor autenticado for o dono dela.</p>
+</div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -368,6 +377,7 @@ import { Role } from &#x27;@/users/domain/enum/user.enum&#x27;;
 import { NotManager } from &#x27;../Error/not-manager&#x27;;
 import { NotCampaignOwner } from &#x27;../Error/not-campaign-owner&#x27;;
 
+/** Busca uma campanha específica garantindo que ela pertença ao gestor autenticado. */
 @Injectable()
 export class GetCampaignByIdService {
   constructor(
@@ -378,6 +388,7 @@ export class GetCampaignByIdService {
     private readonly userRepository: IUserRepository,
   ) {}
 
+  /** Retorna a campanha apenas se o gestor autenticado for o dono dela. */
   async getCampaign(managerId: string, campaignId: string) {
     const manager &#x3D; await this.userRepository.findUserById(managerId);
 

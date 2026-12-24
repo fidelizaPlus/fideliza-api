@@ -1,5 +1,6 @@
 import type { Role } from '../enum/user.enum';
 
+/** Dados necessários para criar um usuário no provedor de autenticação. */
 export interface CreateAuthUserInput {
   email: string;
   password: string;
@@ -21,6 +22,7 @@ export interface SignInInput {
   password: string;
 }
 
+/** Representa a sessão de autenticação devolvida pelo provedor. */
 export interface AuthSession {
   accessToken: string;
   refreshToken: string;
