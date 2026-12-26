@@ -3,6 +3,7 @@ import type { CreateUserData, IUserRepository } from '../domain/interface/user.i
 import { Injectable } from '@nestjs/common';
 import { User as DomainUser } from '../domain/entity/user.entity';
 import { UserMapper } from '../mapper/user.mapper';
+import { UserNotFound } from '../app/Error/user-not-found';
 
 /** Implementa a persistência de usuários com Prisma. */
 @Injectable()
@@ -23,9 +24,10 @@ export class UserRepository implements IUserRepository {
   }
 
   async findUserById(id: string): Promise<DomainUser | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await this.prisma.user.findFirst({
       where: {
         id,
+        deletedAt: null,
       },
     });
 
@@ -34,9 +36,10 @@ export class UserRepository implements IUserRepository {
 
   /** Busca o usuário local pelo identificador da conta de autenticação. */
   async findUserByAuthUserId(authUserId: string): Promise<DomainUser | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await this.prisma.user.findFirst({
       where: {
         authUserId,
+        deletedAt: null,
       },
     });
 
@@ -47,6 +50,7 @@ export class UserRepository implements IUserRepository {
     const user = await this.prisma.user.findFirst({
       where: {
         name,
+        deletedAt: null,
       },
     });
 
@@ -54,20 +58,44 @@ export class UserRepository implements IUserRepository {
   }
 
   async findUserByEmail(email: string): Promise<DomainUser | null> {
-    const user = await this.prisma.user.findUnique({
+    const user = await this.prisma.user.findFirst({
       where: {
         email,
+        deletedAt: null,
       },
     });
 
     return user ? UserMapper.toDomain(user) : null;
   }
 
-  async deleteUser(id: string) {
-    await this.prisma.user.delete({
-      where: {
-        id,
-      },
+  /** Desativa o usuário sem remover o histórico e executa callback antes do commit. */
+  async softDeleteUser(id: string, beforeCommit?: () => Promise<void>): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      const user = await tx.user.findFirst({
+        where: {
+          id,
+          deletedAt: null,
+        },
+      });
+
+      if (!user) {
+        throw new UserNotFound();
+      }
+
+      await tx.user.update({
+        where: {
+          id: user.id,
+          deletedAt: null,
+        },
+        data: {
+          deletedAt: new Date(),
+          email: `deleted_${user.id}_${user.email}`,
+        },
+      });
+
+      if (beforeCommit) {
+        await beforeCommit();
+      }
     });
   }
 
@@ -75,6 +103,7 @@ export class UserRepository implements IUserRepository {
     const updatedUser = await this.prisma.user.update({
       where: {
         id: user.id,
+        deletedAt: null,
       },
       data: {
         name: user.name,

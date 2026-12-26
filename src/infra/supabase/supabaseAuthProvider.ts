@@ -82,15 +82,13 @@ export class SupabaseAuthProvider implements IAuthProvider {
   }
 
   async createAuthUser(data: CreateAuthUserInput) {
-    const { data: authData, error: authError } = await this.supabaseAdmin.auth.admin.createUser({
+    const { data: authData, error: authError } = await this.supabase.auth.signUp({
       email: data.email,
-      email_confirm: true,
       password: data.password,
-      app_metadata: {
-        role: data.role,
-      },
-      user_metadata: {
-        name: data.name,
+      options: {
+        data: {
+          name: data.name,
+        },
       },
     });
 
@@ -100,6 +98,10 @@ export class SupabaseAuthProvider implements IAuthProvider {
 
     if (!authData?.user) {
       throw new InternalServerErrorException('Could not create authentication user');
+    }
+
+    if (authData.user.identities && authData.user.identities.length === 0) {
+      throw new ConflictException('Email already exists');
     }
 
     return { id: authData.user.id };

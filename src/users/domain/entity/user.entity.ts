@@ -9,5 +9,6 @@ export class User {
     readonly email: string,
     readonly createdAt: Date,
     readonly role: Role,
+    readonly deletedAt?: Date,
   ) {}
 }

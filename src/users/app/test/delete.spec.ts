@@ -3,19 +3,7 @@ import { DeleteUserService } from '../service/deleteUser.service';
 import { InMemoryUserRepository } from './in-memory/in-memory-user-repository';
 import { UserNotFound } from '../Error/user-not-found';
 
-const { deleteUserMock } = vi.hoisted(() => ({
-  deleteUserMock: vi.fn(),
-}));
-
-vi.mock('@/infra/supabase/createClient', () => ({
-  supabaseAdmin: {
-    auth: {
-      admin: {
-        deleteUser: deleteUserMock,
-      },
-    },
-  },
-}));
+const deleteUserMock = vi.fn();
 
 describe('delete user', () => {
   let userRepository: InMemoryUserRepository;
@@ -24,10 +12,7 @@ describe('delete user', () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    deleteUserMock.mockResolvedValue({
-      data: {},
-      error: null,
-    });
+    deleteUserMock.mockResolvedValue(undefined);
 
     userRepository = new InMemoryUserRepository();
     sut = new DeleteUserService(userRepository, {
@@ -35,7 +20,7 @@ describe('delete user', () => {
     } as unknown as ConstructorParameters<typeof DeleteUserService>[1]);
   });
 
-  it('should delete an existing user', async () => {
+  it('should soft-delete an existing user and free the email', async () => {
     const user = await userRepository.createUser({
       name: 'John Doe',
       email: 'johndoe@gmail.com',
@@ -45,7 +30,10 @@ describe('delete user', () => {
 
     await sut.delete(user.id, Role.CLIENT);
 
-    expect(userRepository.items).toHaveLength(0);
+    expect(userRepository.items).toHaveLength(1);
+    expect(userRepository.items[0].deletedAt).toBeInstanceOf(Date);
+    expect(userRepository.items[0].email).not.toBe('johndoe@gmail.com');
+    expect(await userRepository.findUserById(user.id)).toBeNull();
     expect(deleteUserMock).toHaveBeenCalledWith(user.authUserId);
   });
 
@@ -53,6 +41,37 @@ describe('delete user', () => {
     await expect(sut.delete('non-existent-user-id', Role.CLIENT)).rejects.toBeInstanceOf(
       UserNotFound,
     );
+  });
+
+  it('should throw UserNotFound when expected role does not match', async () => {
+    const user = await userRepository.createUser({
+      name: 'John Doe',
+      email: 'johndoe@gmail.com',
+      authUserId: 'auth-user-1',
+      role: Role.CLIENT,
+    });
+
+    await expect(sut.delete(user.id, Role.MANAGER)).rejects.toBeInstanceOf(UserNotFound);
+    expect(deleteUserMock).not.toHaveBeenCalled();
+    expect(await userRepository.findUserById(user.id)).not.toBeNull();
+  });
+
+  it('should rollback soft delete when auth provider fails', async () => {
+    const user = await userRepository.createUser({
+      name: 'John Doe',
+      email: 'johndoe@gmail.com',
+      authUserId: 'auth-user-1',
+      role: Role.CLIENT,
+    });
+
+    deleteUserMock.mockRejectedValueOnce(new Error('Supabase failure'));
+
+    await expect(sut.delete(user.id, Role.CLIENT)).rejects.toThrow('Supabase failure');
+
+    const storedUser = await userRepository.findUserById(user.id);
+    expect(storedUser).not.toBeNull();
+    expect(storedUser?.email).toBe('johndoe@gmail.com');
+    expect(storedUser?.deletedAt).toBeUndefined();
   });
 
   it('should not affect other users when deleting one', async () => {
@@ -77,8 +96,9 @@ describe('delete user', () => {
 
     await sut.delete('user-1', Role.CLIENT);
 
-    expect(userRepository.items).toHaveLength(1);
-    expect(userRepository.items[0].id).toBe('user-2');
+    expect(await userRepository.findUserById('user-1')).toBeNull();
+    expect(await userRepository.findUserById('user-2')).not.toBeNull();
+    expect(userRepository.items[1].deletedAt).toBeUndefined();
 
     expect(deleteUserMock).toHaveBeenCalledOnce();
     expect(deleteUserMock).toHaveBeenCalledWith('auth-user-1');

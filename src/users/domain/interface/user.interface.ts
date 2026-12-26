@@ -16,7 +16,7 @@ export interface IUserRepository {
   findUserByAuthUserId(authUserId: string): Promise<User | null>;
   findUserByName(name: string): Promise<User | null>;
   findUserByEmail(email: string): Promise<User | null>;
-  deleteUser(id: string): Promise<void>;
+  softDeleteUser(id: string, beforeCommit?: () => Promise<void>): Promise<void>;
   updateUser(user: User): Promise<User>;
 }
 

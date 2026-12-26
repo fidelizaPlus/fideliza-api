@@ -29,6 +29,7 @@ model User {
   role              Role
   createdAt         DateTime           @default(now()) @map("created_at")
   updatedAt         DateTime           @updatedAt @map("updated_at")
+  deletedAt         DateTime?          @map("deleted_at")
   profiles          Profile[]
   campaigns         Campaign[]
   campaignTargets   CampaignTarget[]
@@ -64,11 +65,12 @@ model Campaign {
   deletedAt   DateTime? @map("deleted_at")
   finishedAt  DateTime? @map("finished_at")
 
-  managerId       String           @db.Uuid
-  user            User             @relation(fields: [managerId], references: [id], onDelete: Cascade)
-  campaignTargets CampaignTarget[]
-  coupons         Coupon[]
-  notifications   Notification[]
+  managerId              String                  @db.Uuid
+  user                   User                    @relation(fields: [managerId], references: [id], onDelete: Restrict)
+  campaignTargets        CampaignTarget[]
+  coupons                Coupon[]
+  notifications          Notification[]
+  campaignEstablishments CampaignEstablishment[]
 
   @@map("campaigns")
 }
@@ -87,6 +89,21 @@ model CampaignTarget {
   @@map("campaign_targets")
 }
 
+// Novo campo que não tem no DER
+model CampaignEstablishment {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  establishmentId String        @db.Uuid
+  establishment   Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+
+  campaignId String   @db.Uuid
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@unique([establishmentId, campaignId])
+  @@map("campaign_establishments")
+}
+
 model Notification {
   id          String   @id @default(uuid()) @db.Uuid
   description String
@@ -99,30 +116,36 @@ model Notification {
 }
 
 model Establishment {
-  id   String  @id @default(uuid()) @db.Uuid
-  name String
-  type String
-  logo String?
-  cnpj String  @unique
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String
+  type      String
+  logo      String?
+  cnpj      String    @unique
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
 
-  userId    String     @db.Uuid
-  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  address   Address?
-  purchases Purchase[]
-  points    Point[]
-  rewards   Reward[]
+  userId                 String                  @db.Uuid
+  user                   User                    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  address                Address?
+  purchases              Purchase[]
+  points                 Point[]
+  rewards                Reward[]
+  campaignEstablishments CampaignEstablishment[]
 
   @@map("establishments")
 }
 
 model Address {
-  id           String @id @default(uuid()) @db.Uuid
+  id           String   @id @default(uuid()) @db.Uuid
   street       String
   number       String
   neighborhood String
   city         String
   state        String
   zipCode      String
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
 
   establishmentId String        @unique @db.Uuid
   establishment   Establishment @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
@@ -137,10 +160,10 @@ model Purchase {
   createdAt    DateTime @default(now()) @map("created_at")
 
   userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   establishmentId String          @db.Uuid
-  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Restrict)
   historyPoints   HistoryPoints[]
 
   @@map("purchases")
@@ -156,10 +179,10 @@ model Coupon {
   usedAt        DateTime? @map("used_at")
 
   userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   campaignId String   @db.Uuid
-  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Restrict)
 
   @@map("coupons")
 }
@@ -168,12 +191,13 @@ model Point {
   id        String   @id @default(uuid()) @db.Uuid
   points    Int
   createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   establishmentId String          @db.Uuid
-  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  establishment   Establishment   @relation(fields: [establishmentId], references: [id], onDelete: Restrict)
   historyPoints   HistoryPoints[]
 
   @@unique([userId, establishmentId])
@@ -187,7 +211,7 @@ model HistoryPoints {
   createdAt DateTime @default(now()) @map("created_at")
 
   pointsId String @db.Uuid
-  points   Point  @relation(fields: [pointsId], references: [id], onDelete: Cascade)
+  points   Point  @relation(fields: [pointsId], references: [id], onDelete: Restrict)
 
   rewardId String? @db.Uuid
   reward   Reward? @relation(fields: [rewardId], references: [id], onDelete: SetNull)
@@ -203,10 +227,12 @@ model Reward {
   title          String
   pointsRequired Int
   createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
   validUntil     DateTime?
 
   establishmentId   String             @db.Uuid
-  establishment     Establishment      @relation(fields: [establishmentId], references: [id], onDelete: Cascade)
+  establishment     Establishment      @relation(fields: [establishmentId], references: [id], onDelete: Restrict)
   rewardRedemptions RewardRedemption[]
   historyPoints     HistoryPoints[]
 
@@ -221,10 +247,10 @@ model RewardRedemption {
   usedAt    DateTime? @map("used_at")
 
   rewardId String @db.Uuid
-  reward   Reward @relation(fields: [rewardId], references: [id], onDelete: Cascade)
+  reward   Reward @relation(fields: [rewardId], references: [id], onDelete: Restrict)
 
   userId String @db.Uuid
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@map("reward_redemptions")
 }

@@ -13,6 +13,7 @@ export class UserMapper {
       user.email,
       user.createdAt,
       Role[user.role],
+      user.deletedAt ?? undefined,
     );
   }
 }

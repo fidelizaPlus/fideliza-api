@@ -17,16 +17,14 @@ export class DeleteUserService {
     private readonly authProvider: IAuthProvider,
   ) {}
 
-  /** Remove o usuário do provedor antes do banco quando o perfil informado confere. */
+  /** Desativa o usuário no banco dentro de transação e remove a conta no provedor antes do commit. */
   async delete(id: string, expectedRole: Role) {
     const user = await this.userRepository.findUserById(id);
 
     if (!user || user.role !== expectedRole) throw new UserNotFound();
 
-    // deleting from supabase
-    await this.authProvider.deleteAuthUser(user.authUserId);
-
-    // deleting from database
-    await this.userRepository.deleteUser(user.id);
+    await this.userRepository.softDeleteUser(user.id, async () => {
+      await this.authProvider.deleteAuthUser(user.authUserId);
+    });
   }
 }
