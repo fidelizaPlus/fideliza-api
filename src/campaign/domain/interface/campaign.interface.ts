@@ -17,10 +17,8 @@ export interface ICampaignRepository {
   findCampaignById(id: string): Promise<Campaign | null>;
   findCampaignByTitle(title: string): Promise<Campaign | null>;
   findCampaignByManager(managerId: string): Promise<Campaign[]>;
-  findScheduledCampaignsReadyToActivate(now: Date): Promise<Campaign[]>;
-  findExpiredActiveCampaigns(now: Date): Promise<Campaign[]>;
-  activateCampaignIfReady(id: string, now: Date): Promise<boolean>;
-  finishCampaignIfExpired(id: string, now: Date): Promise<boolean>;
+  activateCampaignsIfReady(now: Date): Promise<number>;
+  finishCampaignIfExpired(now: Date): Promise<number>;
   updateCampaign(campaign: Campaign): Promise<Campaign>;
   updateCampaignStatus(campaignId: string, status: Status): Promise<Campaign>;
   deleteCampaign(id: string): Promise<void>;

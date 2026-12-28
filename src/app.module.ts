@@ -1,6 +1,6 @@
-import { envSchema } from './env/envSchema';
+import { type Env, envSchema } from './env/envSchema';
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PrismaModule } from './shared/prisma/prismaService.module';
 import { UserModule } from './users/user.module';
 import { HealthModule } from './health/health.module';
@@ -8,6 +8,8 @@ import { CampaignModule } from './campaign/campaign.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
+import { LoggerModule } from 'nestjs-pino';
+import { CustomLogger } from './logs/custom.logger';
 
 @Module({
   imports: [
@@ -19,6 +21,29 @@ import { APP_GUARD } from '@nestjs/core';
           blockDuration: 5000,
         },
       ],
+    }),
+
+    LoggerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService<Env, true>) => {
+        const isProduction = configService.get('NODE_ENV', { infer: true }) === 'production';
+        const logLevel = configService.get('LOG_LEVEL', { infer: true });
+
+        return {
+          pinoHttp: {
+            level: logLevel ?? (isProduction ? 'info' : 'debug'),
+            redact: ['req.headers.authorization'],
+            transport: isProduction
+              ? undefined
+              : {
+                  target: 'pino-pretty',
+                  options: {
+                    singleLine: true,
+                  },
+                },
+          },
+        };
+      },
     }),
 
     ConfigModule.forRoot({
@@ -35,6 +60,7 @@ import { APP_GUARD } from '@nestjs/core';
   ],
 
   providers: [
+    CustomLogger,
     {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,

@@ -61,43 +61,11 @@ export class CampaignRepository implements ICampaignRepository {
     return campaign.map((campaign) => CampaignMapper.toDomain(campaign));
   }
 
-  async findScheduledCampaignsReadyToActivate(now: Date): Promise<DomainCampaign[]> {
-    const campaigns = await this.prisma.campaign.findMany({
-      where: {
-        deletedAt: null,
-        status: 'SCHEDULED',
-        startDate: {
-          lte: now,
-        },
-        endDate: {
-          gt: now,
-        },
-      },
-    });
-
-    return campaigns.map((campaign) => CampaignMapper.toDomain(campaign));
-  }
-
-  async findExpiredActiveCampaigns(now: Date): Promise<DomainCampaign[]> {
-    const campaigns = await this.prisma.campaign.findMany({
-      where: {
-        deletedAt: null,
-        status: 'ACTIVE',
-        endDate: {
-          lte: now,
-        },
-      },
-    });
-
-    return campaigns.map((campaign) => CampaignMapper.toDomain(campaign));
-  }
-
   /** Ativa a campanha somente se ela ainda estiver agendada e dentro do período válido. */
-  async activateCampaignIfReady(id: string, now: Date) {
+  async activateCampaignsIfReady(now: Date) {
     const campaign = await this.prisma.campaign.updateMany({
       where: {
         deletedAt: null,
-        id,
         status: 'SCHEDULED',
         startDate: { lte: now },
         endDate: { gt: now },
@@ -107,37 +75,26 @@ export class CampaignRepository implements ICampaignRepository {
       },
     });
 
-    return campaign.count > 0;
+    return campaign.count;
   }
 
-  /** Finaliza a campanha vencida apenas se ela ainda estiver ativa e com a mesma data final. */
-  async finishCampaignIfExpired(id: string, now: Date): Promise<boolean> {
-    const campaign = await this.prisma.campaign.findUnique({
-      where: {
-        id,
-        deletedAt: null,
-      },
-    });
-
-    if (!campaign) return false;
-
+  /** Encerra em lote as campanhas ativas cuja data final já passou. */
+  async finishCampaignIfExpired(now: Date): Promise<number> {
     const result = await this.prisma.campaign.updateMany({
       where: {
-        id,
         status: 'ACTIVE',
         deletedAt: null,
         endDate: {
           lte: now,
-          equals: campaign.endDate,
         },
       },
       data: {
         status: 'FINISHED',
-        finishedAt: campaign.endDate,
+        finishedAt: now,
       },
     });
 
-    return result.count > 0;
+    return result.count;
   }
 
   async updateCampaign(campaign: DomainCampaign): Promise<DomainCampaign> {

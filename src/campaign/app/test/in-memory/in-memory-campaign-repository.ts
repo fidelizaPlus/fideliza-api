@@ -47,72 +47,65 @@ export class InMemoryCampaignRepository implements ICampaignRepository {
     return this.items.filter((item) => item.managerId === managerId && !item.deletedAt);
   }
 
-  async findExpiredActiveCampaigns(now: Date) {
-    const campaigns = this.items.filter(
-      (item) => item.status === Status.ACTIVE && item.endDate <= now && !item.deletedAt,
-    );
+  async activateCampaignsIfReady(now: Date): Promise<number> {
+    let count = 0;
 
-    return campaigns;
+    this.items = this.items.map((campaign) => {
+      if (
+        campaign.deletedAt ||
+        campaign.status !== Status.SCHEDULED ||
+        campaign.startDate > now ||
+        campaign.endDate <= now
+      ) {
+        return campaign;
+      }
+
+      count += 1;
+
+      return new Campaign(
+        campaign.id,
+        campaign.managerId,
+        campaign.title,
+        campaign.description,
+        Status.ACTIVE,
+        campaign.startDate,
+        campaign.endDate,
+        campaign.createdAt,
+        now,
+        campaign.deletedAt,
+        campaign.finishedAt,
+      );
+    });
+
+    return count;
   }
 
-  async findScheduledCampaignsReadyToActivate(now: Date): Promise<Campaign[]> {
-    const campaigns = this.items.filter(
-      (item) =>
-        item.status === Status.SCHEDULED &&
-        item.endDate > now &&
-        item.startDate <= now &&
-        !item.deletedAt,
-    );
+  async finishCampaignIfExpired(now: Date): Promise<number> {
+    let count = 0;
 
-    return campaigns;
-  }
+    this.items = this.items.map((campaign) => {
+      if (campaign.deletedAt || campaign.status !== Status.ACTIVE || campaign.endDate > now) {
+        return campaign;
+      }
 
-  async activateCampaignIfReady(id: string, now: Date): Promise<boolean> {
-    const campaign = this.items.find((item) => item.id === id && !item.deletedAt);
+      count += 1;
 
-    if (
-      !campaign ||
-      campaign.status !== Status.SCHEDULED ||
-      campaign.startDate > now ||
-      campaign.endDate <= now
-    ) {
-      return false;
-    }
+      return new Campaign(
+        campaign.id,
+        campaign.managerId,
+        campaign.title,
+        campaign.description,
+        Status.FINISHED,
+        campaign.startDate,
+        campaign.endDate,
+        campaign.createdAt,
+        now,
+        campaign.deletedAt,
+        now,
+      );
+    });
 
-    const index = this.items.findIndex((item) => item.id === id);
-
-    this.items[index] = {
-      ...campaign,
-      status: Status.ACTIVE,
-    };
-
-    return true;
-  }
-
-  async finishCampaignIfExpired(id: string, now: Date) {
-    const index = this.items.findIndex((item) => item.id === id && !item.deletedAt);
-
-    if (index === -1) return false;
-
-    const campaign = this.items[index];
-
-    if (campaign.status !== Status.ACTIVE || campaign.endDate > now) return false;
-
-    this.items[index] = new Campaign(
-      campaign.id,
-      campaign.managerId,
-      campaign.title,
-      campaign.description,
-      Status.FINISHED,
-      campaign.startDate,
-      campaign.endDate,
-      campaign.createdAt,
-      new Date(),
-      campaign.deletedAt,
-      campaign.endDate,
-    );
-
-    return true;
+    return count;
   }
 
   async updateCampaign(campaign: Campaign) {

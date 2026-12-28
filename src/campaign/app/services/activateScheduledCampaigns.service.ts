@@ -16,10 +16,6 @@ export class ActivateScheduledService {
   async activateScheduledCampaign() {
     const now = new Date();
 
-    const campaigns = await this.campaignRepository.findScheduledCampaignsReadyToActivate(now);
-
-    for (const campaign of campaigns) {
-      await this.campaignRepository.activateCampaignIfReady(campaign.id, now);
-    }
+    return this.campaignRepository.activateCampaignsIfReady(now);
   }
 }

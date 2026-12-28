@@ -36,7 +36,7 @@ describe('Finish expired campaigns test', () => {
     const updatedCampaign = await campaignRepository.findCampaignById(campaign.id);
 
     expect(updatedCampaign?.status).toBe(Status.FINISHED);
-    expect(updatedCampaign?.finishedAt).toEqual(campaign.endDate);
+    expect(updatedCampaign?.finishedAt).toEqual(new Date());
     expect(campaignRepository.items).toHaveLength(1);
   });
 
@@ -55,7 +55,7 @@ describe('Finish expired campaigns test', () => {
     const updatedCampaign = await campaignRepository.findCampaignById(campaign.id);
 
     expect(updatedCampaign?.status).toBe(Status.FINISHED);
-    expect(updatedCampaign?.finishedAt).toEqual(campaign.endDate);
+    expect(updatedCampaign?.finishedAt).toEqual(new Date());
   });
 
   it('should not finish an active campaign before its end date', async () => {
@@ -124,7 +124,7 @@ describe('Finish expired campaigns test', () => {
       const updatedCampaign = await campaignRepository.findCampaignById(campaign.id);
 
       expect(updatedCampaign?.status).toBe(Status.FINISHED);
-      expect(updatedCampaign?.finishedAt).toEqual(campaign.endDate);
+      expect(updatedCampaign?.finishedAt).toEqual(new Date());
     }
   });
 
@@ -153,7 +153,7 @@ describe('Finish expired campaigns test', () => {
   });
 
   it('should not throw when there are no campaigns', async () => {
-    await expect(sut.finishExpiredCampaigns()).resolves.toBeUndefined();
+    await expect(sut.finishExpiredCampaigns()).resolves.toBe(0);
 
     expect(campaignRepository.items).toHaveLength(0);
   });

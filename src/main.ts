@@ -4,10 +4,11 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Env } from './env/envSchema';
+import { CustomLogger } from './logs/custom.logger';
 
 /** Inicia a aplicação NestJS com validação global e documentação Swagger. */
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
   const configService = app.get<ConfigService<Env, true>>(ConfigService);
 
   const swaggerConfig = new DocumentBuilder()
@@ -38,6 +39,8 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  app.useLogger(app.get(CustomLogger));
 
   await app.listen(configService.get('PORT', { infer: true }));
 }

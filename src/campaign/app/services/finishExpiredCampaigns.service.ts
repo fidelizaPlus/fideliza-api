@@ -16,10 +16,6 @@ export class FinishExpiredCampaignService {
   async finishExpiredCampaigns() {
     const now = new Date();
 
-    const expiredCampaigns = await this.campaignRepository.findExpiredActiveCampaigns(now);
-
-    for (const expiredCampaign of expiredCampaigns) {
-      await this.campaignRepository.finishCampaignIfExpired(expiredCampaign.id, now);
-    }
+    return await this.campaignRepository.finishCampaignIfExpired(now);
   }
 }
