@@ -38,7 +38,8 @@ export class UpdateCampaignService {
 
     if (!campaign) throw new CampaignNotFound();
     if (campaign.managerId !== manager.id) throw new NotCampaignOwner();
-    if (campaign.status !== Status.DRAFT) throw new BadRequestException();
+    if (campaign.status !== Status.DRAFT)
+      throw new BadRequestException('Only draft campaigns can be updated');
 
     const startDate = data.startDate ?? campaign.startDate;
     const endDate = data.endDate ?? campaign.endDate;
@@ -53,7 +54,7 @@ export class UpdateCampaignService {
     }
 
     const now = new Date();
-    if (data.startDate && data.startDate < now) {
+    if (startDate < now) {
       throw new CampaignStartDateInPast();
     }
 

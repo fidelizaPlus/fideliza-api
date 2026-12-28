@@ -127,16 +127,18 @@ export class CampaignRepository implements ICampaignRepository {
   }
 
   async deleteCampaign(id: string): Promise<void> {
-    await this.prisma.campaign.delete({
+    await this.prisma.campaign.deleteMany({
       where: {
         id,
+        deletedAt: null,
+        status: 'DRAFT',
       },
     });
   }
 
   /** Marca a campanha como excluída sem remover o registro do banco. */
   async softDeleteCampaign(id: string): Promise<void> {
-    await this.prisma.campaign.update({
+    await this.prisma.campaign.updateMany({
       where: {
         id,
       },
