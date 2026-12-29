@@ -10,8 +10,11 @@ export class EstablishmentMapper {
       establishment.userId,
       establishment.name,
       establishment.type,
-      establishment.logo ?? '',
+      establishment.logo ?? null,
       establishment.cnpj,
+      establishment.createdAt,
+      establishment.updatedAt,
+      establishment.deletedAt ?? undefined,
     );
   }
 }

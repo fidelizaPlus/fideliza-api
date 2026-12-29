@@ -7,5 +7,8 @@ export class Establishment {
     readonly type: string,
     readonly logo: string | null,
     readonly cnpj: string,
+    readonly createdAt: Date,
+    readonly updatedAt: Date,
+    readonly deletedAt?: Date,
   ) {}
 }

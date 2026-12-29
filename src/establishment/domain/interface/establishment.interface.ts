@@ -8,10 +8,9 @@ export interface IEstablishmentRepository {
   findEstablishmentByCnpj(cnpj: string): Promise<Establishment | null>;
   findEstablishmentsByName(name: string): Promise<Establishment[]>;
   findEstablishmentsByType(type: string[]): Promise<Establishment[]>;
-  findEstablishmentByManager(userId: string): Promise<Establishment | null>;
-  saveEstablishment(establishment: Establishment): Promise<void>;
+  findEstablishmentByManager(userId: string): Promise<Establishment[]>;
   deleteEstablishment(id: string): Promise<void>;
-  updateEstablishment(establishment: Establishment): Promise<Establishment>;
+  updateEstablishment(establishment: Establishment): Promise<Establishment | null>;
 }
 
 // injection token

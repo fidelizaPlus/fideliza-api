@@ -4,6 +4,7 @@ import { PrismaService } from '@/shared/prisma/prisma.service';
 import { Establishment as DomainEstablishment } from '../domain/entity/establishment.entity';
 import { ICreateEstablishment } from '../domain/interface/createEstablishment.interface';
 import { EstablishmentMapper } from '../mapper/establishment.mapper';
+import { Prisma } from 'generated/prisma/client';
 
 /** Implementa a persistência de estabelecimentos com Prisma. */
 @Injectable()
@@ -28,6 +29,7 @@ export class EstablishmentRepository implements IEstablishmentRepository {
     const establishment = await this.prisma.establishment.findUnique({
       where: {
         id,
+        deletedAt: null,
       },
     });
 
@@ -38,6 +40,7 @@ export class EstablishmentRepository implements IEstablishmentRepository {
     const establishment = await this.prisma.establishment.findUnique({
       where: {
         cnpj,
+        deletedAt: null,
       },
     });
 
@@ -48,6 +51,7 @@ export class EstablishmentRepository implements IEstablishmentRepository {
     const establishment = await this.prisma.establishment.findMany({
       where: {
         name,
+        deletedAt: null,
       },
     });
 
@@ -57,6 +61,7 @@ export class EstablishmentRepository implements IEstablishmentRepository {
   async findEstablishmentsByType(type: string[]): Promise<DomainEstablishment[]> {
     const establishment = await this.prisma.establishment.findMany({
       where: {
+        deletedAt: null,
         type: {
           in: type,
         },
@@ -66,57 +71,52 @@ export class EstablishmentRepository implements IEstablishmentRepository {
     return establishment.map((establishments) => EstablishmentMapper.toDomain(establishments));
   }
 
-  async findEstablishmentByManager(userId: string): Promise<DomainEstablishment | null> {
-    const establishment = await this.prisma.establishment.findFirst({
+  async findEstablishmentByManager(userId: string): Promise<DomainEstablishment[]> {
+    const establishment = await this.prisma.establishment.findMany({
       where: {
         userId,
+        deletedAt: null,
       },
     });
 
-    return establishment ? EstablishmentMapper.toDomain(establishment) : null;
-  }
-
-  async saveEstablishment(establishments: DomainEstablishment): Promise<void> {
-    await this.prisma.establishment.upsert({
-      where: {
-        id: establishments.id,
-      },
-      create: {
-        id: establishments.id,
-        userId: establishments.userId,
-        name: establishments.name,
-        type: establishments.type,
-        logo: establishments.logo,
-        cnpj: establishments.cnpj,
-      },
-      update: {
-        name: establishments.name,
-        type: establishments.type,
-        logo: establishments.logo,
-      },
-    });
+    return establishment.map((establishment) => EstablishmentMapper.toDomain(establishment));
   }
 
   async deleteEstablishment(id: string): Promise<void> {
-    await this.prisma.establishment.delete({
+    await this.prisma.establishment.updateMany({
       where: {
         id,
+        deletedAt: null,
+      },
+      data: {
+        deletedAt: new Date(),
       },
     });
   }
 
-  async updateEstablishment(establishment: DomainEstablishment): Promise<DomainEstablishment> {
-    const establishments = await this.prisma.establishment.update({
-      where: {
-        id: establishment.id,
-      },
-      data: {
-        name: establishment.name,
-        type: establishment.type,
-        logo: establishment.logo,
-      },
-    });
+  async updateEstablishment(
+    establishment: DomainEstablishment,
+  ): Promise<DomainEstablishment | null> {
+    try {
+      const establishments = await this.prisma.establishment.update({
+        where: {
+          id: establishment.id,
+          deletedAt: null,
+        },
+        data: {
+          name: establishment.name,
+          type: establishment.type,
+          logo: establishment.logo,
+        },
+      });
 
-    return EstablishmentMapper.toDomain(establishments);
+      return EstablishmentMapper.toDomain(establishments);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        return null;
+      }
+
+      throw error;
+    }
   }
 }
