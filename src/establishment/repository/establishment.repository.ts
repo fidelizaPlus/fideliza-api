@@ -5,6 +5,7 @@ import { Establishment as DomainEstablishment } from '../domain/entity/establish
 import { ICreateEstablishment } from '../domain/interface/createEstablishment.interface';
 import { EstablishmentMapper } from '../mapper/establishment.mapper';
 import { Prisma } from 'generated/prisma/client';
+import { normalizeCnpj } from '@/shared/validators/cnpj.validator';
 
 /** Implementa a persistência de estabelecimentos com Prisma. */
 @Injectable()
@@ -12,13 +13,15 @@ export class EstablishmentRepository implements IEstablishmentRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async createEstablishment(data: ICreateEstablishment): Promise<DomainEstablishment> {
+    const normalizedCnpj = normalizeCnpj(data.cnpj);
+
     const establishment = await this.prisma.establishment.create({
       data: {
         userId: data.userId,
         name: data.name,
         type: data.type,
         logo: data.logo,
-        cnpj: data.cnpj,
+        cnpj: normalizedCnpj ?? data.cnpj,
       },
     });
 
@@ -37,9 +40,12 @@ export class EstablishmentRepository implements IEstablishmentRepository {
   }
 
   async findEstablishmentByCnpj(cnpj: string): Promise<DomainEstablishment | null> {
+    const normalizedCnpj = normalizeCnpj(cnpj);
+    if (!normalizedCnpj) return null;
+
     const establishment = await this.prisma.establishment.findUnique({
       where: {
-        cnpj,
+        cnpj: normalizedCnpj,
         deletedAt: null,
       },
     });

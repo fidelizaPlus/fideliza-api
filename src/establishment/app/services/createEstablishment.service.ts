@@ -9,6 +9,8 @@ import { SameCnpjEstablishment } from '../Error/sameCnpjEstablishment.error';
 import { UserEstablishmentNotFound } from '../Error/findUserEstablishmentId.error';
 import { NotManager } from '@/campaign/app/Error/not-manager';
 import { Role } from '@/users/domain/enum/user.enum';
+import { isValidCnpj, normalizeCnpj } from '@/shared/validators/cnpj.validator';
+import { InvalidCNPJ } from '../Error/invalidCNPJ.error';
 
 /** Cria um estabelecimento após validar o gestor e a unicidade do CNPJ. */
 @Injectable()
@@ -28,12 +30,17 @@ export class CreateEstablishmentService {
 
     if (manager.role !== Role.MANAGER) throw new NotManager();
 
-    const establishmentCnpj = await this.establishmentRepository.findEstablishmentByCnpj(data.cnpj);
+    const normalizedCnpj = normalizeCnpj(data.cnpj);
+    if (!normalizedCnpj || !isValidCnpj(normalizedCnpj)) throw new InvalidCNPJ();
+
+    const establishmentCnpj =
+      await this.establishmentRepository.findEstablishmentByCnpj(normalizedCnpj);
     if (establishmentCnpj) throw new SameCnpjEstablishment();
 
     // save in db
     return this.establishmentRepository.createEstablishment({
       ...data,
+      cnpj: normalizedCnpj,
     });
   }
 }
