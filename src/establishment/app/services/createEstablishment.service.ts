@@ -7,6 +7,8 @@ import { type IUserRepository, USER_REPOSITORY } from '@/users/domain/interface/
 import { Inject, Injectable } from '@nestjs/common';
 import { SameCnpjEstablishment } from '../Error/sameCnpjEstablishment.error';
 import { UserEstablishmentNotFound } from '../Error/findUserEstablishmentId.error';
+import { NotManager } from '@/campaign/app/Error/not-manager';
+import { Role } from '@/users/domain/enum/user.enum';
 
 /** Cria um estabelecimento após validar o gestor e a unicidade do CNPJ. */
 @Injectable()
@@ -21,11 +23,13 @@ export class CreateEstablishmentService {
 
   /** Cadastra o estabelecimento quando o gestor existe e o CNPJ não está em uso. */
   async CreateEstablishment(data: ICreateEstablishment) {
+    const manager = await this.userRepository.findUserById(data.userId);
+    if (!manager) throw new UserEstablishmentNotFound();
+
+    if (manager.role !== Role.MANAGER) throw new NotManager();
+
     const establishmentCnpj = await this.establishmentRepository.findEstablishmentByCnpj(data.cnpj);
     if (establishmentCnpj) throw new SameCnpjEstablishment();
-
-    const userId = await this.userRepository.findUserById(data.userId);
-    if (!userId) throw new UserEstablishmentNotFound();
 
     // save in db
     return this.establishmentRepository.createEstablishment({
