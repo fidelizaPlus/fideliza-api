@@ -6,8 +6,8 @@ import { daysFromNow } from './helpers/date.helper';
 import { Status } from '@/campaign/domain/enum/status.enum';
 import { GetCampaignByIdService } from '../services/getCampaignById.service';
 import { CampaignNotFound } from '../Error/campaign-not-found';
-import { NotManager } from '../Error/not-manager';
-import { ManagerNotFound } from '../Error/manager-not-found';
+import { NotManager } from '@/shared/errors/not-manager.error';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
 
 describe('Get campaigns', () => {

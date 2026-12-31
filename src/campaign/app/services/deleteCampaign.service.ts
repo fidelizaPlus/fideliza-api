@@ -2,8 +2,8 @@ import { CAMPAIGN_REPOSITORY } from '@/campaign/domain/interface/campaign.interf
 import type { ICampaignRepository } from '@/campaign/domain/interface/campaign.interface';
 import { USER_REPOSITORY, type IUserRepository } from '@/users/domain/interface/user.interface';
 import { Inject, Injectable } from '@nestjs/common';
-import { ManagerNotFound } from '../Error/manager-not-found';
-import { NotManager } from '../Error/not-manager';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
+import { NotManager } from '@/shared/errors/not-manager.error';
 import { Role } from '@/users/domain/enum/user.enum';
 import { CampaignNotFound } from '../Error/campaign-not-found';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';

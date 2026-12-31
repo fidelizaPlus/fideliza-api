@@ -1,12 +1,12 @@
 import { InMemoryUserRepository } from '@/users/app/test/in-memory/in-memory-user-repository';
 import { InMemoryCampaignRepository } from './in-memory/in-memory-campaign-repository';
 import { DeleteCampaignService } from '../services/deleteCampaign.service';
-import { ManagerNotFound } from '../Error/manager-not-found';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
 import { Status } from '@/campaign/domain/enum/status.enum';
 import { randomUUID } from 'crypto';
 import { daysFromNow } from './helpers/date.helper';
 import { Role } from '@/users/domain/enum/user.enum';
-import { NotManager } from '../Error/not-manager';
+import { NotManager } from '@/shared/errors/not-manager.error';
 import { CampaignNotFound } from '../Error/campaign-not-found';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
 

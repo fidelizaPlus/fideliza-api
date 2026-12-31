@@ -4,8 +4,8 @@ import { InMemoryCampaignRepository } from './in-memory/in-memory-campaign-repos
 import { randomUUID } from 'crypto';
 import { Role } from '@/users/domain/enum/user.enum';
 import { Status } from '@/campaign/domain/enum/status.enum';
-import { NotManager } from '../Error/not-manager';
-import { ManagerNotFound } from '../Error/manager-not-found';
+import { NotManager } from '@/shared/errors/not-manager.error';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
 import { InvalidDate } from '../Error/invalid-date';
 import { CampaignStartDateInPast } from '../Error/startDate-past';
 import { InvalidCampaignDate } from '../Error/invalid-campaign-date';

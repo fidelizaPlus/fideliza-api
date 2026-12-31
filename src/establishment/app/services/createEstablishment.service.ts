@@ -6,8 +6,8 @@ import {
 import { type IUserRepository, USER_REPOSITORY } from '@/users/domain/interface/user.interface';
 import { Inject, Injectable } from '@nestjs/common';
 import { SameCnpjEstablishment } from '../Error/sameCnpjEstablishment.error';
-import { UserEstablishmentNotFound } from '../Error/findUserEstablishmentId.error';
-import { NotManager } from '@/campaign/app/Error/not-manager';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
+import { NotManager } from '@/shared/errors/not-manager.error';
 import { Role } from '@/users/domain/enum/user.enum';
 import { isValidCnpj, normalizeCnpj } from '@/shared/validators/cnpj.validator';
 import { InvalidCNPJ } from '../Error/invalidCNPJ.error';
@@ -26,7 +26,7 @@ export class CreateEstablishmentService {
   /** Cadastra o estabelecimento quando o gestor existe e o CNPJ não está em uso. */
   async CreateEstablishment(data: ICreateEstablishment) {
     const manager = await this.userRepository.findUserById(data.userId);
-    if (!manager) throw new UserEstablishmentNotFound();
+    if (!manager) throw new ManagerNotFound();
 
     if (manager.role !== Role.MANAGER) throw new NotManager();
 

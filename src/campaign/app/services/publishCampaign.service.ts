@@ -4,9 +4,9 @@ import {
 } from '@/campaign/domain/interface/campaign.interface';
 import { type IUserRepository, USER_REPOSITORY } from '@/users/domain/interface/user.interface';
 import { Inject, Injectable } from '@nestjs/common';
-import { ManagerNotFound } from '../Error/manager-not-found';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
 import { Role } from '@/users/domain/enum/user.enum';
-import { NotManager } from '../Error/not-manager';
+import { NotManager } from '@/shared/errors/not-manager.error';
 import { CampaignNotFound } from '../Error/campaign-not-found';
 import { NotCampaignOwner } from '../Error/not-campaign-owner';
 import { Status } from '@/campaign/domain/enum/status.enum';

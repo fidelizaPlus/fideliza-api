@@ -5,8 +5,8 @@ import { Role } from '@/users/domain/enum/user.enum';
 import { randomUUID } from 'crypto';
 import { daysFromNow } from './helpers/date.helper';
 import { Status } from '@/campaign/domain/enum/status.enum';
-import { ManagerNotFound } from '../Error/manager-not-found';
-import { NotManager } from '../Error/not-manager';
+import { ManagerNotFound } from '@/shared/errors/manager-not-found.error';
+import { NotManager } from '@/shared/errors/not-manager.error';
 
 describe('List campaigns', () => {
   let campaignRepository: InMemoryCampaignRepository;
